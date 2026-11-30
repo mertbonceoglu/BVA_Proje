@@ -166,6 +166,43 @@ st.markdown(
         color: #0F172A;
         margin-bottom: 14px;
     }
+    .concept-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 14px;
+        margin: 10px 0 18px 0;
+    }
+    .concept-card {
+        background: #F8FAFC;
+        border: 2px solid #CBD5E1;
+        border-left: 6px solid #0891B2;
+        border-radius: 10px;
+        padding: 14px 16px;
+    }
+    .concept-term {
+        font-size: 1.08rem;
+        font-weight: 800;
+        color: #1D4ED8;
+        margin-bottom: 4px;
+    }
+    .concept-desc {
+        font-size: 1.02rem;
+        font-weight: 600;
+        color: #0F172A;
+        line-height: 1.4;
+    }
+    .why-banner {
+        background: #FFFBEB;
+        border: 2px solid #FCD34D;
+        border-left: 8px solid #D97706;
+        border-radius: 10px;
+        padding: 14px 18px;
+        font-size: 1.06rem;
+        font-weight: 600;
+        color: #0F172A;
+        margin: 6px 0 22px 0;
+        line-height: 1.45;
+    }
     </style>
     """,
     unsafe_allow_html=True,
@@ -201,6 +238,24 @@ def stat_pill_html(title: str, value: str, border_color: str = "#1D4ED8") -> str
         f'<div class="stat-pill-title">{title}</div>'
         f'<div class="stat-pill-val">{value}</div>'
         f"</div>"
+    )
+
+
+def render_concepts(items: list[tuple[str, str, str]]) -> None:
+    cards = "".join(
+        f'<div class="concept-card" style="border-left-color:{col};">'
+        f'<div class="concept-term" style="color:{col};">{term}</div>'
+        f'<div class="concept-desc">{desc}</div>'
+        f"</div>"
+        for term, desc, col in items
+    )
+    st.markdown(f'<div class="concept-grid">{cards}</div>', unsafe_allow_html=True)
+
+
+def render_why_banner(title: str, body: str) -> None:
+    st.markdown(
+        f'<div class="why-banner"><strong>💡 {title}:</strong> {body}</div>',
+        unsafe_allow_html=True,
     )
 
 
@@ -301,6 +356,12 @@ def render_section_1(data: dict) -> None:
     with s_c3:
         st.markdown(stat_pill_html("Deney Ölçeği 3 (+ Partitioned)", f"{sc.get('5m', 5000000):,} Kayıt", "#DC2626"), unsafe_allow_html=True)
 
+    render_concepts([
+        ("Taksonomi Sınıflandırması", "Ham ilanlar unvan ve içeriklerine göre 6 standart bilişim meslek grubuna ayrıldı.", "#1D4ED8"),
+        ("Sentetik Ölçekleme (34.6K → 5M)", "Gerçek ilanların zaman ve beceri dengesi korunarak 100K, 1M ve 5M ölçekleri üretildi.", "#059669"),
+        ("Parquet & Bölümleme (Partitioning)", "Veri hem satır bazlı CSV hem sütun bazlı Parquet ile yıla göre klasörlenerek saklandı.", "#EA580C"),
+    ])
+
     role_dist = pd.DataFrame(s1.get("role_distribution", []))
     if not role_dist.empty:
         role_dist["Meslek Alanı"] = role_dist["role_category"].map(lambda x: ROLE_CATEGORIES_TR.get(x, x))
@@ -352,6 +413,12 @@ def render_section_2(data: dict) -> None:
         st.markdown(stat_pill_html("Beceri Sözlüğü", "83 Teknik Yetkinlik", "#059669"), unsafe_allow_html=True)
     with h3:
         st.markdown(stat_pill_html("Özel Kurallar", "C++ · C# · .NET · Go/R", "#EA580C"), unsafe_allow_html=True)
+
+    render_concepts([
+        ("Native JVM (Python UDF Yok)", "Metinler JVM'den Python'a taşınmadan doğrudan Spark içinde işlenerek darboğaz önlendi.", "#1D4ED8"),
+        ("Bağlam & Sembol Koruması", "C++/C#/.NET noktalama öncesi korundu; Go ve R yalnızca teknik bağlamda sayıldı.", "#059669"),
+        ("Co-occurrence (Birlikte Görülme)", "Aynı iş ilanında sıkça birlikte talep edilen teknoloji ikilileri hesaplandı.", "#EA580C"),
+    ])
 
     top_sk = data["top_skills"]
     if not top_sk.empty:
@@ -426,6 +493,11 @@ def render_section_2(data: dict) -> None:
 
 def render_section_3(data: dict) -> None:
     st.subheader("3️⃣ Spark SQL, Broadcast Join & Window Trend Analitiği — Taha Kazım Gölbaşı (233311032)")
+    render_concepts([
+        ("Talep Payı Normalizasyonu", "Çeyrekler arası ilan hacmi değiştiği için mutlak sayı yerine dönem içi oran (%) kullanıldı.", "#1D4ED8"),
+        ("Spark Window (LAG & DENSE_RANK)", "Satırları ezmeden önceki çeyrekle büyüme oranı ve yıllık sıralama değişimi hesaplandı.", "#059669"),
+        ("Broadcast Join", "Küçük şirket-sektör tablosu tüm işçilere kopyalanarak 5M satırda Shuffle maliyetinden kaçınıldı.", "#EA580C"),
+    ])
     trends = data["trends_quarterly"]
     growth = data["growth_ranking"]
 
@@ -556,6 +628,12 @@ def render_section_4(data: dict) -> None:
         st.markdown(stat_pill_html("📊 Naive Bayes (200K Test)", f"%{nb.get('accuracy', 0)*100:.2f} Doğruluk  |  F1: {nb.get('f1', 0):.3f}", "#EA580C"), unsafe_allow_html=True)
     with m3:
         st.markdown(stat_pill_html("⚡ 5M Dağıtık Çıkarım", f"{ml.get('batch_inference_5m_throughput', 0):,.0f} ilan/sn ({ml.get('batch_inference_5m_sec')} sn)", "#059669"), unsafe_allow_html=True)
+
+    render_concepts([
+        ("TF-IDF + L2 Normalizasyonu", "Ayırt edici teknik kelimelere yüksek ağırlık verir ve uzun/kısa ilanları aynı ölçeğe getirir.", "#1D4ED8"),
+        ("Logistic Regression vs Naive Bayes", "LR kelimeler arası ortak ilişkileri öğrendiği için %92.0 doğrulukla Naive Bayes'i (%77.5) geçti.", "#EA580C"),
+        ("K-Means Kümeleme & PCA", "Etiketsiz beceri benzerliğinden 6 grup keşfedildi; PCA ile 2.000 boyut 2 eksene indirildi.", "#7C3AED"),
+    ])
 
     cm = np.array(ml.get("confusion_matrix", []))
     lbls_tr = ml.get("labels_tr", [])
@@ -728,6 +806,10 @@ def render_section_5(data: dict) -> None:
         style_fig(fig_tp, height=460, show_legend=False)
         fig_tp.update_layout(yaxis_range=[0, scale_df["throughput_rows_per_sec"].max() * 1.25])
         st.plotly_chart(fig_tp, width="stretch")
+        render_why_banner(
+            "Throughput & JVM Amortizasyonu",
+            "1M ve 5M kayıtta sabit Spark başlangıç maliyeti milyonlarca satıra bölündüğü için saniyede işlenen kayıt sayısı (Throughput) 100K'nın yaklaşık 2 katına çıkar."
+        )
 
     # --- DENEY 2: FORMAT ---
     st.markdown("#### Deney 2: Depolama Formatı (CSV vs Parquet Snappy vs Partitioned)")
@@ -770,6 +852,10 @@ def render_section_5(data: dict) -> None:
         style_fig(fig_qsel, height=520, show_legend=True)
         fig_qsel.update_layout(yaxis_range=[0, fmt_df["selective_query_sec"].max() * 1.22])
         st.plotly_chart(fig_qsel, width="stretch")
+        render_why_banner(
+            "Column Pruning & Predicate Pushdown",
+            "Parquet sütun bazlı olduğu için sorguda seçilmeyen 850 karakterlik metin sütununu diskten hiç okumaz; Snappy sıkıştırma ile %51.2 alan ve 15.1x hız kazandırır."
+        )
 
     # --- DENEY 3: PANDAS VS PYSPARK ---
     st.markdown("#### Deney 3: Tek İşlem Pandas vs Dağıtık PySpark (16 İzlek)")
@@ -795,6 +881,10 @@ def render_section_5(data: dict) -> None:
         style_fig(fig_en, height=500, show_legend=True)
         fig_en.update_layout(yaxis_range=[0, eng_df["elapsed_sec"].max() * 1.22])
         st.plotly_chart(fig_en, width="stretch")
+        render_why_banner(
+            "Tek Çekirdek vs Dağıtık Paralellik",
+            "Pandas tek iş parçacığında metin taramasını sıralı yapıp 5M satırda 8.5 GB RAM tüketirken, PySpark işi 16 CPU izleğine bölerek 5.65 kat hızlı tamamlar."
+        )
 
     # --- DENEY 4: PARALELLİK & JOIN ---
     st.markdown("#### Deney 4: Paralellik (Amdahl Yasası) ve 5M Join Stratejisi")
@@ -839,6 +929,10 @@ def render_section_5(data: dict) -> None:
         style_fig(fig_jn, height=420, show_legend=False)
         fig_jn.update_layout(xaxis_range=[0, join_df["elapsed_sec"].max() * 1.38])
         st.plotly_chart(fig_jn, width="stretch")
+        render_why_banner(
+            "Amdahl Yasası & Shuffle Maliyeti",
+            "4 izlekten sonra disk G/Ç paylaşımı hızlanmayı ~2.18x'te doyurur; BroadcastHashJoin ise 5M satırın Shuffle edilmesini önleyerek SortMergeJoin'den 2.76x hızlı çalışır."
+        )
 
 
 SECTION_RENDERERS = [
@@ -907,25 +1001,6 @@ def main() -> None:
     with c4:
         st.markdown(kpi_html("MLlib Doğruluk", f"%{top_lr.get('accuracy', 0)*100:.1f}" if top_lr else "-", f"F1: {top_lr.get('f1', 0):.3f} (200K Test)", "#7C3AED"), unsafe_allow_html=True)
 
-    # ==================== ÜST BÖLÜM SEÇİM ÇUBUĞU ====================
-    nav_cols = st.columns([1, 1, 1, 1, 1, 0.9])
-    for i, sec in enumerate(SECTIONS):
-        nav_cols[i].button(
-            sec["short"],
-            key=f"top_nav_{sec['id']}",
-            type="primary" if active == sec["id"] else "secondary",
-            width="stretch",
-            on_click=set_section,
-            args=(sec["id"],),
-        )
-    nav_cols[5].button(
-        "📜 Tümü",
-        key="top_nav_all",
-        type="primary" if active == "all" else "secondary",
-        width="stretch",
-        on_click=set_section,
-        args=("all",),
-    )
     st.divider()
 
     # ==================== İÇERİK ALANI ====================
