@@ -16,6 +16,7 @@ import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
+import streamlit.components.v1 as components
 
 from src.config import ROLE_CATEGORIES_TR
 from src.dashboard_helpers import load_all_artifacts, predict_live_job
@@ -203,6 +204,12 @@ st.markdown(
         margin: 6px 0 22px 0;
         line-height: 1.45;
     }
+    iframe[height="0"] {
+        display: none !important;
+        height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
     </style>
     """,
     unsafe_allow_html=True,
@@ -295,6 +302,45 @@ def style_fig(fig: go.Figure, height: int = 560, show_legend: bool = True) -> go
 
 def set_section(sec_id: int | str) -> None:
     st.session_state["active_section"] = sec_id
+    st.session_state["nav_seq"] = st.session_state.get("nav_seq", 0) + 1
+    st.session_state["do_scroll_top"] = True
+
+
+def scroll_page_to_top(seq: int) -> None:
+    """Bölüm değiştiğinde tüm Streamlit kaydırma kapsayıcılarını sayfanın en başına alır."""
+    components.html(
+        f"""
+        <!-- scroll_seq_{seq} -->
+        <script>
+        (function() {{
+            function resetScroll() {{
+                try {{
+                    var doc = window.parent.document;
+                    window.parent.scrollTo({{ top: 0, left: 0, behavior: "instant" }});
+                    doc.documentElement.scrollTop = 0;
+                    doc.body.scrollTop = 0;
+                    var selectors = [
+                        '[data-testid="stMain"]',
+                        '[data-testid="stAppViewContainer"]',
+                        '[data-testid="stVerticalBlockBorderWrapper"]',
+                        'section.main',
+                        '.main'
+                    ];
+                    selectors.forEach(function(sel) {{
+                        doc.querySelectorAll(sel).forEach(function(el) {{
+                            el.scrollTop = 0;
+                        }});
+                    }});
+                }} catch (e) {{}}
+            }}
+            resetScroll();
+            setTimeout(resetScroll, 40);
+            setTimeout(resetScroll, 120);
+        }})();
+        </script>
+        """,
+        height=0,
+    )
 
 
 def render_section_1(data: dict) -> None:
@@ -947,6 +993,12 @@ SECTION_RENDERERS = [
 def main() -> None:
     if "active_section" not in st.session_state:
         st.session_state["active_section"] = 0
+    if "nav_seq" not in st.session_state:
+        st.session_state["nav_seq"] = 0
+
+    if st.session_state.get("do_scroll_top", False):
+        st.session_state["do_scroll_top"] = False
+        scroll_page_to_top(st.session_state["nav_seq"])
 
     data = get_data()
     s1 = data["stage1"]
