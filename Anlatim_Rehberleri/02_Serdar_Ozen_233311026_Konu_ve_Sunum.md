@@ -29,16 +29,16 @@ Burada anlatacağın **3 çok önemli mühendislik başarısı** var:
 
 > Projeksiyonda **Bölüm 2 (`2️⃣ NLP & Beceriler`)** açıkken şu sırayla konuş:
 
-1. **Üstteki 3 Özet Kartı:**
-   - *"Mert'in hazırladığı 5 milyon ilandan 83 teknik beceriyi çıkardık. Burada özellikle Python UDF kullanmayıp Spark JVM içinde `split + array_intersect` kullandık; `C++`, `C#`, `.NET` ve `Go/R` için özel koruma kuralları yazdık."*
+1. **Üstteki 3 Özet Kartı ve 3 Kavram Kartı:**
+   - *"Mert'in hazırladığı 5 milyon ilandan 83 teknik beceriyi çıkardık. Üstteki kavram kartlarında özetlediğimiz gibi Python UDF yerine Spark JVM içinde `split + array_intersect` kullandık; `C++`, `C#`, `.NET` sembollerini noktalama öncesi koruduk, `Go` ve `R` dillerini ise yalnızca teknik bağlamda saydık."*
 2. **Grafik 1 — En Çok Talep Edilen İlk 15 Teknik Beceri:**
-   - *"5 milyon iş ilanı genelinde açık ara lider beceriler **Python (%13.2)**, **SQL (%10.1)** ve ardından bulut üçlüsü **AWS (%8.5)**, **Microsoft Azure (%6.6)** ve **GCP (%4.4)** oldu. Ardından **Apache Spark (%4.4)** geliyor."* *(İstersen üstteki kategori filtresinden 'Yapay Zeka, ML & LLM' seçip gösterebilirsin.)*
+   - *"5 milyon iş ilanı genelinde açık ara lider beceriler **Python (%13.2)**, **SQL (%10.1)** ve ardından bulut üçlüsü **AWS (%8.5)**, **Microsoft Azure (%6.6)** ve **GCP (%4.4)** oldu. Ardından **Apache Spark (%4.4)** geliyor."* *(İstersen üstteki kategori filtresinden 'Yapay Zeka, ML & LLM' seçip gösterebilirsin; sayfa yerinden oynamadan grafik güncellenir.)*
 3. **Grafik 2 — Teknoloji Kategorileri Treemap:**
    - *"83 beceriyi 8 ana kategoriye ayırdık. Treemap'te gördüğünüz gibi toplam talebin en büyük dilimlerini Programlama Dilleri, Bulut & DevOps ve Yapay Zeka / Büyük Veri kategorileri oluşturuyor."*
-4. **Grafik 3 — Birlikte En Sık Aranan İlk 15 Teknoloji Çifti:**
+4. **Grafik 3 — Birlikte En Sık Aranan İlk 15 Teknoloji Çifti (Co-occurrence):**
    - *"Sektör teknolojileri tek başına istemiyor. En sık birlikte aranan ikili **Python + SQL**, onu **Python + AWS** ve **AWS + Azure** takip ediyor."*
-5. **En Alttaki Canlı Dönüşüm Örneği:**
-   - *"Bakın gerçek bir ilanın ham metninden sistemimiz noktalama ve gereksiz kelimeleri temizleyip alttaki mavi beceri rozetlerini otomatik çıkarıyor. Şimdi bu becerilerin yıllara, şehirlere ve sektörlere göre nasıl değiştiğini anlatması için sözü Taha'ya veriyorum."* *(Alttaki **Sonraki: 3️⃣ Zaman & Sektör ➡️** butonuna bas.)*
+5. **En Alttaki Örnek İlan Üzerinde Beceri Çıkarımı:**
+   - *"Bakın gerçek bir ilanın başlığı ve ham metin kesitinden sistemimiz alttaki mavi beceri rozetlerini otomatik çıkarıyor. Şimdi bu becerilerin yıllara, şehirlere ve sektörlere göre nasıl değiştiğini anlatması için sözü Taha'ya veriyorum."* *(Alttaki **Sonraki: 3️⃣ Zaman & Sektör ➡️** butonuna bas — sayfa otomatik olarak Taha'nın bölümünün en başından açılacaktır.)*
 
 ---
 

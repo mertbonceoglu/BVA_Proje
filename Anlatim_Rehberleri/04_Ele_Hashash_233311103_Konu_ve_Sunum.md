@@ -32,8 +32,9 @@ Teknik akış şöyle işler:
 
 > Projeksiyonda **Bölüm 4 (`4️⃣ MLlib & Demo`)** açıkken şu sırayla konuş:
 
-1. **Üstteki 3 Büyük Başarı Kartı:**
+1. **Üstteki 3 Büyük Başarı Kartı ve 3 Kavram Kartı:**
    - *"1 milyon iş ilanı üzerinde (%80 eğitim, %20 test) Spark MLlib ile iki model eğittik: **Logistic Regression %91.99 doğruluk (0.919 F1)** alarak Naive Bayes'i (%77.45) geçti. Ayrıca eğittiğimiz modeli **5 milyon ilanın tamamına** saniyede **22.451 ilan** hızıyla uyguladık."*
+   - Hemen altındaki 3 kavram kartını kısaca açıkla: **TF-IDF + L2 Normalizasyonu**, **Logistic Regression vs Naive Bayes** farkı ve **K-Means & PCA**.
 2. **Grafik 1 — Hata Matrisi (Confusion Matrix):**
    - *"200 bin test ilanı üzerindeki hata matrisinde köşegen üzerindeki koyu mavi kareler doğru tahminleri gösteriyor. Tüm 6 meslek alanında çok temiz ayrım sağladık."*
 3. **Grafik 2 — K-Means (`k=6`) Beceri Kümeleri ve Ortalama Maaşlar:**
@@ -41,8 +42,8 @@ Teknik akış şöyle işler:
 4. **Grafik 3 — PCA 2B Küme Projeksiyonu:**
    - *"Yüksek boyutlu beceri vektörlerini Spark PCA ile 2 boyuta indirgediğimizde her teknoloji ekosisteminin uzayda ayrı bölgelerde kümelendiğini görüyoruz."*
 5. **Canlı İş İlanı Sınıflandırıcı Demo (Sunumun En Etkileyici Anı!):**
-   - *"Şimdi modelimizi canlı test edelim!"* de ve sırayla **🧱 Büyük Veri Mühendisi** veya **☁️ Cloud / DevOps** butonuna tıkla (istersen başlığa/açıklamaya hocanın söylediği bir teknolojiyi de yaz!).
-   - *"Gördüğünüz gibi model metindeki becerileri anında çıkardı, %99+ güvenle meslek alanını ve K-Means kümesini tahmin etti. Şimdi tüm bu sistemin büyük veri altındaki hız ve performans deneylerini anlatması için sözü Mulham'a bırakıyorum."* *(Alttaki **Sonraki: 5️⃣ Benchmark ➡️** butonuna bas.)*
+   - *"Şimdi modelimizi canlı test edelim!"* de ve sırayla **🧱 Büyük Veri Mühendisi** veya **☁️ Cloud / DevOps** butonuna tıkla (sayfa yerinden oynamadan anında güncellenir; istersen başlığa/açıklamaya hocanın söylediği bir teknolojiyi de yazabilirsin).
+   - *"Gördüğünüz gibi model metindeki becerileri anında çıkardı, %99+ güvenle meslek alanını ve K-Means kümesini tahmin etti. Şimdi tüm bu sistemin büyük veri altındaki hız ve performans deneylerini anlatması için sözü Mulham'a bırakıyorum."* *(Alttaki **Sonraki: 5️⃣ Benchmark ➡️** butonuna bas — sayfa otomatik olarak Mulham'ın bölümünün en başından açılacaktır.)*
 
 ---
 

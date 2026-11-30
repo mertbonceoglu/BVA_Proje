@@ -16,43 +16,43 @@ Bu rehber, 5 arkadaşın derste web arayüzü (`baslat_dashboard.bat` -> `http:/
 
 ## 2. 15 Dakikalık Dakika-Dakika Sunum Akışı
 
-### 00:00 – 03:00 | Mert Bönceoğlu (233311006) — *Sekme 1: Mimari & Veri Mühendisliği*
-- **Açılacak Yer:** Ekranın sol panelini (Araştırma Sorusu + Ekip) kısaca tanıt, ardından **Sekme 1**'i aç.
+> **Arayüz Notu:** Ana başlık ve 4 KPI özeti yalnızca **1. Bölüm'ün başında** (ve *"Tüm Bölümleri Alt Alta Göster"* modunun en üstünde) görünür. Sol paneldeki tıklanabilir butonlardan veya her bölümün en altındaki **"Sonraki ➡️"** butonundan geçiş yapıldığında sayfa otomatik olarak yeni bölümün **en başından** açılır. Kişiye özel detaylı konuşma metinleri `Anlatim_Rehberleri/` klasöründedir.
+
+### 00:00 – 03:00 | Mert Bönceoğlu (233311006) — *Bölüm 1: 1️⃣ Veri & Mimari*
+- **Açılacak Yer:** Ekran zaten **1️⃣ Veri & Mimari** ile açılır (en üstte Proje Başlığı, Araştırma Sorusu ve 4 KPI Kartı yer alır).
 - **Ne Söyleyecek?**
   - *"Projemizin amacı, milyonlarca iş ilanından sektörlerin talep ettiği teknik becerileri çıkarmak ve 'Hangi teknik yetkinliklerin talebi zaman içinde artıyor?' sorusunu hem analitik hem de Büyük Veri mühendisliği açısından yanıtlamaktır."*
-  - 3 açık kaynak veri setinden (`LinkedIn 2023`, `LinkedIn 2024`, `NA Tech 2025-2026`) **34.588** gerçek teknik ilanı süzdük, 6 meslek alanına ayırdık ve **100 bin, 1 milyon, 5 milyon** satıra ölçekledik.
-  - Sol alttaki **Meslek Alanı Dağılımı** ve sağ alttaki **14 Çeyrek Zaman Dağılımı** grafiklerini gösterip sözü Serdar'a bırak.
+  - 5 kutulu boru hattı akışını, 3 açık kaynak veri setini (`34.588` teknik ilan), **100K / 1M / 5M** ölçek kartlarını ve altındaki 3 kavram kartını (*Taksonomi Sınıflandırması*, *Sentetik Ölçekleme*, *Parquet & Bölümleme*) özetle.
+  - Alt alta yer alan **Meslek Alanı Dağılımı** ve **14 Çeyrek Zaman Dağılımı** grafiklerini gösterip en alttaki **Sonraki: 2️⃣ NLP & Beceriler ➡️** butonuyla sözü Serdar'a bırak.
 
-### 03:00 – 06:00 | Serdar Özen (233311026) — *Sekme 2: NLP & Beceri Çıkarımı*
-- **Açılacak Yer:** **Sekme 2**'yi aç.
+### 03:00 – 06:00 | Serdar Özen (233311026) — *Bölüm 2: 2️⃣ NLP & Beceriler*
+- **Açılacak Yer:** **2️⃣ NLP & Beceriler** (başta 3 özet kart ve 3 kavram kartı yer alır).
 - **Ne Söyleyecek?**
-  - *"Mert'in hazırladığı 5 milyon ham ilan üzerinde Python UDF kullanmadık çünkü UDF'ler JVM-Python arasında serileştirme darboğazı yaratır. Bunun yerine Spark JVM içinde `split + array_intersect` ile 83 beceriyi çıkardık."*
-  - Alttaki **Ham İlan -> Temiz Metin -> Çıkarılan Beceriler** sürgüsünü oynatıp canlı bir örneği göster (`C++`, `C#`, `.NET` özel kuralları ile `Go`/`R` bağlam kontrolünü vurgula).
-  - **Top-20 Beceri Grafiği** (`Python %13.19`, `SQL %10.10`, `AWS %8.53`), **Treemap** ve **Birlikte Aranan Beceriler** grafiğini gösterip sözü Taha'ya bırak.
+  - *"Mert'in hazırladığı 5 milyon ham ilan üzerinde Python UDF kullanmadık çünkü UDF'ler JVM-Python arasında serileştirme darboğazı yaratır. Bunun yerine Spark JVM içinde `split + array_intersect` ile 83 beceriyi çıkardık; `C++`, `C#`, `.NET` ve `Go/R` için özel bağlam koruması uyguladık."*
+  - Tam genişlikteki **İlk 15 Beceri** (`Python %13.2`, `SQL %10.1`, `AWS %8.5`), **Treemap** ve **Birlikte Aranan İlk 15 Teknoloji Çifti** grafiklerini göster.
+  - En alttaki **Örnek İlan Üzerinde Beceri Çıkarımı** sürgüsünden ham metin kesitini ve çıkan mavi beceri rozetlerini gösterip **Sonraki: 3️⃣ Zaman & Sektör ➡️** butonuyla sözü Taha'ya bırak.
 
-### 06:00 – 09:00 | Taha Kazım Gölbaşı (233311032) — *Sekme 3: Zaman, Şehir & Sektör Analitiği*
-- **Açılacak Yer:** **Sekme 3**'ü aç.
+### 06:00 – 09:00 | Taha Kazım Gölbaşı (233311032) — *Bölüm 3: 3️⃣ Zaman & Sektör*
+- **Açılacak Yer:** **3️⃣ Zaman & Sektör** (en üstte *Talep Payı Normalizasyonu*, *Spark Window (`LAG` & `DENSE_RANK`)* ve *Broadcast Join* kavram kartları yer alır).
 - **Ne Söyleyecek?**
   - *"Serdar'ın çıkardığı becerileri Spark SQL ve Broadcast Join ile şirketlerin sektör tablosuyla birleştirdik. Dönemsel hacim farkından etkilenmemek için mutlak sayı yerine dönem içi oran (`demand_share_pct`) hesaplayıp Spark Window (`LAG`, 3 çeyrek hareketli ortalama, `DENSE_RANK`) uyguladık."*
-  - **En Hızlı Artan 15 Teknoloji** grafiğini göster: **LLM, Computer Vision, Databricks, Terraform, Kubernetes** zirvede; Oracle DB/Excel/Angular gerilemiş durumda.
-  - **Sektör x Teknoloji Isı Haritası** ve **Şehir Maaşları** (`San Francisco ~$199.7K`, `New York ~$160.9K`) grafiklerini gösterip sözü Ele'ye bırak.
+  - **Çeyreklik Trend**, **Talebi En Hızlı Artan İlk 12 Teknoloji** (**LLM, Computer Vision, Databricks, Terraform, Kubernetes** zirvede), **Yıllık Sıralama**, **Sektör × İlk 10 Teknoloji Isı Haritası** ve **İlk 10 Şehir Maaşları** (`San Francisco ~$199.7K`, `New York ~$160.9K`) grafiklerini gösterip **Sonraki: 4️⃣ MLlib & Demo ➡️** butonuyla sözü Ele'ye bırak.
 
-### 09:00 – 12:00 | Ele Hashash (233311103) — *Sekme 4: MLlib & Canlı Demo*
-- **Açılacak Yer:** **Sekme 4**'ü aç.
+### 09:00 – 12:00 | Ele Hashash (233311103) — *Bölüm 4: 4️⃣ MLlib & Demo*
+- **Açılacak Yer:** **4️⃣ MLlib & Demo** (en üstte 3 başarı kartı ve *TF-IDF + L2*, *LR vs Naive Bayes*, *K-Means & PCA* kavram kartları yer alır).
 - **Ne Söyleyecek?**
-  - *"Biz sadece geçmişi saymadık, Spark MLlib ile 1 milyon ilan üzerinde (800K eğitim / 200K test) TF-IDF + Logistic Regression ve Naive Bayes modellerini kıyasladık. Logistic Regression %91.99 doğruluk ve 0.9185 F1 aldı; ayrıca 5M ilan üzerinde 222 saniyede dağıtık çıkarım yaptı."*
-  - **K-Means (k=6)** kümeleri ve **PCA 2B** grafiğinde **Databricks + Spark + Scala** kümesinin **$199.036** ile en yüksek maaşlı küme olduğunu göster.
-  - **En etkileyici an:** Sayfanın en altındaki **"Canlı İş İlanı Sınıflandırıcı"** bölümünde 2 hazır butona (`AI / LLM Mühendisi`, `Büyük Veri Mühendisi`) tıkla ve modelin anında becerileri ayıklayıp %99+ güvenle meslek alanını tahmin etmesini göster! Sözü Mulham'a bırak.
+  - *"Spark MLlib ile 1 milyon ilan üzerinde (800K eğitim / 200K test) TF-IDF + Logistic Regression (%91.99 doğruluk, 0.919 F1) ve Naive Bayes (%77.45) modellerini kıyasladık; ayrıca 5M ilanda saniyede 22.451 ilan hızında dağıtık çıkarım yaptık."*
+  - **Hata Matrisi**, **K-Means (k=6) Maaş Grafiği** (`Databricks + Spark + Scala` kümesi **$199.036** ile zirvede) ve **PCA 2B** grafiğini göster.
+  - En alttaki **"🎯 Canlı İş İlanı Sınıflandırıcı & Beceri Çıkarıcı Demo"** bölümünde hazır butonlara basıp modelin sayfa zıplamadan anında becerileri çıkarıp %99+ güvenle tahmin üretmesini göster! Ardından **Sonraki: 5️⃣ Benchmark ➡️** butonuyla sözü Mulham'a bırak.
 
-### 12:00 – 15:00 | Mulham Zrık (233311127) — *Sekme 5 & 6: Performans Deneyleri & Kapanış*
-- **Açılacak Yer:** **Sekme 5**'i aç.
+### 12:00 – 15:00 | Mulham Zrık (233311127) — *Bölüm 5: 5️⃣ Benchmark & Kapanış*
+- **Açılacak Yer:** **5️⃣ Benchmark** (her deneyin üstünde 3 özet kartı, altında büyük grafikler ve sarı **💡 Terim & Neden-Sonuç** kutusu bulunur).
 - **Ne Söyleyecek?**
-  - *"Büyük Veri dersinin kalbi olan performans ve neden-sonuç analizlerini burada yaptık:"*
-  - **100K -> 1M -> 5M Ölçek:** 100K'da throughput `4.463 satır/sn` iken 1M ve 5M'de sabit JVM maliyeti amortize olduğu için `~8.250 satır/sn`'ye çıktı.
-  - **CSV vs Parquet (5M):** Diskte %51.2 tasarruf (`4.6 GB -> 2.25 GB`), seçici sorguda **15.1 kat hız** (`4.19s -> 0.28s`) -> *Nedeni: Sütun bazlı depolama, Column Pruning ve Predicate Pushdown.*
-  - **Pandas vs PySpark (5M):** PySpark `19.9s`, Pandas `112.4s` (**5.65x hızlı**).
-  - **BroadcastHashJoin vs SortMergeJoin:** `0.68s` vs `1.87s` (**2.76x hızlı**) -> *Nedeni: 5M satırın Shuffle edilmemesi.*
-  - Son olarak **Sekme 6**'ya tıklayıp 10 sınav sorusunu da sisteme entegre ettiğimizi belirterek sunumu kapat.
+  - **100K → 1M → 5M Ölçek:** 100K'da throughput `4.463 satır/sn` iken 1M ve 5M'de sabit JVM maliyeti amortize olduğu için `~8.250 satır/sn`'ye çıktı.
+  - **CSV vs Parquet (5M):** Diskte %51.2 tasarruf (`4.599 MB -> 2.246 MB`), seçici sorguda **15.1x hız** (`4.19s -> 0.28s`), tam taramada **17.2x hız** -> *Nedeni: Sütun bazlı depolama, Column Pruning ve Predicate Pushdown.*
+  - **Pandas vs PySpark (5M):** PySpark `19.90s`, Pandas `112.37s` (**5.65x hızlı**).
+  - **Paralellik (`local[1..16]`) & Join:** Amdahl Yasası / I/O paylaşımı nedeniyle hızlanma 4 çekirdekte `2.18x` ile doyarken; **BroadcastHashJoin** (`0.68s`) Shuffle yapan **SortMergeJoin**'den (`1.87s`) **2.76x hızlı** çalıştı.
+  - Kapanışta projenin Git deposu, Teknik Rapor ve 10 sınav sorusunu içeren **`Proje12_10_Sinav_Sorusu.docx`** Word dosyasıyla teslim edildiğini belirterek soruları al.
 
 ---
 
@@ -99,7 +99,7 @@ Bu rehber, 5 arkadaşın derste web arayüzü (`baslat_dashboard.bat` -> `http:/
 13. **Soru: Pandas ile PySpark arasındaki fark deneyinizde nasıl çıktı?**  
     *Cevap:* 5M satırda Pandas tek çekirdekte `112.37 sn` sürerken ve `8.5 GB` RAM'e çıkarken, PySpark 16 izlekle `19.90 sn` (**5.65x hızlı**) sürdü.
 
-14. **Soru: Canlı demo (Sekme 4) sunum sırasında arkada Spark'ı yeniden başlatıyor mu?**  
+14. **Soru: Canlı demo (Bölüm 4) sunum sırasında arkada Spark'ı yeniden başlatıyor mu?**  
     *Cevap:* Hayır! Aşama 4'te eğitilen Spark MLlib modelinin kelime hazinesi, IDF vektörleri, Logistic Regression katsayıları ve K-Means merkezleri `live_predictor.json` olarak dışa aktarıldı. Web arayüzü aynı matematiksel TF-IDF + Softmax hesabını milisaniyeler içinde yapar.
 
 15. **Soru: Bu projede tüm grup üyeleri nasıl katkı sağladı?**  

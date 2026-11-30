@@ -1,7 +1,10 @@
 # Proje 12 — Herkes İçin Genel Konu Anlatımı ve Büyük Resim Rehberi
 
 > **Bu dosya kimin için?** 5 ekip arkadaşının tamamı (`Mert`, `Serdar`, `Taha`, `Ele`, `Mulham`) içindir.  
-> Hoca derste *"Herkes projenin tamamına hakim olacak"* dediği için, kendi konuna çalışmadan önce bu dosyayı **10 dakikada** okuman yeterli. Web arayüzünde yazıları minimumda tuttuk ki sınıftaki projeksiyondan grafikler kocaman ve net görünsün; **konuyu öğrenmek ve derste sözel olarak anlatmak için bu dosyayı kullanacaksınız.**
+> Hoca derste *"Herkes projenin tamamına hakim olacak"* dediği için, kendi konuna çalışmadan önce bu dosyayı **10 dakikada** okuman yeterli.  
+>
+> **Sunum Arayüzü Nasıl Çalışır?**  
+> 120 kişilik sınıfta projeksiyondan rahat okunması için arayüz aydınlık, büyük puntolu ve tek sütunlu geniş grafiklerle tasarlandı. Ana başlık ve 4 KPI özeti yalnızca **1. bölümün başında** görünür; sol paneldeki ekip butonlarından veya bölüm sonlarındaki **Sonraki ➡️** butonundan geçiş yaptığında yeni bölüm otomatik olarak sayfanın **en başından** açılır. Ekranda sadece terimler için 1 cümlelik kısa hatırlatma kartları vardır; detaylı sözel anlatımı aşağıdaki ve kendi bireysel rehberindeki notlardan yapacaksınız. (10 sınav sorusu ise ayrı Word dosyası `Proje12_10_Sinav_Sorusu.docx` olarak hazırlanmıştır.)
 
 ---
 

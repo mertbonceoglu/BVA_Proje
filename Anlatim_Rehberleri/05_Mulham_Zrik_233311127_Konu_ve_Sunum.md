@@ -40,17 +40,17 @@ Toplam **4 büyük performans deneyi** yürüttün (tüm sayılar aynı bilgisay
 
 ## 2. Ekrana Bakarak Derste Ne Anlatacaksın? (Adım Adım)
 
-> Projeksiyonda **Bölüm 5 (`5️⃣ Benchmark`)** açıkken şu sırayla konuş (tüm yorumlar kısa özet kartların altında büyük grafiklerde hazır!):
+> Projeksiyonda **Bölüm 5 (`5️⃣ Benchmark`)** açıkken şu sırayla konuş (her deneyin altında büyük sarı **💡 Terim & Neden-Sonuç** kutusu hazır duruyor; o kutuları işaret ederek anlat):
 
-1. **Deney 1 — Ölçek Grafikleri (`100K · 1M · 5M`):**
+1. **Deney 1 — Ölçek Grafikleri (`100K · 1M · 5M`) + `Throughput & JVM Amortizasyonu`:**
    - *"100 binden 5 milyon kayda ölçekledik. İkinci grafikte gördüğünüz gibi 100K'da saniyede 4.463 satır işlerken, 1M ve 5M'de ~8.250 satır/sn'ye çıktık. Nedeni: Spark'ın sabit JVM ve planlama maliyeti büyük veride milyonlarca satıra bölünerek amortize oldu."*
-2. **Deney 2 — CSV vs Parquet Grafikleri:**
-   - *"Parquet diskte **%51.2** daha az yer kapladı (4.6 GB → 2.25 GB) ve seçici sorguda CSV'den **15.1 kat**, tam taramada **17.2 kat** hızlı çalıştı. Nedeni: Sütun bazlı depolama sayesinde 850 karakterlik metin sütununu hiç okumadan (**Column Pruning**) sadece gereken 3 sütunu çekmemizdir."*
-3. **Deney 3 — Pandas vs PySpark Grafiği:**
-   - *"5 milyon satırda tek çekirdekli Pandas **112.4 saniye** sürerken PySpark **19.9 saniyede** (**5.65 kat hızlı**) bitirdi."*
-4. **Deney 4 — Paralellik (`local[1..16]`) ve Join Grafikleri:**
+2. **Deney 2 — CSV vs Parquet Grafikleri + `Column Pruning & Predicate Pushdown`:**
+   - *"Parquet diskte **%51.2** daha az yer kapladı (4.599 MB → 2.246 MB) ve seçici sorguda CSV'den **15.1 kat**, tam taramada **17.2 kat** hızlı çalıştı. Nedeni: Sütun bazlı depolama sayesinde 850 karakterlik metin sütununu hiç okumadan (**Column Pruning**) sadece gereken 3 sütunu çekmemizdir."*
+3. **Deney 3 — Pandas vs PySpark Grafiği + `Tek Çekirdek vs Dağıtık Paralellik`:**
+   - *"5 milyon satırda tek çekirdekli Pandas **112.4 saniye** sürerken PySpark **19.9 saniyede** (**5.65 kat hızlı**) bitirdi ve daha az bellek tüketti."*
+4. **Deney 4 — Paralellik (`local[1..16]`) ve Join Grafikleri + `Amdahl Yasası & Shuffle Maliyeti`:**
    - *"Çekirdek sayısını 1'den 16'ya çıkardığımızda hızlanma 4 çekirdekte **2.18x** ile tepe yapıp doydu; çünkü Amdahl Yasası gereği disk G/Ç paylaşımı ve shuffle senkronizasyonu doğrusal 16x'i sınırlar."*
-   - *"Son grafikte ise 5M satırda **BroadcastHashJoin** (`0.68 sn`), Shuffle yapan **SortMergeJoin**'den (`1.87 sn`) **2.76 kat** hızlı çalıştı. Dinlediğiniz için teşekkür ederiz, sorularınızı alabiliriz."*
+   - *"Son grafikte ise 5M satırda **BroadcastHashJoin** (`0.68 sn`), Shuffle yapan **SortMergeJoin**'den (`1.87 sn`) **2.76 kat** hızlı çalıştı. Projemizin kodları Git'te, teknik raporumuz ve 10 sınav sorusu da Word/Markdown belgeleri olarak hazır. Dinlediğiniz için teşekkür ederiz, sorularınızı alabiliriz."*
 
 ---
 

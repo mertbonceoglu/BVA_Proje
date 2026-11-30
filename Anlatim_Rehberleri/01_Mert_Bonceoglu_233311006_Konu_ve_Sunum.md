@@ -34,16 +34,18 @@ Büyük Veri projesinde çöp veriyle veya küçük bir Excel dosyasıyla başla
 > Projeksiyonda **Bölüm 1 (`1️⃣ Veri & Mimari`)** açıkken şu sırayla konuş:
 
 1. **Giriş (Üst Başlık + Araştırma Sorusu + 4 KPI Kartı):**
+   - *(Not: Ana başlık ve 4 KPI kartı sadece senin bölümünün en üstünde yer alır, diğer bölümlerde tekrar etmez.)*
    - *"Merhaba hocam, arkadaşlar. Projemiz Büyük Ölçekli İş İlanları ve Beceri Analizi. Temel araştırma sorumuz: **Hangi teknik yetkinliklerin talebi zaman içinde artıyor?**"*
    - Üstteki 4 büyük kartı işaret et: *"Toplam **5 milyon** iş ilanını, **34.588 gerçek açık kaynak ilan** çekirdeğinden ölçekleyerek **83 teknik beceri** üzerinden inceledik."*
 2. **5 Kutulu Boru Hattı Akışı:**
    - *"Sistemimiz birbirinden kopuk parçalar değil, tek bir Spark boru hattıdır: Ben veriyi hazırlayıp 100K–1M–5M ölçeklerine getiriyorum; Serdar metinlerden beceri çıkarıyor; Taha zaman ve sektör trendlerini hesaplıyor; Ele makine öğrenmesi modellerini eğitiyor; Mulham ise performans deneylerini yürütüyor."*
-3. **Kaynak Veri & Ölçek Kartları:**
+3. **Kaynak Veri, Ölçek Kartları ve 3 Temel Kavram Kartı:**
    - *"2023, 2024 ve 2025–2026 dönemine ait 3 açık kaynak veri setinden yaklaşık 170 bin ilanı tarayıp 34.588 teknik ilanı süzdük ve CSV + Parquet + Partitioned Parquet olarak 100 bin, 1 milyon ve 5 milyon kayda ölçekledik."*
+   - Kartların altındaki 3 kavram kutusuna kısaca değin: **Taksonomi Sınıflandırması** (6 meslek grubu), **Sentetik Ölçekleme** (istatistiksel dağılım korunarak 5M'ye genişletme) ve **Parquet & Yıl Bölümleme**.
 4. **Grafik 1 — Meslek Alanı Dağılımı ve Ort. Maaş:**
    - *"5 milyon ilanın çoğunluğunu Backend & Yazılım (~2.96M) oluştururken, en yüksek ortalama maaşın **Veri Bilimi, Yapay Zeka & Analitik** (**\$177.662**) ve **Bulut/DevOps** (**\$161.482**) alanlarında olduğunu görüyoruz."*
 5. **Grafik 2 — 14 Çeyrek Zaman Dağılımı:**
-   - *"Verimiz 2023-Q1'den 2026-Q2'ye kadar kesintisiz 14 çeyreğe yayılmış durumda. Şimdi bu ham ilanlardan teknik becerilerin nasıl çıkarıldığını anlatması için sözü Serdar'a bırakıyorum."* *(En alttaki **Sonraki: 2️⃣ NLP & Beceriler ➡️** butonuna bas.)*
+   - *"Verimiz 2023-Q1'den 2026-Q2'ye kadar kesintisiz 14 çeyreğe yayılmış durumda. Şimdi bu ham ilanlardan teknik becerilerin nasıl çıkarıldığını anlatması için sözü Serdar'a bırakıyorum."* *(En alttaki **Sonraki: 2️⃣ NLP & Beceriler ➡️** butonuna bas — ekran otomatik olarak Serdar'ın bölümünün en başından açılacaktır.)*
 
 ---
 

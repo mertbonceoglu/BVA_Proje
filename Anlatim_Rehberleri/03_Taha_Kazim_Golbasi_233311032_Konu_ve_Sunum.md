@@ -31,17 +31,17 @@ Projemizin temel araştırma sorusu şudur: **"Hangi teknik yetkinliklerin taleb
 
 > Projeksiyonda **Bölüm 3 (`3️⃣ Zaman & Sektör`)** açıkken şu sırayla konuş:
 
-1. **Giriş + Grafik 1 (Çeyreklik Trend Çizgisi):**
-   - *"Serdar'ın çıkardığı becerileri şirket-sektör tablosuyla Broadcast Join yaptık ve Spark SQL + Window fonksiyonlarıyla 14 çeyrek boyunca inceledik."*
+1. **Üstteki 3 Kavram Kartı + Grafik 1 (Çeyreklik Trend Çizgisi):**
+   - *"Serdar'ın çıkardığı becerileri üstteki kartlarda gördüğünüz **Broadcast Join** yöntemiyle şirket-sektör tablosuyla birleştirdik. Çeyrekler arası ilan hacmi değiştiği için **Talep Payı Normalizasyonu (`demand_share_pct`)** ve **Spark Window (`LAG` & `DENSE_RANK`)** uyguladık."*
    - Çizgi grafiği işaret et: *"Özellikle 2024 sonundan 2026'ya doğru **LLM, Databricks, Kubernetes ve PyTorch** paylarının hızla tırmandığını görüyoruz."* *(İstersen radio butondan '3-Çeyrek Hareketli Ortalama'ya tıklayıp çizginin nasıl pürüzsüzleştiğini göster.)*
 2. **Grafik 2 — Talebi En Hızlı Artan İlk 12 Teknoloji (Araştırma Sorusu Yanıtı):**
    - *"Araştırma sorumuzun net cevabı bu grafikte: 2023 ortalamasına kıyasla 2025–2026 döneminde payını oransal olarak en çok artıran teknolojiler **LLM (+%11.347)**, **Computer Vision (+%4.973)**, **Databricks (+%3.952)**, **Terraform (+%2.912)** ve **Kubernetes (+%2.772)** oldu. Buna karşılık Oracle DB ve Excel gibi geleneksel teknolojiler pay kaybetti."*
 3. **Grafik 3 — Yıllık Popülerlik Sıralaması (`DENSE_RANK`):**
    - *"Spark Window `DENSE_RANK` fonksiyonuyla yıllara göre ilk 10 sıralama değişimini çıkardık. Yapay zeka ve modern bulut araçları 2023'te alt sıralardayken 2025–2026'da üst sıralara tırmandı."*
-4. **Grafik 4 — Sektör × Teknoloji Isı Haritası:**
+4. **Grafik 4 — Sektör × İlk 10 Teknoloji Isı Haritası:**
    - *"Broadcast Join sayesinde teknoloji talebini 8 sektöre böldük. Örneğin AI & Data Platforms sektöründe Python ve LLM yoğunlaşırken, Cybersecurity sektöründe Kubernetes/AWS ve güvenlik araçları öne çıkıyor."*
-5. **Grafik 5 — Şehirler ve Maaşlar:**
-   - *"Şehir kırılımında ise hacim olarak **New York (178K ilan)** ve **San Francisco (176K ilan)** başı çekerken, ortalama maaşta San Francisco **\$199.696** ile zirvede. Şimdi bu verilerle makine öğrenmesi modellerini nasıl eğittiğimizi anlatması için sözü Ele'ye veriyorum."* *(Alttaki **Sonraki: 4️⃣ MLlib & Demo ➡️** butonuna bas.)*
+5. **Grafik 5 — İlk 10 Şehir ve Ortalama Maaşlar:**
+   - *"Şehir kırılımında ise hacim olarak **New York (178K ilan)** ve **San Francisco (176K ilan)** başı çekerken, ortalama maaşta San Francisco **\$199.696** ile zirvede. Şimdi bu verilerle makine öğrenmesi modellerini nasıl eğittiğimizi anlatması için sözü Ele'ye veriyorum."* *(Alttaki **Sonraki: 4️⃣ MLlib & Demo ➡️** butonuna bas — sayfa otomatik olarak Ele'nin bölümünün en başından açılacaktır.)*
 
 ---
 
