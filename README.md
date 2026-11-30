@@ -16,7 +16,7 @@
 | **233311026** | **Serdar Özen** | Öğrenci 2 | [`src/stage2_nlp_skill_extraction.py`](src/stage2_nlp_skill_extraction.py) | Python UDF darboğazı olmadan Native JVM `split + array_intersect` + çok-kelimeli ifade eşleştirmesiyle 5M ilandan 83 teknik beceri çıkarımı ve `LATERAL VIEW posexplode` co-occurrence analizi |
 | **233311032** | **Taha Kazım Gölbaşı** | Öğrenci 3 | [`src/stage3_spark_analytics.py`](src/stage3_spark_analytics.py) | Spark SQL, Broadcast Join (`company_sectors` ve `skills_taxonomy`) ve Window (`LAG`, 3-çeyrek hareketli ortalama, `DENSE_RANK`) fonksiyonlarıyla zaman/şehir/sektör/maaş analitiği |
 | **233311103** | **Ele Hashash** | Öğrenci 4 | [`src/stage4_mllib_models.py`](src/stage4_mllib_models.py) | Spark MLlib ile TF-IDF + L2 normalizasyon boru hattı, Multinomial Logistic Regression (%91.99 doğruluk) vs Naive Bayes (%77.45) sınıflandırma, 5M batch çıkarım, K-Means/PCA kümeleme ve canlı demo modeli |
-| **233311127** | **Mulham Zrık** | Öğrenci 5 | [`src/stage5_benchmarks.py`](src/stage5_benchmarks.py) & [`app.py`](app.py) | 100K/1M/5M ölçek, CSV vs Parquet vs Partitioned Parquet, `local[1..16]` paralellik, Pandas vs PySpark, BroadcastHashJoin vs SortMergeJoin deneyleri ve 6 sekmeli Streamlit + Plotly Web Dashboard |
+| **233311127** | **Mulham Zrık** | Öğrenci 5 | [`src/stage5_benchmarks.py`](src/stage5_benchmarks.py) & [`app.py`](app.py) | 100K/1M/5M ölçek, CSV vs Parquet vs Partitioned Parquet, `local[1..16]` paralellik, Pandas vs PySpark, BroadcastHashJoin vs SortMergeJoin deneyleri ve 5 sekmeli projeksiyon uyumlu Streamlit + Plotly Web Dashboard |
 
 ---
 
@@ -73,6 +73,6 @@ Hazır hesaplanmış özet artefaktları (`artifacts/`) doğrudan depoda bulundu
 
 - **Mimari Şema:** [`docs/MIMARI_SEMA.md`](docs/MIMARI_SEMA.md)
 - **Kısa Teknik Rapor:** [`docs/TEKNIK_RAPOR.md`](docs/TEKNIK_RAPOR.md)
-- **10 Sınav Sorusu (5 Seçenekli + Cevap Anahtarı):** [`docs/SINAV_SORULARI_10_ADET.md`](docs/SINAV_SORULARI_10_ADET.md)
-- **Ekip Sunum ve Soru-Cevap Rehberi:** [`docs/SUNUM_VE_EKIP_REHBERI.md`](docs/SUNUM_VE_EKIP_REHBERI.md)
+- **10 Sınav Sorusu (Word Teslimat):** [`Proje12_10_Sinav_Sorusu.docx`](Proje12_10_Sinav_Sorusu.docx) (ve Markdown yedeği: [`docs/SINAV_SORULARI_10_ADET.md`](docs/SINAV_SORULARI_10_ADET.md))
+- **Ekip Konu Anlatımı ve Sunum Rehberleri:** [`Anlatim_Rehberleri/`](Anlatim_Rehberleri/00_HERKES_ICIN_GENEL_KONU_ANLATIMI.md)
 - **Jupyter Notebook:** [`notebooks/Proje12_Is_Ilanlari_ve_Beceri_Analizi.ipynb`](notebooks/Proje12_Is_Ilanlari_ve_Beceri_Analizi.ipynb)
