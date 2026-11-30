@@ -10,7 +10,7 @@ ARTIFACTS_DIR = ROOT_DIR / "artifacts"
 ANALYTICS_DIR = ARTIFACTS_DIR / "analytics"
 ML_DIR = ARTIFACTS_DIR / "ml"
 BENCHMARKS_DIR = ARTIFACTS_DIR / "benchmarks"
-DOCS_DIR = ROOT_DIR / "docs"
+DOCS_DIR = ROOT_DIR / "Teslim_Belgeleri"
 NOTEBOOKS_DIR = ROOT_DIR / "notebooks"
 RUNTIME_DIR = ROOT_DIR / ".runtime"
 

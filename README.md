@@ -51,7 +51,7 @@ Toplam **34.588** gerçek teknik iş ilanı ve **6.871** benzersiz şirket çeki
    ```
 2. Taşınabilir OpenJDK 17 ve Windows Hadoop (`winutils.exe`, `hadoop.dll`) bileşenlerini indirin:
    ```powershell
-   .\.venv\Scripts\python.exe scripts/setup_runtime.py
+   .\.venv\Scripts\python.exe -m src.setup_runtime
    ```
 
 ### Web Dashboard'u Başlatma (Sunum İçin)
@@ -69,10 +69,13 @@ Hazır hesaplanmış özet artefaktları (`artifacts/`) doğrudan depoda bulundu
 
 ---
 
-## 5. Teslimat Dosyaları
+## 5. Klasör Yapısı ve Teslimat Dosyaları
 
-- **Mimari Şema:** [`docs/MIMARI_SEMA.md`](docs/MIMARI_SEMA.md)
-- **Kısa Teknik Rapor:** [`docs/TEKNIK_RAPOR.md`](docs/TEKNIK_RAPOR.md)
-- **10 Sınav Sorusu (Word Teslimat):** [`Proje12_10_Sinav_Sorusu.docx`](Proje12_10_Sinav_Sorusu.docx) (ve Markdown yedeği: [`docs/SINAV_SORULARI_10_ADET.md`](docs/SINAV_SORULARI_10_ADET.md))
-- **Ekip Konu Anlatımı ve Sunum Rehberleri:** [`Anlatim_Rehberleri/`](Anlatim_Rehberleri/00_HERKES_ICIN_GENEL_KONU_ANLATIMI.md)
+- **Sunum Web Uygulaması:** [`app.py`](app.py) / [`baslat_dashboard.bat`](baslat_dashboard.bat)
+- **Veri & PySpark Modülleri:** [`src/`](src/) (`stage1..stage5`, `setup_runtime.py`, `export_exam_docx.py`)
+- **Teslim Belgeleri (`Teslim_Belgeleri/`):**
+  - Mimari Şema: [`Teslim_Belgeleri/MIMARI_SEMA.md`](Teslim_Belgeleri/MIMARI_SEMA.md)
+  - Kısa Teknik Rapor: [`Teslim_Belgeleri/TEKNIK_RAPOR.md`](Teslim_Belgeleri/TEKNIK_RAPOR.md)
+  - 10 Sınav Sorusu (Word): [`Teslim_Belgeleri/Proje12_10_Sinav_Sorusu.docx`](Teslim_Belgeleri/Proje12_10_Sinav_Sorusu.docx)
+- **Ekip Sunum & Konu Anlatım Rehberleri:** [`Sunum_ve_Anlatim_Rehberleri/`](Sunum_ve_Anlatim_Rehberleri/00_Genel_Konu_Anlatimi_Herkes_Okusun.md)
 - **Jupyter Notebook:** [`notebooks/Proje12_Is_Ilanlari_ve_Beceri_Analizi.ipynb`](notebooks/Proje12_Is_Ilanlari_ve_Beceri_Analizi.ipynb)

@@ -17,7 +17,7 @@ Bu nedenle proje **Apache Spark (PySpark)** merkezli 5 aşamalı bir boru hattı
 4. **Spark MLlib Sınıflandırma & K-Means Kümeleme (`stage4_mllib_models.py`)**
 5. **Büyük Veri Performans Deneyleri & Web Sunum (`stage5_benchmarks.py`, `app.py`)**
 
-Mimari diyagram [`docs/MIMARI_SEMA.md`](MIMARI_SEMA.md) dosyasında yer almaktadır.
+Mimari diyagram [`Teslim_Belgeleri/MIMARI_SEMA.md`](MIMARI_SEMA.md) dosyasında yer almaktadır.
 
 ---
 

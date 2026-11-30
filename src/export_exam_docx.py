@@ -76,7 +76,8 @@ def main() -> None:
         row_cells[1].text = q["answer"]
         row_cells[2].text = q["explanation"]
 
-    out_path = ROOT / "Proje12_10_Sinav_Sorusu.docx"
+    out_path = ROOT / "Teslim_Belgeleri" / "Proje12_10_Sinav_Sorusu.docx"
+    out_path.parent.mkdir(parents=True, exist_ok=True)
     doc.save(str(out_path))
     print(f"[OK] Word sınav soruları belgesi oluşturuldu: {out_path}")
 
