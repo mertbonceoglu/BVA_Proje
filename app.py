@@ -220,8 +220,53 @@ SECTIONS = [
     {"id": 1, "short": "2️⃣ NLP & Beceriler", "student": "233311026 · Serdar Özen"},
     {"id": 2, "short": "3️⃣ Zaman & Sektör", "student": "233311032 · Taha Kazım Gölbaşı"},
     {"id": 3, "short": "4️⃣ MLlib & Demo", "student": "233311103 · Ele Hashash"},
-    {"id": 4, "short": "5️⃣ Benchmark", "student": "233311127 · Mulham Zrık"},
+    {"id": 4, "short": "5️⃣ Performans Deneyleri", "student": "233311127 · Mulham Zrık"},
 ]
+
+SECTORS_TR = {
+    "AI & Data Platforms": "Yapay Zeka & Veri Platformları",
+    "Cloud & Enterprise SaaS": "Bulut & Kurumsal Yazılım (SaaS)",
+    "Cybersecurity & Defense Tech": "Siber Güvenlik & Savunma",
+    "E-Commerce & Consumer Tech": "E-Ticaret & Tüketici Teknolojisi",
+    "FinTech & Banking": "FinTech & Bankacılık",
+    "Hardware, Telecom & IoT": "Donanım, Telekom & IoT",
+    "HealthTech & BioInformatics": "Sağlık Teknolojileri & Biyoenformatik",
+    "IT Consulting & Digital Services": "BT Danışmanlığı & Dijital Hizmetler",
+}
+
+SKILL_CATEGORIES_TR = {
+    "BI & Veri Görselleştirme": "İş Zekası (BI) & Veri Görselleştirme",
+    "Web & Backend Framework": "Web & Backend Çatıları",
+}
+
+CLUSTER_SHORT_TR = {
+    0: "K1: Web, Mobil & Full-Stack",
+    1: "K2: Yapay Zeka, LLM & ML",
+    2: "K3: Büyük Veri & Spark Platformları",
+    3: "K4: Kurumsal Bulut & Backend",
+    4: "K5: Konteyner, DevOps & Altyapı",
+    5: "K6: İş Zekası (BI) & Veri Ambarı",
+}
+
+CLUSTER_FULL_TR = {
+    0: "Küme 1: Web, Mobil & Full-Stack",
+    1: "Küme 2: Yapay Zeka, LLM & ML",
+    2: "Küme 3: Büyük Veri & Spark Platformları",
+    3: "Küme 4: Kurumsal Bulut & Backend",
+    4: "Küme 5: Konteyner, DevOps & Altyapı",
+    5: "Küme 6: İş Zekası (BI) & Veri Ambarı",
+}
+
+FORMAT_LABELS_TR = {
+    "CSV": "CSV",
+    "Parquet (Snappy)": "Parquet (Snappy)",
+    "Parquet (Year-Partitioned)": "Parquet (Yıl Bölümlü)",
+}
+
+JOIN_LABELS_TR = {
+    "BroadcastHashJoin": "BroadcastHashJoin (Kopyalamalı)",
+    "SortMergeJoin (Shuffle)": "SortMergeJoin (Karıştırmalı / Shuffle)",
+}
 
 
 @st.cache_data(show_spinner=False)
@@ -372,7 +417,7 @@ def render_section_1(data: dict) -> None:
             </div>
             <div class="flow-step" style="border-top-color:#DC2626;">
                 <div class="flow-num">AŞAMA 5</div>
-                <div class="flow-label">Big Data Benchmark</div>
+                <div class="flow-label">Performans Deneyleri</div>
                 <div class="flow-sub">Hız · Disk · Paralellik</div>
             </div>
         </div>
@@ -400,12 +445,12 @@ def render_section_1(data: dict) -> None:
     with s_c2:
         st.markdown(stat_pill_html("Deney Ölçeği 2 (CSV & Parquet)", f"{sc.get('1m', 1000000):,} Kayıt", "#7C3AED"), unsafe_allow_html=True)
     with s_c3:
-        st.markdown(stat_pill_html("Deney Ölçeği 3 (+ Partitioned)", f"{sc.get('5m', 5000000):,} Kayıt", "#DC2626"), unsafe_allow_html=True)
+        st.markdown(stat_pill_html("Deney Ölçeği 3 (+ Yıl Bölümlü)", f"{sc.get('5m', 5000000):,} Kayıt", "#DC2626"), unsafe_allow_html=True)
 
     render_concepts([
         ("Taksonomi Sınıflandırması", "Ham ilanlar unvan ve içeriklerine göre 6 standart bilişim meslek grubuna ayrıldı.", "#1D4ED8"),
         ("Sentetik Ölçekleme (34.6K → 5M)", "Gerçek ilanların zaman ve beceri dengesi korunarak 100K, 1M ve 5M ölçekleri üretildi.", "#059669"),
-        ("Parquet & Bölümleme (Partitioning)", "Veri hem satır bazlı CSV hem sütun bazlı Parquet ile yıla göre klasörlenerek saklandı.", "#EA580C"),
+        ("Parquet & Yıl Bölümleme", "Veri hem satır bazlı CSV hem sütun bazlı Parquet ile yıla göre klasörlenerek saklandı.", "#EA580C"),
     ])
 
     role_dist = pd.DataFrame(s1.get("role_distribution", []))
@@ -461,13 +506,14 @@ def render_section_2(data: dict) -> None:
         st.markdown(stat_pill_html("Özel Kurallar", "C++ · C# · .NET · Go/R", "#EA580C"), unsafe_allow_html=True)
 
     render_concepts([
-        ("Native JVM (Python UDF Yok)", "Metinler JVM'den Python'a taşınmadan doğrudan Spark içinde işlenerek darboğaz önlendi.", "#1D4ED8"),
+        ("Doğrudan Spark JVM (Python UDF Yok)", "Metinler JVM'den Python'a taşınmadan doğrudan Spark içinde işlenerek darboğaz önlendi.", "#1D4ED8"),
         ("Bağlam & Sembol Koruması", "C++/C#/.NET noktalama öncesi korundu; Go ve R yalnızca teknik bağlamda sayıldı.", "#059669"),
-        ("Co-occurrence (Birlikte Görülme)", "Aynı iş ilanında sıkça birlikte talep edilen teknoloji ikilileri hesaplandı.", "#EA580C"),
+        ("Birlikte Görülme (Co-occurrence)", "Aynı iş ilanında sıkça birlikte talep edilen teknoloji ikilileri hesaplandı.", "#EA580C"),
     ])
 
-    top_sk = data["top_skills"]
+    top_sk = data["top_skills"].copy()
     if not top_sk.empty:
+        top_sk["skill_category"] = top_sk["skill_category"].map(lambda c: SKILL_CATEGORIES_TR.get(c, c))
         cats = ["Tümü"] + sorted(top_sk["skill_category"].unique().tolist())
         sel_cat = st.selectbox("Kategori Filtresi:", cats, key="sec2_cat")
         filt_sk = top_sk if sel_cat == "Tümü" else top_sk[top_sk["skill_category"] == sel_cat]
@@ -496,7 +542,7 @@ def render_section_2(data: dict) -> None:
             values="postings_count",
             color="skill_category",
             color_discrete_sequence=PALETTE,
-            title="Teknoloji Kategorileri ve Beceri Dağılımı (Treemap)",
+            title="Teknoloji Kategorileri ve Beceri Dağılımı (Alan Haritası)",
         )
         fig_tree.update_traces(textfont=dict(size=19), textinfo="label+percent parent")
         style_fig(fig_tree, height=580, show_legend=False)
@@ -572,6 +618,7 @@ def render_section_3(data: dict) -> None:
 
     if not growth.empty:
         top_rising = growth.head(12).copy()
+        top_rising["skill_category"] = top_rising["skill_category"].map(lambda c: SKILL_CATEGORIES_TR.get(c, c))
         top_rising["Etiket"] = top_rising.apply(
             lambda r: f"+{r['overall_growth_pct']:,.0f}%   (%{r['early_2023_share_pct']:.2f} → %{r['recent_share_pct']:.2f})",
             axis=1,
@@ -603,7 +650,7 @@ def render_section_3(data: dict) -> None:
             color="display_name",
             color_discrete_sequence=PALETTE,
             markers=True,
-            title="Yıllık Popülerlik Sıralaması Değişimi (Window DENSE_RANK: 2023 – 2026)",
+            title="Yıllık Popülerlik Sıralaması Değişimi (2023 – 2026)",
             labels={"year": "Yıl", "yearly_rank": "Sıra (1 = Zirve)", "display_name": "Teknoloji"},
         )
         fig_rk.update_traces(line=dict(width=4.5), marker=dict(size=12))
@@ -614,9 +661,11 @@ def render_section_3(data: dict) -> None:
 
     sec_mat = data["sector_matrix"]
     if not sec_mat.empty:
-        top10_sk = sec_mat.groupby("display_name")["postings_count"].sum().nlargest(10).index.tolist()
-        piv = sec_mat[sec_mat["display_name"].isin(top10_sk)].pivot_table(
-            index="sector", columns="display_name", values="sector_share_pct", fill_value=0.0
+        sec_mat_tr = sec_mat.copy()
+        sec_mat_tr["sector_tr"] = sec_mat_tr["sector"].map(lambda s: SECTORS_TR.get(s, s))
+        top10_sk = sec_mat_tr.groupby("display_name")["postings_count"].sum().nlargest(10).index.tolist()
+        piv = sec_mat_tr[sec_mat_tr["display_name"].isin(top10_sk)].pivot_table(
+            index="sector_tr", columns="display_name", values="sector_share_pct", fill_value=0.0
         )
         fig_hm = px.imshow(
             piv,
@@ -699,6 +748,7 @@ def render_section_4(data: dict) -> None:
 
     cp_df = pd.DataFrame(ml.get("cluster_profiles", []))
     if not cp_df.empty:
+        cp_df["cluster_label"] = cp_df["cluster_id"].map(lambda i: CLUSTER_SHORT_TR.get(int(i), f"Küme {int(i)+1}"))
         cp_df["Etiket"] = cp_df.apply(
             lambda r: f"${r['avg_salary_usd']:,.0f}  |  {', '.join(r['top_skills'][:4])}",
             axis=1,
@@ -706,13 +756,13 @@ def render_section_4(data: dict) -> None:
         fig_cl = px.bar(
             cp_df,
             x="avg_salary_usd",
-            y="cluster_short",
+            y="cluster_label",
             orientation="h",
-            color="cluster_short",
+            color="cluster_label",
             color_discrete_sequence=PALETTE,
             text="Etiket",
             title="K-Means (k=6) Beceri Kümeleri ve Ortalama Maaş ($)",
-            labels={"avg_salary_usd": "Ortalama Maaş ($)", "cluster_short": ""},
+            labels={"avg_salary_usd": "Ortalama Maaş ($)", "cluster_label": ""},
         )
         fig_cl.update_traces(textposition="outside", textfont=dict(size=15, color="#0F172A"), cliponaxis=False)
         style_fig(fig_cl, height=520, show_legend=False)
@@ -721,14 +771,17 @@ def render_section_4(data: dict) -> None:
 
     pca_df = data["pca_sample"]
     if not pca_df.empty:
+        pca_tr = pca_df.copy()
+        pca_tr["cluster_label"] = pca_tr["cluster"].map(lambda c: CLUSTER_FULL_TR.get(int(c), f"Küme {int(c)+1}"))
         fig_pca = px.scatter(
-            pca_df,
+            pca_tr,
             x="pca_x",
             y="pca_y",
-            color="cluster_name",
+            color="cluster_label",
             color_discrete_sequence=PALETTE,
             hover_data=["title", "skills_preview", "salary_usd"],
             title="Beceri Vektörlerinin PCA 2B Küme Projeksiyonu (K-Means k=6)",
+            labels={"cluster_label": "Beceri Kümesi", "pca_x": "1. Temel Bileşen (PCA-1)", "pca_y": "2. Temel Bileşen (PCA-2)"},
             opacity=0.82,
         )
         fig_pca.update_traces(marker=dict(size=9))
@@ -738,15 +791,15 @@ def render_section_4(data: dict) -> None:
     st.divider()
     st.markdown("### 🎯 Canlı İş İlanı Sınıflandırıcı & Beceri Çıkarıcı Demo")
     presets = {
-        "🤖 AI / LLM Mühendisi": ("Senior Generative AI & LLM Engineer", "We are hiring an AI Engineer experienced in Python, PyTorch, Large Language Models (LLM), RAG, LangChain, Hugging Face, Docker and Kubernetes on AWS."),
+        "🤖 Yapay Zeka / LLM": ("Senior Generative AI & LLM Engineer", "We are hiring an AI Engineer experienced in Python, PyTorch, Large Language Models (LLM), RAG, LangChain, Hugging Face, Docker and Kubernetes on AWS."),
         "🧱 Büyük Veri Mühendisi": ("Lead Data Engineer (Spark / Databricks)", "Build large-scale ETL pipelines using Apache Spark, PySpark, Kafka, Airflow, Databricks, Snowflake, SQL, dbt and Apache Parquet on Azure."),
-        "☁️ Cloud / DevOps": ("Staff Platform & DevOps Engineer", "Manage production cloud infrastructure with Kubernetes, Terraform, Docker, AWS, CI/CD, GitHub Actions, Prometheus, Grafana and Linux."),
-        "🌐 Full-Stack Web": ("Senior Full-Stack Software Engineer", "Develop modern SaaS web apps using TypeScript, React, Next.js, Node.js, PostgreSQL, Redis, GraphQL and REST API."),
+        "☁️ Bulut / DevOps": ("Staff Platform & DevOps Engineer", "Manage production cloud infrastructure with Kubernetes, Terraform, Docker, AWS, CI/CD, GitHub Actions, Prometheus, Grafana and Linux."),
+        "🌐 Web & Full-Stack": ("Senior Full-Stack Software Engineer", "Develop modern SaaS web apps using TypeScript, React, Next.js, Node.js, PostgreSQL, Redis, GraphQL and REST API."),
     }
     btn_cols = st.columns(4)
     if "demo_title" not in st.session_state:
-        st.session_state["demo_title"] = presets["🤖 AI / LLM Mühendisi"][0]
-        st.session_state["demo_desc"] = presets["🤖 AI / LLM Mühendisi"][1]
+        st.session_state["demo_title"] = presets["🤖 Yapay Zeka / LLM"][0]
+        st.session_state["demo_desc"] = presets["🤖 Yapay Zeka / LLM"][1]
     for idx_b, (b_label, (b_t, b_d)) in enumerate(presets.items()):
         if btn_cols[idx_b].button(b_label, width="stretch", key=f"sec4_preset_{idx_b}"):
             st.session_state["demo_title"] = b_t
@@ -757,11 +810,16 @@ def render_section_4(data: dict) -> None:
     predictor = data["live_predictor"]
     if predictor and (in_title or in_desc):
         res = predict_live_job(in_title, in_desc, predictor)
+        cluster_disp = res["cluster_name"]
+        for cid, cname in CLUSTER_FULL_TR.items():
+            if cluster_disp.startswith(f"Küme {cid + 1}:"):
+                cluster_disp = cname
+                break
         r_a, r_b = st.columns(2)
         with r_a:
             st.markdown(stat_pill_html("Tahmin Edilen Meslek Alanı", f"{res['predicted_role_tr']} (%{res['confidence_pct']})", "#059669"), unsafe_allow_html=True)
         with r_b:
-            st.markdown(stat_pill_html("Atanan K-Means Beceri Kümesi", res["cluster_name"], "#7C3AED"), unsafe_allow_html=True)
+            st.markdown(stat_pill_html("Atanan K-Means Beceri Kümesi", cluster_disp, "#7C3AED"), unsafe_allow_html=True)
 
         badges = "".join(f'<span class="skill-badge">{s}</span>' for s in res["extracted_skills"])
         st.markdown(f"**Çıkarılan Beceriler:**<br>{badges if badges else 'Bulunamadı'}", unsafe_allow_html=True)
@@ -853,29 +911,30 @@ def render_section_5(data: dict) -> None:
         fig_tp.update_layout(yaxis_range=[0, scale_df["throughput_rows_per_sec"].max() * 1.25])
         st.plotly_chart(fig_tp, width="stretch")
         render_why_banner(
-            "Throughput & JVM Amortizasyonu",
+            "İşlem Verimliliği (Throughput) & Başlangıç Maliyeti",
             "1M ve 5M kayıtta sabit Spark başlangıç maliyeti milyonlarca satıra bölündüğü için saniyede işlenen kayıt sayısı (Throughput) 100K'nın yaklaşık 2 katına çıkar."
         )
 
     # --- DENEY 2: FORMAT ---
-    st.markdown("#### Deney 2: Depolama Formatı (CSV vs Parquet Snappy vs Partitioned)")
+    st.markdown("#### Deney 2: Depolama Formatı (CSV, Parquet ve Yıl Bölümlü Parquet)")
     f_cols = st.columns(3)
     f_cols[0].markdown(stat_pill_html("5M Disk Tasarrufu", "4.599 MB → 2.246 MB (%51.2 ↓)", "#059669"), unsafe_allow_html=True)
-    f_cols[1].markdown(stat_pill_html("5M Seçici Sorgu (Column Pruning)", "4.19 sn → 0.28 sn (15.1x Hızlı)", "#1D4ED8"), unsafe_allow_html=True)
-    f_cols[2].markdown(stat_pill_html("5M Tam Tarama (Full Scan)", "4.45 sn → 0.26 sn (17.2x Hızlı)", "#EA580C"), unsafe_allow_html=True)
+    f_cols[1].markdown(stat_pill_html("5M Seçici Sorgu (Sütun Budama)", "4.19 sn → 0.28 sn (15.1x Hızlı)", "#1D4ED8"), unsafe_allow_html=True)
+    f_cols[2].markdown(stat_pill_html("5M Tam Tarama", "4.45 sn → 0.26 sn (17.2x Hızlı)", "#EA580C"), unsafe_allow_html=True)
 
     if not fmt_df.empty:
+        fmt_df["format_tr"] = fmt_df["format"].map(lambda f: FORMAT_LABELS_TR.get(f, f))
         fmt_df["DiskLabel"] = fmt_df["disk_mb"].apply(lambda x: f"{x:,.0f} MB")
         fig_disk = px.bar(
             fmt_df,
             x="scale_label",
             y="disk_mb",
-            color="format",
+            color="format_tr",
             barmode="group",
             color_discrete_sequence=["#DC2626", "#1D4ED8", "#059669"],
             text="DiskLabel",
             title="Depolama Formatına Göre Disk Boyutu (MB — Küçük Olan Daha İyi)",
-            labels={"scale_label": "Veri Ölçeği", "disk_mb": "Disk Alanı (MB)", "format": "Format"},
+            labels={"scale_label": "Veri Ölçeği", "disk_mb": "Disk Alanı (MB)", "format_tr": "Format"},
         )
         fig_disk.update_traces(textposition="outside", textfont=dict(size=15, color="#0F172A"), cliponaxis=False)
         style_fig(fig_disk, height=520, show_legend=True)
@@ -887,19 +946,19 @@ def render_section_5(data: dict) -> None:
             fmt_df,
             x="scale_label",
             y="selective_query_sec",
-            color="format",
+            color="format_tr",
             barmode="group",
             color_discrete_sequence=["#DC2626", "#1D4ED8", "#059669"],
             text="QueryLabel",
             title="Seçici Sütun + Filtreli Sorgu Süresi (sn — Küçük Olan Daha İyi)",
-            labels={"scale_label": "Veri Ölçeği", "selective_query_sec": "Sorgu Süresi (sn)", "format": "Format"},
+            labels={"scale_label": "Veri Ölçeği", "selective_query_sec": "Sorgu Süresi (sn)", "format_tr": "Format"},
         )
         fig_qsel.update_traces(textposition="outside", textfont=dict(size=15, color="#0F172A"), cliponaxis=False)
         style_fig(fig_qsel, height=520, show_legend=True)
         fig_qsel.update_layout(yaxis_range=[0, fmt_df["selective_query_sec"].max() * 1.22])
         st.plotly_chart(fig_qsel, width="stretch")
         render_why_banner(
-            "Column Pruning & Predicate Pushdown",
+            "Sütun Budama (Column Pruning) & Blok Atlama",
             "Parquet sütun bazlı olduğu için sorguda seçilmeyen 850 karakterlik metin sütununu diskten hiç okumaz; Snappy sıkıştırma ile %51.2 alan ve 15.1x hız kazandırır."
         )
 
@@ -933,14 +992,14 @@ def render_section_5(data: dict) -> None:
         )
 
     # --- DENEY 4: PARALELLİK & JOIN ---
-    st.markdown("#### Deney 4: Paralellik (Amdahl Yasası) ve 5M Join Stratejisi")
+    st.markdown("#### Deney 4: Paralellik (Amdahl Yasası) ve 5M Birleştirme (Join) Stratejisi")
     if not thr_df.empty:
         fig_th = go.Figure()
         fig_th.add_trace(go.Scatter(
             x=thr_df["threads"],
             y=thr_df["speedup"],
             mode="lines+markers+text",
-            name="Gerçek Speedup",
+            name="Gerçek Hızlanma",
             line=dict(width=4.5, color="#1D4ED8"),
             marker=dict(size=13, color="#1D4ED8"),
             text=thr_df["speedup"].apply(lambda x: f"{x:.2f}x"),
@@ -951,32 +1010,33 @@ def render_section_5(data: dict) -> None:
             x=thr_df["threads"],
             y=thr_df["ideal_linear_speedup"],
             mode="lines",
-            name="Teorik Lineer (İdeal)",
+            name="Teorik Doğrusal (İdeal)",
             line=dict(dash="dash", width=3, color="#64748B"),
         ))
         style_fig(fig_th, height=480, show_legend=True)
-        fig_th.update_layout(title="5M Veride Çekirdek Ölçeklenebilirliği (local[1..16] — Disk I/O Doygunluğu)", xaxis_title="İş Parçacığı Sayısı", yaxis_title="Hızlanma (x)")
+        fig_th.update_layout(title="5M Veride İş Parçacığı Ölçeklenebilirliği (Disk G/Ç Doygunluğu)", xaxis_title="İş Parçacığı Sayısı", yaxis_title="Hızlanma (x)")
         st.plotly_chart(fig_th, width="stretch")
 
     if not join_df.empty:
+        join_df["strategy_tr"] = join_df["strategy"].map(lambda s: JOIN_LABELS_TR.get(s, s))
         join_df["JnLabel"] = join_df.apply(lambda r: f"{r['elapsed_sec']:.2f} sn  ({r['speedup']:.2f}x)", axis=1)
         fig_jn = px.bar(
             join_df,
             x="elapsed_sec",
-            y="strategy",
+            y="strategy_tr",
             orientation="h",
-            color="strategy",
+            color="strategy_tr",
             color_discrete_sequence=["#059669", "#DC2626"],
             text="JnLabel",
-            title="5 Milyon Satır × Şirket Tablosu Join Stratejisi (Shuffle Etkisi)",
-            labels={"strategy": "", "elapsed_sec": "Süre (sn)"},
+            title="5 Milyon Satır × Şirket Tablosu Birleştirme (Join) Stratejisi",
+            labels={"strategy_tr": "", "elapsed_sec": "Süre (sn)"},
         )
         fig_jn.update_traces(textposition="outside", textfont=dict(size=17, color="#0F172A"), cliponaxis=False)
         style_fig(fig_jn, height=420, show_legend=False)
-        fig_jn.update_layout(xaxis_range=[0, join_df["elapsed_sec"].max() * 1.38])
+        fig_jn.update_layout(xaxis_range=[0, join_df["elapsed_sec"].max() * 1.42])
         st.plotly_chart(fig_jn, width="stretch")
         render_why_banner(
-            "Amdahl Yasası & Shuffle Maliyeti",
+            "Amdahl Yasası & Veri Karıştırma (Shuffle) Maliyeti",
             "4 izlekten sonra disk G/Ç paylaşımı hızlanmayı ~2.18x'te doyurur; BroadcastHashJoin ise 5M satırın Shuffle edilmesini önleyerek SortMergeJoin'den 2.76x hızlı çalışır."
         )
 
