@@ -1,0 +1,307 @@
+{
+  "elapsed_sec": 409.95,
+  "train_rows": 800298,
+  "test_rows": 199702,
+  "vocab_size": 2000,
+  "num_classes": 6,
+  "labels": [
+    "Backend & Software Engineering",
+    "Data Science, AI & Analytics",
+    "Cloud, DevOps & Platform Engineering",
+    "Cybersecurity, Network & Systems",
+    "IT Management, QA & Enterprise Systems",
+    "Frontend, Mobile & Full-Stack"
+  ],
+  "labels_tr": [
+    "Backend & Yazılım Mühendisliği",
+    "Veri Bilimi, Yapay Zeka & Analitik",
+    "Bulut, DevOps & Platform Mühendisliği",
+    "Siber Güvenlik, Ağ & Sistem",
+    "BT Yönetimi, QA & Kurumsal Sistemler",
+    "Frontend, Mobil & Full-Stack"
+  ],
+  "models_comparison": [
+    {
+      "model": "Logistic Regression (Multinomial)",
+      "accuracy": 0.9199,
+      "f1": 0.9185,
+      "weightedPrecision": 0.9199,
+      "weightedRecall": 0.9199,
+      "train_time_sec": 12.34
+    },
+    {
+      "model": "Naive Bayes (Multinomial)",
+      "accuracy": 0.7745,
+      "f1": 0.7567,
+      "weightedPrecision": 0.7819,
+      "weightedRecall": 0.7745,
+      "train_time_sec": 1.76
+    }
+  ],
+  "confusion_matrix": [
+    [
+      115016,
+      1177,
+      553,
+      438,
+      829,
+      330
+    ],
+    [
+      2830,
+      23499,
+      246,
+      177,
+      89,
+      109
+    ],
+    [
+      2195,
+      304,
+      11819,
+      170,
+      108,
+      44
+    ],
+    [
+      1622,
+      142,
+      143,
+      12570,
+      63,
+      25
+    ],
+    [
+      2990,
+      289,
+      135,
+      118,
+      10698,
+      16
+    ],
+    [
+      755,
+      23,
+      39,
+      20,
+      19,
+      10102
+    ]
+  ],
+  "per_class_metrics": [
+    {
+      "role_category": "Backend & Software Engineering",
+      "role_category_tr": "Backend & Yazılım Mühendisliği",
+      "support": 118343,
+      "precision": 0.9171,
+      "recall": 0.9719,
+      "f1": 0.9437
+    },
+    {
+      "role_category": "Data Science, AI & Analytics",
+      "role_category_tr": "Veri Bilimi, Yapay Zeka & Analitik",
+      "support": 26950,
+      "precision": 0.9239,
+      "recall": 0.8719,
+      "f1": 0.8972
+    },
+    {
+      "role_category": "Cloud, DevOps & Platform Engineering",
+      "role_category_tr": "Bulut, DevOps & Platform Mühendisliği",
+      "support": 14640,
+      "precision": 0.9137,
+      "recall": 0.8073,
+      "f1": 0.8572
+    },
+    {
+      "role_category": "Cybersecurity, Network & Systems",
+      "role_category_tr": "Siber Güvenlik, Ağ & Sistem",
+      "support": 14565,
+      "precision": 0.9316,
+      "recall": 0.863,
+      "f1": 0.896
+    },
+    {
+      "role_category": "IT Management, QA & Enterprise Systems",
+      "role_category_tr": "BT Yönetimi, QA & Kurumsal Sistemler",
+      "support": 14246,
+      "precision": 0.9061,
+      "recall": 0.7509,
+      "f1": 0.8213
+    },
+    {
+      "role_category": "Frontend, Mobile & Full-Stack",
+      "role_category_tr": "Frontend, Mobil & Full-Stack",
+      "support": 10958,
+      "precision": 0.9507,
+      "recall": 0.9219,
+      "f1": 0.9361
+    }
+  ],
+  "batch_inference_5m_sec": 222.71,
+  "batch_inference_5m_throughput": 22451.0,
+  "batch_inference_5m_dist": [
+    {
+      "role_category": "IT Management, QA & Enterprise Systems",
+      "role_category_tr": "BT Yönetimi, QA & Kurumsal Sistemler",
+      "predicted_count_5m": 298821
+    },
+    {
+      "role_category": "Cybersecurity, Network & Systems",
+      "role_category_tr": "Siber Güvenlik, Ağ & Sistem",
+      "predicted_count_5m": 335942
+    },
+    {
+      "role_category": "Data Science, AI & Analytics",
+      "role_category_tr": "Veri Bilimi, Yapay Zeka & Analitik",
+      "predicted_count_5m": 639269
+    },
+    {
+      "role_category": "Frontend, Mobile & Full-Stack",
+      "role_category_tr": "Frontend, Mobil & Full-Stack",
+      "predicted_count_5m": 267150
+    },
+    {
+      "role_category": "Backend & Software Engineering",
+      "role_category_tr": "Backend & Yazılım Mühendisliği",
+      "predicted_count_5m": 3136621
+    },
+    {
+      "role_category": "Cloud, DevOps & Platform Engineering",
+      "role_category_tr": "Bulut, DevOps & Platform Mühendisliği",
+      "predicted_count_5m": 322197
+    }
+  ],
+  "clustering_k_comparison": [
+    {
+      "algorithm": "K-Means",
+      "k": 5,
+      "silhouette_cosine": 0.1104
+    },
+    {
+      "algorithm": "K-Means",
+      "k": 6,
+      "silhouette_cosine": 0.1215
+    },
+    {
+      "algorithm": "K-Means",
+      "k": 8,
+      "silhouette_cosine": 0.1645
+    },
+    {
+      "algorithm": "Bisecting K-Means",
+      "k": 6,
+      "silhouette_cosine": 0.0934
+    }
+  ],
+  "cluster_profiles": [
+    {
+      "cluster_id": 0,
+      "cluster_name_tr": "Küme 1: Frontend, Mobil & Full-Stack Web",
+      "cluster_short": "K1: Frontend & Full-Stack",
+      "sample_count": 15271,
+      "share_pct": 17.73,
+      "avg_salary_usd": 152300.0,
+      "top_skills": [
+        "JavaScript",
+        "C#",
+        "React",
+        "TypeScript",
+        "C++",
+        ".NET",
+        "Python",
+        "SQL"
+      ]
+    },
+    {
+      "cluster_id": 1,
+      "cluster_name_tr": "Küme 2: Yapay Zeka, LLM & Makine Öğrenmesi",
+      "cluster_short": "K2: AI, LLM & ML",
+      "sample_count": 24542,
+      "share_pct": 28.5,
+      "avg_salary_usd": 168201.0,
+      "top_skills": [
+        "Computer Vision",
+        "SQL",
+        "Python",
+        "LLM",
+        "Machine Learning",
+        "Tableau",
+        "R",
+        "Deep Learning"
+      ]
+    },
+    {
+      "cluster_id": 2,
+      "cluster_name_tr": "Küme 3: Veri Mühendisliği & Büyük Veri Platformları",
+      "cluster_short": "K3: Data & Big Data Eng",
+      "sample_count": 8336,
+      "share_pct": 9.68,
+      "avg_salary_usd": 199036.0,
+      "top_skills": [
+        "Databricks",
+        "Apache Spark",
+        "Scala",
+        "Microsoft Azure",
+        "Google Cloud (GCP)",
+        "AWS",
+        "SQL",
+        "Python"
+      ]
+    },
+    {
+      "cluster_id": 3,
+      "cluster_name_tr": "Küme 4: Bulut Altyapı, DevOps & SRE",
+      "cluster_short": "K4: Cloud & DevOps",
+      "sample_count": 23778,
+      "share_pct": 27.61,
+      "avg_salary_usd": 155376.0,
+      "top_skills": [
+        "Microsoft Azure",
+        "AWS",
+        "Google Cloud (GCP)",
+        "Java",
+        "Agile / Scrum",
+        "MongoDB",
+        "Oracle DB",
+        "Cybersecurity"
+      ]
+    },
+    {
+      "cluster_id": 4,
+      "cluster_name_tr": "Küme 5: Bulut Altyapı, DevOps & SRE",
+      "cluster_short": "K5: Cloud & DevOps",
+      "sample_count": 13140,
+      "share_pct": 15.26,
+      "avg_salary_usd": 173203.0,
+      "top_skills": [
+        "Kubernetes",
+        "Terraform",
+        "Linux",
+        "Docker",
+        "AWS",
+        "Python",
+        "Google Cloud (GCP)",
+        "Microsoft Azure"
+      ]
+    },
+    {
+      "cluster_id": 5,
+      "cluster_name_tr": "Küme 6: Veri Mühendisliği & Büyük Veri Platformları",
+      "cluster_short": "K6: Data & Big Data Eng",
+      "sample_count": 1058,
+      "share_pct": 1.23,
+      "avg_salary_usd": 139223.0,
+      "top_skills": [
+        "Power BI",
+        "SQL",
+        "Tableau",
+        "Excel",
+        "Data Warehouse",
+        "ETL / ELT",
+        "Microsoft Azure",
+        "R"
+      ]
+    }
+  ]
+}

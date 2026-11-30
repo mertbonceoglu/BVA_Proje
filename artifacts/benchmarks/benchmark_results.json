@@ -1,0 +1,183 @@
+{
+  "scale_benchmarks": [
+    {
+      "rows": 100000,
+      "read_sec": 0.257,
+      "nlp_sec": 9.731,
+      "join_agg_window_sec": 12.418,
+      "total_sec": 22.406,
+      "throughput_rows_per_sec": 4463.0,
+      "peak_rss_mb": 1708.1,
+      "scale_tag": "100k",
+      "scale_label": "100 Bin"
+    },
+    {
+      "rows": 1000000,
+      "read_sec": 0.308,
+      "nlp_sec": 48.958,
+      "join_agg_window_sec": 71.653,
+      "total_sec": 120.919,
+      "throughput_rows_per_sec": 8270.0,
+      "peak_rss_mb": 4311.8,
+      "scale_tag": "1m",
+      "scale_label": "1 Milyon"
+    },
+    {
+      "rows": 5000000,
+      "read_sec": 0.247,
+      "nlp_sec": 247.743,
+      "join_agg_window_sec": 359.451,
+      "total_sec": 607.441,
+      "throughput_rows_per_sec": 8231.0,
+      "peak_rss_mb": 8132.0,
+      "scale_tag": "5m",
+      "scale_label": "5 Milyon"
+    }
+  ],
+  "format_benchmarks": [
+    {
+      "scale_tag": "100k",
+      "scale_label": "100 Bin",
+      "format": "CSV",
+      "disk_mb": 91.98,
+      "full_scan_sec": 1.105,
+      "selective_query_sec": 0.707
+    },
+    {
+      "scale_tag": "100k",
+      "scale_label": "100 Bin",
+      "format": "Parquet (Snappy)",
+      "disk_mb": 45.83,
+      "full_scan_sec": 0.259,
+      "selective_query_sec": 0.398
+    },
+    {
+      "scale_tag": "1m",
+      "scale_label": "1 Milyon",
+      "format": "CSV",
+      "disk_mb": 919.86,
+      "full_scan_sec": 1.11,
+      "selective_query_sec": 0.979
+    },
+    {
+      "scale_tag": "1m",
+      "scale_label": "1 Milyon",
+      "format": "Parquet (Snappy)",
+      "disk_mb": 450.0,
+      "full_scan_sec": 0.284,
+      "selective_query_sec": 0.273
+    },
+    {
+      "scale_tag": "5m",
+      "scale_label": "5 Milyon",
+      "format": "CSV",
+      "disk_mb": 4599.3,
+      "full_scan_sec": 4.445,
+      "selective_query_sec": 4.194
+    },
+    {
+      "scale_tag": "5m",
+      "scale_label": "5 Milyon",
+      "format": "Parquet (Snappy)",
+      "disk_mb": 2245.67,
+      "full_scan_sec": 0.259,
+      "selective_query_sec": 0.278
+    },
+    {
+      "scale_tag": "5m",
+      "scale_label": "5 Milyon",
+      "format": "Parquet (Year-Partitioned)",
+      "disk_mb": 2162.73,
+      "full_scan_sec": 0.487,
+      "selective_query_sec": 0.392
+    }
+  ],
+  "thread_scaling_benchmarks": [
+    {
+      "threads": 1,
+      "master": "local[1]",
+      "elapsed_sec": 2.762,
+      "speedup": 1.0,
+      "ideal_linear_speedup": 1
+    },
+    {
+      "threads": 4,
+      "master": "local[4]",
+      "elapsed_sec": 1.268,
+      "speedup": 2.18,
+      "ideal_linear_speedup": 4
+    },
+    {
+      "threads": 8,
+      "master": "local[8]",
+      "elapsed_sec": 1.468,
+      "speedup": 1.88,
+      "ideal_linear_speedup": 8
+    },
+    {
+      "threads": 16,
+      "master": "local[16]",
+      "elapsed_sec": 1.316,
+      "speedup": 2.1,
+      "ideal_linear_speedup": 16
+    }
+  ],
+  "engine_comparison_benchmarks": [
+    {
+      "scale_tag": "100k",
+      "scale_label": "100 Bin",
+      "engine": "PySpark (local[*])",
+      "elapsed_sec": 0.959,
+      "rss_mb": 8449.9
+    },
+    {
+      "scale_tag": "100k",
+      "scale_label": "100 Bin",
+      "engine": "Pandas (Tek İşlem)",
+      "elapsed_sec": 2.283,
+      "rss_mb": 6713.6
+    },
+    {
+      "scale_tag": "1m",
+      "scale_label": "1 Milyon",
+      "engine": "PySpark (local[*])",
+      "elapsed_sec": 4.681,
+      "rss_mb": 6785.0
+    },
+    {
+      "scale_tag": "1m",
+      "scale_label": "1 Milyon",
+      "engine": "Pandas (Tek İşlem)",
+      "elapsed_sec": 21.835,
+      "rss_mb": 5510.3
+    },
+    {
+      "scale_tag": "5m",
+      "scale_label": "5 Milyon",
+      "engine": "PySpark (local[*])",
+      "elapsed_sec": 19.895,
+      "rss_mb": 5270.3
+    },
+    {
+      "scale_tag": "5m",
+      "scale_label": "5 Milyon",
+      "engine": "Pandas (Tek İşlem)",
+      "elapsed_sec": 112.366,
+      "rss_mb": 8512.3
+    }
+  ],
+  "join_strategy_benchmarks": [
+    {
+      "strategy": "BroadcastHashJoin",
+      "rows": 5000000,
+      "elapsed_sec": 0.677,
+      "speedup": 2.76
+    },
+    {
+      "strategy": "SortMergeJoin (Shuffle)",
+      "rows": 5000000,
+      "elapsed_sec": 1.87,
+      "speedup": 1.0
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "elapsed_sec": 208.71,
+  "source_stats": {
+    "linkedin_2023": {
+      "raw_rows": 33246,
+      "tech_filtered_rows": 5847
+    },
+    "linkedin_2024": {
+      "raw_rows": 123849,
+      "tech_filtered_rows": 19886
+    },
+    "na_tech_2025_2026": {
+      "raw_rows": 12334,
+      "tech_filtered_rows": 8855
+    }
+  },
+  "seed_corpus_rows": 34588,
+  "unique_companies": 6871,
+  "scale_counts": {
+    "5m": 5000000,
+    "1m": 1000000,
+    "100k": 100000
+  },
+  "role_distribution": [
+    {
+      "role_category": "Backend & Software Engineering",
+      "count": 2962405,
+      "avg_salary_usd": 143454.0
+    },
+    {
+      "role_category": "Data Science, AI & Analytics",
+      "count": 675978,
+      "avg_salary_usd": 177662.0
+    },
+    {
+      "role_category": "Cloud, DevOps & Platform Engineering",
+      "count": 363560,
+      "avg_salary_usd": 161482.0
+    },
+    {
+      "role_category": "Cybersecurity, Network & Systems",
+      "count": 362403,
+      "avg_salary_usd": 148870.0
+    },
+    {
+      "role_category": "IT Management, QA & Enterprise Systems",
+      "count": 359535,
+      "avg_salary_usd": 131504.0
+    },
+    {
+      "role_category": "Frontend, Mobile & Full-Stack",
+      "count": 276119,
+      "avg_salary_usd": 140144.0
+    }
+  ],
+  "quarter_distribution": [
+    {
+      "year_quarter": "2023-Q1",
+      "count": 227177
+    },
+    {
+      "year_quarter": "2023-Q2",
+      "count": 150090
+    },
+    {
+      "year_quarter": "2023-Q3",
+      "count": 228991
+    },
+    {
+      "year_quarter": "2023-Q4",
+      "count": 334742
+    },
+    {
+      "year_quarter": "2024-Q1",
+      "count": 425796
+    },
+    {
+      "year_quarter": "2024-Q2",
+      "count": 513518
+    },
+    {
+      "year_quarter": "2024-Q3",
+      "count": 586231
+    },
+    {
+      "year_quarter": "2024-Q4",
+      "count": 522767
+    },
+    {
+      "year_quarter": "2025-Q1",
+      "count": 437406
+    },
+    {
+      "year_quarter": "2025-Q2",
+      "count": 356877
+    },
+    {
+      "year_quarter": "2025-Q3",
+      "count": 280740
+    },
+    {
+      "year_quarter": "2025-Q4",
+      "count": 226785
+    },
+    {
+      "year_quarter": "2026-Q1",
+      "count": 195449
+    },
+    {
+      "year_quarter": "2026-Q2",
+      "count": 513431
+    }
+  ]
+}

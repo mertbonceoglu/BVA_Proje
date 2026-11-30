@@ -1,0 +1,25 @@
+# Python & Virtual Env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Taşınabilir Runtime & Spark Geçici Dosyaları
+.runtime/
+spark-warehouse/
+metastore_db/
+derby.log
+
+# Büyük Ham ve Ölçeklenmiş Veri Dosyaları (Git'e eklenmez, kodla yeniden üretilir)
+data/raw/
+data/scaled/
+
+# Ders materyalleri / ekran görüntüleri
+Proje ile ilgili bilgiler/
+
+# IDE & OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

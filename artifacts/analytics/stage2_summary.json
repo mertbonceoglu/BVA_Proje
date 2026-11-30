@@ -1,0 +1,35 @@
+{
+  "elapsed_sec": 350.23,
+  "total_jobs_processed": 5000000,
+  "jobs_with_at_least_1_skill": 2384317,
+  "skill_coverage_pct": 47.69,
+  "avg_skills_per_job": 1.33,
+  "taxonomy_skill_count": 83,
+  "top_5_skills": [
+    {
+      "display_name": "Python",
+      "postings_count": 659481,
+      "penetration_pct": 13.19
+    },
+    {
+      "display_name": "SQL",
+      "postings_count": 504774,
+      "penetration_pct": 10.1
+    },
+    {
+      "display_name": "AWS",
+      "postings_count": 426455,
+      "penetration_pct": 8.53
+    },
+    {
+      "display_name": "Microsoft Azure",
+      "postings_count": 330152,
+      "penetration_pct": 6.6
+    },
+    {
+      "display_name": "Google Cloud (GCP)",
+      "postings_count": 221893,
+      "penetration_pct": 4.44
+    }
+  ]
+}

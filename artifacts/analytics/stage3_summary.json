@@ -1,0 +1,63 @@
+{
+  "elapsed_sec": 74.55,
+  "rising_stars_top5": [
+    {
+      "display_name": "LLM",
+      "early_2023_share_pct": 0.082,
+      "recent_share_pct": 9.355,
+      "overall_growth_pct": 11347.01
+    },
+    {
+      "display_name": "Computer Vision",
+      "early_2023_share_pct": 0.256,
+      "recent_share_pct": 12.99,
+      "overall_growth_pct": 4972.95
+    },
+    {
+      "display_name": "Databricks",
+      "early_2023_share_pct": 0.194,
+      "recent_share_pct": 7.876,
+      "overall_growth_pct": 3952.48
+    },
+    {
+      "display_name": "Terraform",
+      "early_2023_share_pct": 0.146,
+      "recent_share_pct": 4.405,
+      "overall_growth_pct": 2912.47
+    },
+    {
+      "display_name": "Kubernetes",
+      "early_2023_share_pct": 0.328,
+      "recent_share_pct": 9.412,
+      "overall_growth_pct": 2771.53
+    }
+  ],
+  "declining_or_lagging_top3": [
+    {
+      "display_name": "Oracle DB",
+      "early_2023_share_pct": 7.941,
+      "recent_share_pct": 0.703,
+      "overall_growth_pct": -91.15
+    },
+    {
+      "display_name": "Excel",
+      "early_2023_share_pct": 2.542,
+      "recent_share_pct": 0.143,
+      "overall_growth_pct": -94.37
+    },
+    {
+      "display_name": "Angular",
+      "early_2023_share_pct": 2.943,
+      "recent_share_pct": 0.062,
+      "overall_growth_pct": -97.9
+    }
+  ],
+  "top_city": {
+    "city": "United States",
+    "country": "US",
+    "total_jobs": 493182,
+    "avg_salary_usd": 151041.0,
+    "remote_pct": 95.7,
+    "top_3_skills": "SQL, Microsoft Azure, AWS"
+  }
+}
