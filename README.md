@@ -69,13 +69,9 @@ Hazır hesaplanmış özet artefaktları (`artifacts/`) doğrudan depoda bulundu
 
 ---
 
-## 5. Klasör Yapısı ve Teslimat Dosyaları
+## 5. Klasör Yapısı
 
 - **Sunum Web Uygulaması:** [`app.py`](app.py) / [`baslat_dashboard.bat`](baslat_dashboard.bat)
-- **Veri & PySpark Modülleri:** [`src/`](src/) (`stage1..stage5`, `setup_runtime.py`, `export_exam_docx.py`)
-- **Teslim Belgeleri (`Teslim_Belgeleri/`):**
-  - Mimari Şema: [`Teslim_Belgeleri/MIMARI_SEMA.md`](Teslim_Belgeleri/MIMARI_SEMA.md)
-  - Kısa Teknik Rapor: [`Teslim_Belgeleri/TEKNIK_RAPOR.md`](Teslim_Belgeleri/TEKNIK_RAPOR.md)
-  - 10 Sınav Sorusu (Word): [`Teslim_Belgeleri/Proje12_10_Sinav_Sorusu.docx`](Teslim_Belgeleri/Proje12_10_Sinav_Sorusu.docx)
+- **Veri & PySpark Modülleri:** [`src/`](src/) (`stage1..stage5`, `setup_runtime.py`)
 - **Ekip Sunum & Konu Anlatım Rehberleri:** [`Sunum_ve_Anlatim_Rehberleri/`](Sunum_ve_Anlatim_Rehberleri/00_Genel_Konu_Anlatimi_Herkes_Okusun.md)
 - **Jupyter Notebook:** [`notebooks/Proje12_Is_Ilanlari_ve_Beceri_Analizi.ipynb`](notebooks/Proje12_Is_Ilanlari_ve_Beceri_Analizi.ipynb)

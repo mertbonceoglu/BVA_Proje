@@ -4,7 +4,7 @@
 > Hoca derste *"Herkes projenin tamamına hakim olacak"* dediği için, kendi konuna çalışmadan önce bu dosyayı **10 dakikada** okuman yeterli.  
 >
 > **Sunum Arayüzü Nasıl Çalışır?**  
-> 120 kişilik sınıfta projeksiyondan rahat okunması için arayüz aydınlık, büyük puntolu ve tek sütunlu geniş grafiklerle tasarlandı. Ana başlık ve 4 KPI özeti yalnızca **1. bölümün başında** görünür; sol paneldeki ekip butonlarından veya bölüm sonlarındaki **Sonraki ➡️** butonundan geçiş yaptığında yeni bölüm otomatik olarak sayfanın **en başından** açılır. Ekranda sadece terimler için 1 cümlelik kısa hatırlatma kartları vardır; detaylı sözel anlatımı aşağıdaki ve kendi bireysel rehberindeki notlardan yapacaksınız. (10 sınav sorusu ise ayrı Word dosyası `Teslim_Belgeleri/Proje12_10_Sinav_Sorusu.docx` olarak hazırlanmıştır.)
+> 120 kişilik sınıfta projeksiyondan rahat okunması için arayüz aydınlık, büyük puntolu ve tek sütunlu geniş grafiklerle tasarlandı. Ana başlık ve 4 KPI özeti yalnızca **1. bölümün başında** görünür; sol paneldeki ekip butonlarından veya bölüm sonlarındaki **Sonraki ➡️** butonundan geçiş yaptığında yeni bölüm otomatik olarak sayfanın **en başından** açılır. Ekranda sadece terimler için 1 cümlelik kısa hatırlatma kartları vardır; detaylı sözel anlatımı aşağıdaki ve kendi bireysel rehberindeki notlardan yapacaksınız.
 
 ---
 
