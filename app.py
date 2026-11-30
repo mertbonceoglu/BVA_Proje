@@ -1033,27 +1033,28 @@ def main() -> None:
         st.divider()
         st.caption("PySpark 4.3 · Spark SQL · MLlib · Parquet · Plotly")
 
-    # ==================== HEADER & KPI ====================
-    st.title("🚀 Proje 12: Büyük Ölçekli İş İlanları ve Beceri Analizi")
-    st.markdown(
-        '<div class="rq-banner">🎯 Araştırma Sorusu: &ldquo;Hangi teknik yetkinliklerin talebi zaman içinde artıyor?&rdquo;</div>',
-        unsafe_allow_html=True,
-    )
+    # ==================== HEADER & KPI (YALNIZCA İLK BAŞTA) ====================
+    if active in (0, "all"):
+        st.title("🚀 Proje 12: Büyük Ölçekli İş İlanları ve Beceri Analizi")
+        st.markdown(
+            '<div class="rq-banner">🎯 Araştırma Sorusu: &ldquo;Hangi teknik yetkinliklerin talebi zaman içinde artıyor?&rdquo;</div>',
+            unsafe_allow_html=True,
+        )
 
-    c1, c2, c3, c4 = st.columns(4)
-    total_5m = s1.get("scale_counts", {}).get("5m", 5_000_000)
-    seed_cnt = s1.get("seed_corpus_rows", 0)
-    top_lr = ml.get("models_comparison", [{}])[0] if ml else {}
-    with c1:
-        st.markdown(kpi_html("İşlenen Maks. Veri", f"{total_5m:,}".replace(",", "."), "100K · 1M · 5M Ölçekleri", "#1D4ED8"), unsafe_allow_html=True)
-    with c2:
-        st.markdown(kpi_html("Gerçek Çekirdek Havuz", f"{seed_cnt:,}".replace(",", "."), "2023–2026 Açık Veri", "#059669"), unsafe_allow_html=True)
-    with c3:
-        st.markdown(kpi_html("Beceri Taksonomisi", f"{s2.get('taxonomy_skill_count', 83)} Beceri", f"Kapsama: %{s2.get('skill_coverage_pct', 0)}", "#EA580C"), unsafe_allow_html=True)
-    with c4:
-        st.markdown(kpi_html("MLlib Doğruluk", f"%{top_lr.get('accuracy', 0)*100:.1f}" if top_lr else "-", f"F1: {top_lr.get('f1', 0):.3f} (200K Test)", "#7C3AED"), unsafe_allow_html=True)
+        c1, c2, c3, c4 = st.columns(4)
+        total_5m = s1.get("scale_counts", {}).get("5m", 5_000_000)
+        seed_cnt = s1.get("seed_corpus_rows", 0)
+        top_lr = ml.get("models_comparison", [{}])[0] if ml else {}
+        with c1:
+            st.markdown(kpi_html("İşlenen Maks. Veri", f"{total_5m:,}".replace(",", "."), "100K · 1M · 5M Ölçekleri", "#1D4ED8"), unsafe_allow_html=True)
+        with c2:
+            st.markdown(kpi_html("Gerçek Çekirdek Havuz", f"{seed_cnt:,}".replace(",", "."), "2023–2026 Açık Veri", "#059669"), unsafe_allow_html=True)
+        with c3:
+            st.markdown(kpi_html("Beceri Taksonomisi", f"{s2.get('taxonomy_skill_count', 83)} Beceri", f"Kapsama: %{s2.get('skill_coverage_pct', 0)}", "#EA580C"), unsafe_allow_html=True)
+        with c4:
+            st.markdown(kpi_html("MLlib Doğruluk", f"%{top_lr.get('accuracy', 0)*100:.1f}" if top_lr else "-", f"F1: {top_lr.get('f1', 0):.3f} (200K Test)", "#7C3AED"), unsafe_allow_html=True)
 
-    st.divider()
+        st.divider()
 
     # ==================== İÇERİK ALANI ====================
     if active == "all":
