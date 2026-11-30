@@ -15,8 +15,11 @@ derby.log
 data/raw/
 data/scaled/
 
-# Ders materyalleri / ekran görüntüleri
-Proje ile ilgili bilgiler/
+# Jupyter & Log / Geçici Dosyalar
+.ipynb_checkpoints/
+*.log
+*.tmp
+.env
 
 # IDE & OS
 .vscode/

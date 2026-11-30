@@ -43,27 +43,31 @@ Toplam **34.588** gerçek teknik iş ilanı ve **6.871** benzersiz şirket çeki
 
 ## 4. Kurulum ve Çalıştırma
 
-### Ön Koşullar (Otomatik Taşınabilir Kurulum)
+### Depoyu Klonlama
+```powershell
+git clone https://github.com/mertbonceoglu/BVA_Proje.git
+cd BVA_Proje
+```
+
+### Hızlı Başlatma (Web Dashboard — Tek Tık)
+Hazır hesaplanmış 5M analiz ve model çıktıları (`artifacts/`) doğrudan depoda bulunduğu için sunum arayüzünü ek veri üretmeden başlatabilirsiniz:
+- **`baslat_dashboard.bat`** dosyasına çift tıklayın. İlk çalıştırmada `.venv` sanal ortamını ve `requirements.txt` bağımlılıklarını otomatik kurup `http://localhost:8501` adresinde dashboard'u açar.
+
+### Manuel Kurulum (Alternatif)
 1. Sanal ortamı oluşturup bağımlılıkları kurun:
    ```powershell
    python -m venv .venv
    .\.venv\Scripts\python.exe -m pip install -r requirements.txt
    ```
-2. Taşınabilir OpenJDK 17 ve Windows Hadoop (`winutils.exe`, `hadoop.dll`) bileşenlerini indirin:
+2. Web Dashboard'u başlatın:
    ```powershell
-   .\.venv\Scripts\python.exe -m src.setup_runtime
+   .\.venv\Scripts\streamlit.exe run app.py --server.port 8501 --browser.gatherUsageStats false
    ```
 
-### Web Dashboard'u Başlatma (Sunum İçin)
-Hazır hesaplanmış özet artefaktları (`artifacts/`) doğrudan depoda bulunduğu için sunumda dashboard'u tek tıkla başlatabilirsiniz:
-- Çift tıklayın: **`baslat_dashboard.bat`**
-- Veya komut satırından:
-  ```powershell
-  .\.venv\Scripts\streamlit.exe run app.py --server.port 8501 --browser.gatherUsageStats false
-  ```
-
 ### Tüm 5M PySpark Boru Hattını Sıfırdan Çalıştırma
+Ham veri indirip 100K / 1M / 5M verilerini, NLP çıkarımını, MLlib modellerini ve benchmark'ları baştan üretmek isterseniz taşınabilir OpenJDK 17 + Windows Hadoop (`winutils.exe`, `hadoop.dll`) kurulumundan sonra pipeline'ı çalıştırın:
 ```powershell
+.\.venv\Scripts\python.exe -m src.setup_runtime
 .\.venv\Scripts\python.exe run_pipeline.py
 ```
 
