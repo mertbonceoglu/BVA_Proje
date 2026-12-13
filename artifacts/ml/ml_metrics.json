@@ -197,8 +197,8 @@
   "cluster_profiles": [
     {
       "cluster_id": 0,
-      "cluster_name_tr": "Küme 1: Frontend, Mobil & Full-Stack Web",
-      "cluster_short": "K1: Frontend & Full-Stack",
+      "cluster_name_tr": "Küme 1: Web, Mobil & Full-Stack",
+      "cluster_short": "K1: Web, Mobil & Full-Stack",
       "sample_count": 15271,
       "share_pct": 17.73,
       "avg_salary_usd": 152300.0,
@@ -216,7 +216,7 @@
     {
       "cluster_id": 1,
       "cluster_name_tr": "Küme 2: Yapay Zeka, LLM & Makine Öğrenmesi",
-      "cluster_short": "K2: AI, LLM & ML",
+      "cluster_short": "K2: Yapay Zeka, LLM & ML",
       "sample_count": 24542,
       "share_pct": 28.5,
       "avg_salary_usd": 168201.0,
@@ -233,8 +233,8 @@
     },
     {
       "cluster_id": 2,
-      "cluster_name_tr": "Küme 3: Veri Mühendisliği & Büyük Veri Platformları",
-      "cluster_short": "K3: Data & Big Data Eng",
+      "cluster_name_tr": "Küme 3: Büyük Veri & Spark Platformları",
+      "cluster_short": "K3: Büyük Veri & Spark Platformları",
       "sample_count": 8336,
       "share_pct": 9.68,
       "avg_salary_usd": 199036.0,
@@ -251,8 +251,8 @@
     },
     {
       "cluster_id": 3,
-      "cluster_name_tr": "Küme 4: Bulut Altyapı, DevOps & SRE",
-      "cluster_short": "K4: Cloud & DevOps",
+      "cluster_name_tr": "Küme 4: Kurumsal Bulut & Backend Sistemleri",
+      "cluster_short": "K4: Kurumsal Bulut & Backend",
       "sample_count": 23778,
       "share_pct": 27.61,
       "avg_salary_usd": 155376.0,
@@ -269,8 +269,8 @@
     },
     {
       "cluster_id": 4,
-      "cluster_name_tr": "Küme 5: Bulut Altyapı, DevOps & SRE",
-      "cluster_short": "K5: Cloud & DevOps",
+      "cluster_name_tr": "Küme 5: Konteyner, DevOps & Bulut Altyapısı",
+      "cluster_short": "K5: Konteyner, DevOps & Altyapı",
       "sample_count": 13140,
       "share_pct": 15.26,
       "avg_salary_usd": 173203.0,
@@ -287,8 +287,8 @@
     },
     {
       "cluster_id": 5,
-      "cluster_name_tr": "Küme 6: Veri Mühendisliği & Büyük Veri Platformları",
-      "cluster_short": "K6: Data & Big Data Eng",
+      "cluster_name_tr": "Küme 6: İş Zekası (BI) & Veri Ambarı",
+      "cluster_short": "K6: İş Zekası (BI) & Veri Ambarı",
       "sample_count": 1058,
       "share_pct": 1.23,
       "avg_salary_usd": 139223.0,

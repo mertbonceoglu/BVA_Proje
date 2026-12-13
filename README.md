@@ -15,8 +15,8 @@
 | **233311006** | **Mert Bönceoğlu** | Öğrenci 1 | [`src/stage1_data_engineering.py`](src/stage1_data_engineering.py) | 3 çok yıllı açık kaynak veri setini birleştirme, 6 meslek taksonomisi sınıflandırması, `company_sectors` boyut tablosu ve PySpark ile 100K / 1M / 5M CSV & Parquet & Year-Partitioned Parquet ölçekleme |
 | **233311026** | **Serdar Özen** | Öğrenci 2 | [`src/stage2_nlp_skill_extraction.py`](src/stage2_nlp_skill_extraction.py) | Python UDF darboğazı olmadan Native JVM `split + array_intersect` + çok-kelimeli ifade eşleştirmesiyle 5M ilandan 83 teknik beceri çıkarımı ve `LATERAL VIEW posexplode` co-occurrence analizi |
 | **233311032** | **Taha Kazım Gölbaşı** | Öğrenci 3 | [`src/stage3_spark_analytics.py`](src/stage3_spark_analytics.py) | Spark SQL, Broadcast Join (`company_sectors` ve `skills_taxonomy`) ve Window (`LAG`, 3-çeyrek hareketli ortalama, `DENSE_RANK`) fonksiyonlarıyla zaman/şehir/sektör/maaş analitiği |
-| **233311103** | **Ele Hashash** | Öğrenci 4 | [`src/stage4_mllib_models.py`](src/stage4_mllib_models.py) | Spark MLlib ile TF-IDF + L2 normalizasyon boru hattı, Multinomial Logistic Regression (%91.99 doğruluk) vs Naive Bayes (%77.45) sınıflandırma, 5M batch çıkarım, K-Means/PCA kümeleme ve canlı demo modeli |
-| **233311127** | **Mulham Zrık** | Öğrenci 5 | [`src/stage5_benchmarks.py`](src/stage5_benchmarks.py) & [`app.py`](app.py) | 100K/1M/5M ölçek, CSV vs Parquet vs Partitioned Parquet, `local[1..16]` paralellik, Pandas vs PySpark, BroadcastHashJoin vs SortMergeJoin deneyleri ve 5 sekmeli projeksiyon uyumlu Streamlit + Plotly Web Dashboard |
+| **223311127** | **Ele Hashash** | Öğrenci 4 | [`src/stage4_mllib_models.py`](src/stage4_mllib_models.py) | Spark MLlib ile TF-IDF + L2 normalizasyon boru hattı, Multinomial Logistic Regression (%91.99 doğruluk) vs Naive Bayes (%77.45) sınıflandırma, 5M batch çıkarım, K-Means/PCA kümeleme ve canlı demo modeli |
+| **233311103** | **Mulham Zrık** | Öğrenci 5 | [`src/stage5_benchmarks.py`](src/stage5_benchmarks.py) & [`app.py`](app.py) | 100K/1M/5M ölçek, CSV vs Parquet vs Partitioned Parquet, `local[1..16]` paralellik, Pandas vs PySpark, BroadcastHashJoin vs SortMergeJoin deneyleri ve 5 sekmeli projeksiyon uyumlu Streamlit + Plotly Web Dashboard |
 
 ---
 
@@ -41,7 +41,34 @@ Toplam **34.588** gerçek teknik iş ilanı ve **6.871** benzersiz şirket çeki
 
 ---
 
-## 4. Kurulum ve Çalıştırma
+## 4. Sistem Mimarisi (Özet Akış)
+
+Detaylı mimari şema ve veri katmanı tablosu için: [`Teslim_Belgeleri/MIMARI_SEMA.md`](Teslim_Belgeleri/MIMARI_SEMA.md)
+
+```mermaid
+flowchart LR
+    A["Açık Veri (34.6K)"] --> B["Stage 1: 100K/1M/5M CSV & Parquet"]
+    B --> C["Stage 2: Native JVM NLP (83 Beceri)"]
+    C --> D["Stage 3: Broadcast Join & Window"]
+    C --> E["Stage 4: MLlib (LR/NB/K-Means/PCA)"]
+    B --> F["Stage 5: 5M Benchmark Deneyleri"]
+    D --> G["Streamlit + Plotly Web Dashboard (app.py)"]
+    E --> G
+    F --> G
+```
+
+---
+
+## 5. Avantajlar, Dezavantajlar ve Sistem Kısıtları
+
+- **Native JVM NLP vs Python UDF:** `split + array_intersect` serileştirme darboğazını kaldırır; ancak karmaşık dilbilgisel olumsuzlama cümlelerini ayrıştırmaz.
+- **BroadcastHashJoin vs SortMergeJoin:** Küçük boyut tablolarında Shuffle'ı sıfırlayarak 2.76x hız kazandırır; ancak boyut tablosu büyürse executor belleğinde OOM riski doğurur.
+- **Parquet & Bölümleme:** Sütun budama 15–17x hız ve %51.2 disk tasarrufu sağlar; ancak `year >= 2025` sorgusunda 4 yıllık bölümlemenin yarısı tarandığı için küçük alt dosya metadata maliyeti (`0.392 sn` vs `0.278 sn`) gözlenmiştir.
+- **850 Karakter Sınırı & Sentetik Ölçekleme:** Paralel tek-satır CSV okuması (`multiLine=False`) için 850 karakter kesimi `%47.69` kapsama üretir; sentetik ölçekleme istatistiksel dağılımı korur ancak çekirdek havuz dışından yeni benzersiz metin çeşitliliği eklemez.
+
+---
+
+## 6. Kurulum ve Çalıştırma
 
 ### Depoyu Klonlama
 ```powershell
@@ -73,9 +100,24 @@ Ham veri indirip 100K / 1M / 5M verilerini, NLP çıkarımını, MLlib modelleri
 
 ---
 
-## 5. Klasör Yapısı
+## 7. Klasör Yapısı
 
 - **Sunum Web Uygulaması:** [`app.py`](app.py) / [`baslat_dashboard.bat`](baslat_dashboard.bat)
+- **Mimari Şema & Kısa Teknik Rapor:** [`Teslim_Belgeleri/MIMARI_SEMA.md`](Teslim_Belgeleri/MIMARI_SEMA.md) · [`Teslim_Belgeleri/TEKNIK_RAPOR.md`](Teslim_Belgeleri/TEKNIK_RAPOR.md)
 - **Veri & PySpark Modülleri:** [`src/`](src/) (`stage1..stage5`, `setup_runtime.py`)
 - **Ekip Sunum & Konu Anlatım Rehberleri:** [`Sunum_ve_Anlatim_Rehberleri/`](Sunum_ve_Anlatim_Rehberleri/00_Genel_Konu_Anlatimi_Herkes_Okusun.md)
 - **Jupyter Notebook:** [`notebooks/Proje12_Is_Ilanlari_ve_Beceri_Analizi.ipynb`](notebooks/Proje12_Is_Ilanlari_ve_Beceri_Analizi.ipynb)
+
+---
+
+## 8. Akademik Kaynakça (APA 7)
+
+- Amdahl, G. M. (1967). Validity of the single processor approach to achieving large scale computing capabilities. *Proceedings of the April 18–20, 1967, Spring Joint Computer Conference (AFIPS '67)*, 483–485. https://doi.org/10.1145/1465482.1465560
+- Armbrust, M., Xin, R. S., Lian, C., Huai, Y., Liu, D., Bradley, J. K., Meng, X., Kaftan, T., Franklin, M. J., Ghodsi, A., & Zaharia, M. (2015). Spark SQL: Relational data processing in Spark. *Proceedings of the 2015 ACM SIGMOD International Conference on Management of Data*, 1383–1394. https://doi.org/10.1145/2723372.2742797
+- Meng, X., Bradley, J., Yavuz, B., Sparks, E., Venkataraman, S., Liu, D., Freeman, J., Tsai, D. B., Amde, M., Owen, S., Xin, D., Xin, R., Franklin, M. J., Zadeh, R., Zaharia, M., & Talwalkar, A. (2016). MLlib: Machine learning in Apache Spark. *Journal of Machine Learning Research*, 17(34), 1–7. https://jmlr.org/papers/v17/15-237.html
+- Zaharia, M., Xin, R. S., Wendell, P., Das, T., Armbrust, M., Dave, A., Meng, X., Rosen, J., Venkataraman, S., Franklin, M. J., Ghodsi, A., Gonzalez, J., Shenker, S., & Stoica, I. (2016). Apache Spark: A unified engine for big data processing. *Communications of the ACM*, 59(11), 56–65. https://doi.org/10.1145/2934664
+- Apache Software Foundation. (2025). *Apache Spark SQL, DataFrames and Datasets Guide & MLlib Documentation*. https://spark.apache.org/docs/latest/
+- Apache Software Foundation. (2025). *Apache Parquet Documentation: Columnar Storage Format*. https://parquet.apache.org/docs/
+- Arjun10g. (2025). *NA Tech Jobs Enriched & Companies Dataset* [Veri seti]. HuggingFace. https://huggingface.co/datasets/arjun10g/na-tech-jobs
+- DataStax. (2024). *LinkedIn Job Listings Dataset* [Veri seti]. HuggingFace. https://huggingface.co/datasets/datastax/linkedin_job_listings
+- Xanderios. (2023). *LinkedIn Job Postings Dataset* [Veri seti]. HuggingFace. https://huggingface.co/datasets/xanderios/linkedin-job-postings

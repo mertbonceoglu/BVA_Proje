@@ -29,7 +29,7 @@ TEAM_MEMBERS = [
         "role_label": "Öğrenci 2",
         "module": "src/stage2_nlp_skill_extraction.py",
         "tab": "2. NLP & Beceri Çıkarımı",
-        "responsibility": "Dağıtık metin temizleme (NLP ön-işleme) ve 75+ teknik beceri/teknoloji terimi çıkarım motoru",
+        "responsibility": "Dağıtık metin temizleme (NLP ön-işleme) ve 83 teknik beceri/teknoloji terimi çıkarım motoru",
     },
     {
         "student_no": "233311032",
@@ -40,7 +40,7 @@ TEAM_MEMBERS = [
         "responsibility": "Spark SQL, Broadcast Join, Window fonksiyonları ve beceri/şehir/sektör/zaman bazında çok boyutlu aggregation",
     },
     {
-        "student_no": "233311103",
+        "student_no": "223311127",
         "name": "Ele Hashash",
         "role_label": "Öğrenci 4",
         "module": "src/stage4_mllib_models.py",
@@ -48,7 +48,7 @@ TEAM_MEMBERS = [
         "responsibility": "Spark MLlib ile TF-IDF + Logistic Regression / Naive Bayes meslek sınıflandırması ve K-Means / PCA kümeleme",
     },
     {
-        "student_no": "233311127",
+        "student_no": "233311103",
         "name": "Mulham Zrık",
         "role_label": "Öğrenci 5",
         "module": "src/stage5_benchmarks.py & app.py",
@@ -236,6 +236,6 @@ SKILLS_TAXONOMY = [
     ("siem", "SIEM / SOC", "Siber Güvenlik & Pratikler"),
 ]
 
-SKILL_DISPLAY_MAP = {tok: disp for tok, disp, _ in SKILLS_TAXONOMY}
+SKILL_DISPLAY_MAP = {**{tok: disp for tok, disp, _ in SKILLS_TAXONOMY}, "vuejs": "Vue.js"}
 SKILL_CATEGORY_MAP = {tok: cat for tok, _, cat in SKILLS_TAXONOMY}
 SKILL_TOKENS = [tok for tok, _, _ in SKILLS_TAXONOMY]

@@ -1,5 +1,5 @@
 """
-Aşama 5 (Öğrenci 5 - 233311127 Mulham Zrık):
+Aşama 5 (Öğrenci 5 - 233311103 Mulham Zrık):
 100K / 1M / 5M ölçekleri, CSV vs Parquet vs Partitioned Parquet formatları,
 PySpark Thread Paralelliği (local[1,4,8,16]), Pandas vs PySpark karşılaştırması
 ve BroadcastHashJoin vs SortMergeJoin performans deneyleri.
