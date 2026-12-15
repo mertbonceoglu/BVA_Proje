@@ -37,11 +37,11 @@ Projemizin temel araştırma sorusu şudur: **"Hangi teknik yetkinliklerin taleb
 2. **Grafik 2 — Talebi En Hızlı Artan İlk 12 Teknoloji (Araştırma Sorusu Yanıtı):**
    - *"Araştırma sorumuzun net cevabı bu grafikte: 2023 ortalamasına kıyasla 2025–2026 döneminde payını oransal olarak en çok artıran teknolojiler **LLM (+%11.347)**, **Computer Vision (+%4.973)**, **Databricks (+%3.952)**, **Terraform (+%2.912)** ve **Kubernetes (+%2.772)** oldu. Buna karşılık Oracle DB ve Excel gibi geleneksel teknolojiler pay kaybetti."*
 3. **Grafik 3 — Yıllık Popülerlik Sıralaması (`DENSE_RANK`):**
-   - *"Spark Window `DENSE_RANK` fonksiyonuyla 2026 ilk 10 teknolojisinin 2023'ten 2026'ya kesintisiz sıra yükselişini çıkardık: örneğin **LLM** 59. sıradan **9. sıraya**, **Databricks** 50. sıradan **5. sıraya**, **Kubernetes** 42. sıradan **7. sıraya** tırmandı."*
+   - *"Spark Window `DENSE_RANK` fonksiyonuyla yıllara göre ilk 10 sıralama değişimini çıkardık. Yapay zeka ve modern bulut araçları 2023'te alt sıralardayken 2025–2026'da üst sıralara tırmandı."*
 4. **Grafik 4 — Sektör × İlk 10 Teknoloji Isı Haritası:**
    - *"Broadcast Join sayesinde teknoloji talebini 8 sektöre böldük. Örneğin AI & Data Platforms sektöründe Python ve LLM yoğunlaşırken, Cybersecurity sektöründe Kubernetes/AWS ve güvenlik araçları öne çıkıyor."*
-5. **Grafik 5 & 6 — İlk 10 Şehir ve Deneyim × Çalışma Modeli Maaşları:**
-   - *"Şehir kırılımında hacim olarak **New York (178K ilan)** ve **San Francisco (176K ilan)** başı çekerken, ortalama maaşta San Francisco **\$199.696** ile zirvede. Alttaki grafikte ise deneyime göre (Giriş'ten Lider/Yönetici'ye) ve çalışma modeline (Ofis, Uzaktan, Hibrit) göre maaş kırılımını görüyoruz. Şimdi bu verilerle makine öğrenmesi modellerini nasıl eğittiğimizi anlatması için sözü Ele'ye veriyorum."* *(Alttaki **Sonraki: 4️⃣ MLlib & Demo ➡️** butonuna bas — sayfa otomatik olarak Ele'nin bölümünün en başından açılacaktır.)*
+5. **Grafik 5 — İlk 10 Şehir ve Ortalama Maaşlar:**
+   - *"Şehir kırılımında ise hacim olarak **New York (178K ilan)** ve **San Francisco (176K ilan)** başı çekerken, ortalama maaşta San Francisco **\$199.696** ile zirvede. Şimdi bu verilerle makine öğrenmesi modellerini nasıl eğittiğimizi anlatması için sözü Ele'ye veriyorum."* *(Alttaki **Sonraki: 4️⃣ MLlib & Demo ➡️** butonuna bas — sayfa otomatik olarak Ele'nin bölümünün en başından açılacaktır.)*
 
 ---
 

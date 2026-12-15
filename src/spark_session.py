@@ -67,14 +67,12 @@ def get_spark_session(
         .config("spark.ui.showConsoleProgress", "false")
     )
 
-    java_opts = "-Duser.language=en -Duser.country=US"
     hadoop_bin = RUNTIME_DIR / "hadoop" / "bin"
     if hadoop_bin.exists():
-        java_opts = f"{java_opts} -Djava.library.path={hadoop_bin.as_posix()}"
-
-    builder = builder.config("spark.driver.extraJavaOptions", java_opts).config(
-        "spark.executor.extraJavaOptions", java_opts
-    )
+        builder = builder.config(
+            "spark.driver.extraJavaOptions",
+            f"-Djava.library.path={hadoop_bin.as_posix()}",
+        )
 
     spark = builder.getOrCreate()
     spark.sparkContext.setLogLevel("ERROR")

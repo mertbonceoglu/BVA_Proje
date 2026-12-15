@@ -24,7 +24,7 @@ from pyspark.ml.feature import (
     StopWordsRemover,
     StringIndexer,
 )
-from pyspark.sql import functions as F
+from pyspark.sql import DataFrame, functions as F
 
 from src.config import DATA_SCALED_DIR, ML_DIR, ROLE_CATEGORIES_TR, SKILL_DISPLAY_MAP
 from src.spark_session import get_spark_session
@@ -32,22 +32,52 @@ from src.spark_session import get_spark_session
 
 def infer_cluster_name(top_terms: list[str], idx: int) -> tuple[str, str]:
     joined = " ".join(top_terms).lower()
-    top4 = set(top_terms[:4])
-    if (top_terms and top_terms[0] in ("power_bi", "tableau", "excel", "looker")) or (
-        {"power_bi", "tableau"} <= top4
-    ):
-        return "İş Zekası (BI) & Veri Ambarı", "İş Zekası (BI) & Veri Ambarı"
-    if any(k in joined for k in ("databricks", "apache_spark", "scala", "snowflake", "airflow", "kafka")):
-        return "Büyük Veri & Spark Platformları", "Büyük Veri & Spark Platformları"
-    if top4 & {"kubernetes", "terraform", "docker", "linux", "cicd"}:
-        return "Konteyner, DevOps & Bulut Altyapısı", "Konteyner, DevOps & Altyapı"
-    if any(k in joined for k in ("pytorch", "tensorflow", "llm", "generative_ai", "machine_learning", "computer_vision")):
-        return "Yapay Zeka, LLM & Makine Öğrenmesi", "Yapay Zeka, LLM & ML"
-    if any(k in joined for k in ("javascript", "react", "typescript", "nodejs", "nextjs", "csharp_lang")):
-        return "Web, Mobil & Full-Stack", "Web, Mobil & Full-Stack"
-    if any(k in joined for k in ("azure", "aws", "gcp", "java", "oracle_db", "mongodb", "agile")):
-        return "Kurumsal Bulut & Backend Sistemleri", "Kurumsal Bulut & Backend"
-    return f"Yazılım Mühendisliği Küme {idx + 1}", f"Yazılım Küme {idx + 1}"
+    if any(k in joined for k in ("pytorch", "tensorflow", "llm", "generative_ai", "machine_learning", "nlp")):
+        return "Yapay Zeka, LLM & Makine Öğrenmesi", "AI, LLM & ML"
+    if any(k in joined for k in ("apache_spark", "snowflake", "databricks", "etl", "airflow", "kafka", "bigquery")):
+        return "Veri Mühendisliği & Büyük Veri Platformları", "Data & Big Data Eng"
+    if any(k in joined for k in ("kubernetes", "terraform", "docker", "aws", "azure", "cicd", "linux")):
+        return "Bulut Altyapı, DevOps & SRE", "Cloud & DevOps"
+    if any(k in joined for k in ("react", "typescript", "javascript", "nodejs", "nextjs", "angular", "frontend")):
+        return "Frontend, Mobil & Full-Stack Web", "Frontend & Full-Stack"
+    if any(k in joined for k in ("cybersecurity", "siem", "iam", "network", "firewall", "security")):
+        return "Siber Güvenlik & Ağ Operasyonları", "Cybersecurity & NetOps"
+    if any(k in joined for k in ("tableau", "power_bi", "excel", "agile", "qa", "sap", "sql")):
+        return "İş Zekası, Analitik & Kurumsal Sistemler", "BI, QA & Enterprise"
+    return f"Yazılım Mühendisliği Küme {idx + 1}", f"Software Cluster {idx + 1}"
+
+
+def _confusion_matrix_from_predictions(predictions: DataFrame, n_classes: int) -> np.ndarray:
+    rows = predictions.groupBy("label", "prediction").count().toPandas()
+    matrix = np.zeros((n_classes, n_classes), dtype=np.int64)
+    for row in rows.itertuples(index=False):
+        matrix[int(row.label), int(row.prediction)] = int(row.count)
+    return matrix
+
+
+def _metrics_from_confusion_matrix(
+    matrix: np.ndarray, labels: list[str]
+) -> tuple[float, list[dict]]:
+    per_class_metrics = []
+    class_f1_scores = []
+    for idx, label in enumerate(labels):
+        tp = int(matrix[idx, idx])
+        fn = int(matrix[idx, :].sum() - tp)
+        fp = int(matrix[:, idx].sum() - tp)
+        precision = tp / (tp + fp) if (tp + fp) > 0 else 0.0
+        recall = tp / (tp + fn) if (tp + fn) > 0 else 0.0
+        f1 = (2 * precision * recall / (precision + recall)) if (precision + recall) > 0 else 0.0
+        class_f1_scores.append(f1)
+        per_class_metrics.append({
+            "role_category": label,
+            "role_category_tr": ROLE_CATEGORIES_TR.get(label, label),
+            "support": int(matrix[idx, :].sum()),
+            "precision": round(precision, 4),
+            "recall": round(recall, 4),
+            "f1": round(f1, 4),
+        })
+    macro_f1 = float(np.mean(class_f1_scores)) if class_f1_scores else 0.0
+    return round(macro_f1, 4), per_class_metrics
 
 
 def run_stage4() -> dict:
@@ -131,35 +161,16 @@ def run_stage4() -> dict:
         nb_metrics = {k: round(float(ev.evaluate(nb_preds)), 4) for k, ev in evaluators.items()}
         nb_metrics["train_time_sec"] = round(time.perf_counter() - t_nb, 2)
 
-        print(f"[MLlib] LR F1={lr_metrics['f1']} Acc={lr_metrics['accuracy']} | NB F1={nb_metrics['f1']} Acc={nb_metrics['accuracy']}")
-
-        # Confusion Matrix (Logistic Regression - 200K test verisi üzerinde)
-        cm_rows = (
-            lr_preds.groupBy("label", "prediction")
-            .count()
-            .toPandas()
-        )
         n_cls = len(labels)
-        cm_matrix = np.zeros((n_cls, n_cls), dtype=np.int64)
-        for r in cm_rows.itertuples(index=False):
-            cm_matrix[int(r.label), int(r.prediction)] = int(r.count)
+        cm_matrix = _confusion_matrix_from_predictions(lr_preds, n_cls)
+        nb_cm_matrix = _confusion_matrix_from_predictions(nb_preds, n_cls)
+        lr_macro_f1, per_class_metrics = _metrics_from_confusion_matrix(cm_matrix, labels)
+        nb_macro_f1, nb_per_class_metrics = _metrics_from_confusion_matrix(nb_cm_matrix, labels)
 
-        per_class_metrics = []
-        for idx, lbl in enumerate(labels):
-            tp = int(cm_matrix[idx, idx])
-            fn = int(cm_matrix[idx, :].sum() - tp)
-            fp = int(cm_matrix[:, idx].sum() - tp)
-            prec = tp / (tp + fp) if (tp + fp) > 0 else 0.0
-            rec = tp / (tp + fn) if (tp + fn) > 0 else 0.0
-            f1_c = (2 * prec * rec / (prec + rec)) if (prec + rec) > 0 else 0.0
-            per_class_metrics.append({
-                "role_category": lbl,
-                "role_category_tr": ROLE_CATEGORIES_TR.get(lbl, lbl),
-                "support": int(cm_matrix[idx, :].sum()),
-                "precision": round(prec, 4),
-                "recall": round(rec, 4),
-                "f1": round(f1_c, 4),
-            })
+        lr_metrics["macro_f1"] = lr_macro_f1
+        nb_metrics["macro_f1"] = nb_macro_f1
+
+        print(f"[MLlib] LR F1={lr_metrics['f1']} Acc={lr_metrics['accuracy']} | NB F1={nb_metrics['f1']} Acc={nb_metrics['accuracy']}")
 
         # 5M veri üzerinde dağıtık çıkarım (batch inference throughput testi)
         t_inf = time.perf_counter()
@@ -299,8 +310,16 @@ def run_stage4() -> dict:
             "labels": labels,
             "labels_tr": [ROLE_CATEGORIES_TR.get(l, l) for l in labels],
             "models_comparison": [
-                {"model": "Logistic Regression (Multinomial)", **lr_metrics},
-                {"model": "Naive Bayes (Multinomial)", **nb_metrics},
+                {
+                    "model": "Logistic Regression (Multinomial)",
+                    **lr_metrics,
+                    "per_class_metrics": per_class_metrics,
+                },
+                {
+                    "model": "Naive Bayes (Multinomial)",
+                    **nb_metrics,
+                    "per_class_metrics": nb_per_class_metrics,
+                },
             ],
             "confusion_matrix": cm_matrix.tolist(),
             "per_class_metrics": per_class_metrics,

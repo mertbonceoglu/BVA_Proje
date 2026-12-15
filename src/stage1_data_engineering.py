@@ -52,9 +52,7 @@ NON_TECH_EXCLUDE_RE = re.compile(
     r"\b("
     r"nurse|rn|therapist|physician|pharmacist|dental|dentist|cashier|barista|"
     r"waiter|waitress|bartender|housekeeper|janitor|forklift|cdl\s+driver|"
-    r"truck\s+driver|hair\s+stylist|massage|caregiver|veterinary|cook|chef|"
-    r"mechanical\s+test|sheet\s+metal|tooling\s+engineer|civil\s+engineer|"
-    r"structural\s+engineer|hvac|account\s+executive"
+    r"truck\s+driver|hair\s+stylist|massage|caregiver|veterinary|cook|chef"
     r")\b",
     re.IGNORECASE,
 )
@@ -227,19 +225,6 @@ def normalize_salary(
     return 0.0
 
 
-_US_STATE_CODES = {
-    "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "FL", "GA",
-    "HI", "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD",
-    "MA", "MI", "MN", "MS", "MO", "MT", "NE", "NV", "NH", "NJ",
-    "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI", "SC",
-    "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY", "DC",
-}
-_CANADIAN_CITIES = {
-    "toronto", "vancouver", "montreal", "ottawa", "calgary",
-    "edmonton", "waterloo", "mississauga", "winnipeg", "quebec",
-}
-
-
 def parse_city_country(loc: object, default_country: str = "US") -> tuple[str, str]:
     s = clean_single_line(loc, max_len=80)
     if not s:
@@ -249,18 +234,14 @@ def parse_city_country(loc: object, default_country: str = "US") -> tuple[str, s
     country = default_country
     if len(parts) >= 2:
         last = parts[-1]
-        upper_last = last.upper()
-        lower_last = last.lower()
-        if upper_last in ("GB", "UK") or "united kingdom" in lower_last:
-            country = "UK"
-        elif upper_last == "CA" and city.lower() in _CANADIAN_CITIES:
-            country = "CA"
-        elif upper_last in _US_STATE_CODES or "united states" in lower_last or "usa" in lower_last:
+        if len(last) == 2 and last.isalpha():
+            country = "US" if default_country == "US" else last.upper()
+        elif "united states" in last.lower() or "usa" in last.lower():
             country = "US"
-        elif "canada" in lower_last:
+        elif "canada" in last.lower():
             country = "CA"
-        elif len(last) == 2 and last.isalpha():
-            country = upper_last
+        elif "united kingdom" in last.lower() or "uk" == last.lower():
+            country = "UK"
         elif len(last) <= 20:
             country = last
     return city, country
