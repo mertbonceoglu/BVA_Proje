@@ -18,7 +18,7 @@ from src.stage5_benchmarks import run_stage5
 
 STAGES = {
     1: ("Aşama 1: Veri Çekme & 100K/1M/5M Ölçekleme", run_stage1),
-    2: ("Aşama 2: Dağıtık NLP & 83 Beceri Çıkarımı", run_stage2),
+    2: ("Aşama 2: Dağıtık NLP & 75+ Beceri Çıkarımı", run_stage2),
     3: ("Aşama 3: Spark SQL, Join & Window Analitiği", run_stage3),
     4: ("Aşama 4: Spark MLlib Sınıflandırma & Kümeleme", run_stage4),
     5: ("Aşama 5: Büyük Veri Performans Deneyleri", run_stage5),

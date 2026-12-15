@@ -4,8 +4,8 @@ Proje 12: Büyük Ölçekli İş İlanları ve Beceri Analizi — Projeksiyon Od
 """
 from __future__ import annotations
 
-import html
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -29,7 +29,7 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-# Projeksiyon için yüksek kontrastlı, yüksek doygunluklu 12 renkli palet
+# Projeksiyon için yüksek kontrastlı, yüksek doygunluklu renk paleti
 PALETTE = [
     "#1D4ED8",  # Koyu Kraliyet Mavisi
     "#EA580C",  # Canlı Turuncu
@@ -39,10 +39,6 @@ PALETTE = [
     "#0891B2",  # Turkuaz
     "#D97706",  # Kehribar
     "#BE185D",  # Koyu Pembe
-    "#4338CA",  # Çivit Mavisi
-    "#15803D",  # Orman Yeşili
-    "#B45309",  # Koyu Bakır
-    "#0F766E",  # Koyu Petrol Yeşili
 ]
 
 st.markdown(
@@ -51,13 +47,6 @@ st.markdown(
     html, body, [class*="css"] {
         font-size: 18px !important;
         color: #0F172A;
-    }
-    [data-testid="stMainBlockContainer"], .main .block-container {
-        max-width: 96% !important;
-        width: 96% !important;
-        padding-left: 2rem !important;
-        padding-right: 2rem !important;
-        padding-top: 2.2rem !important;
     }
     h1 {
         font-size: 2.35rem !important;
@@ -82,15 +71,6 @@ st.markdown(
         border-radius: 10px !important;
         line-height: 1.35 !important;
     }
-    section[data-testid="stSidebar"] div.stButton > button {
-        text-align: left !important;
-        justify-content: flex-start !important;
-    }
-    section[data-testid="stSidebar"] div.stButton > button p,
-    section[data-testid="stSidebar"] div.stButton > button div[data-testid="stMarkdownContainer"] {
-        text-align: left !important;
-        width: 100% !important;
-    }
     .kpi-card {
         background: #F8FAFC;
         border: 2px solid #CBD5E1;
@@ -98,26 +78,18 @@ st.markdown(
         border-radius: 12px;
         padding: 16px 20px;
         margin-bottom: 10px;
-        min-height: 138px;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
     }
     .kpi-title {
         font-size: 1.02rem;
         font-weight: 700;
         color: #475569;
         margin-bottom: 4px;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
     }
     .kpi-value {
-        font-size: clamp(1.55rem, 2.0vw, 2.15rem);
+        font-size: 2.35rem;
         font-weight: 800;
         color: #1D4ED8;
         line-height: 1.1;
-        white-space: nowrap;
     }
     .kpi-sub {
         font-size: 0.95rem;
@@ -233,26 +205,6 @@ st.markdown(
         margin: 6px 0 22px 0;
         line-height: 1.45;
     }
-    .slide-footer {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        align-items: center;
-        gap: 8px;
-        background: #F8FAFC;
-        border: 1px solid #CBD5E1;
-        border-top: 3px solid #1D4ED8;
-        border-radius: 8px;
-        padding: 10px 16px;
-        margin-top: 14px;
-        font-size: 0.96rem;
-        font-weight: 700;
-        color: #0F172A;
-    }
-    .slide-footer-right {
-        color: #334155;
-        font-weight: 600;
-    }
     iframe[height="0"] {
         display: none !important;
         height: 0 !important;
@@ -299,16 +251,12 @@ CLUSTER_SHORT_TR = {
 
 CLUSTER_FULL_TR = {
     0: "Küme 1: Web, Mobil & Full-Stack",
-    1: "Küme 2: Yapay Zeka, LLM & Makine Öğrenmesi",
+    1: "Küme 2: Yapay Zeka, LLM & ML",
     2: "Küme 3: Büyük Veri & Spark Platformları",
-    3: "Küme 4: Kurumsal Bulut & Backend Sistemleri",
-    4: "Küme 5: Konteyner, DevOps & Bulut Altyapısı",
+    3: "Küme 4: Kurumsal Bulut & Backend",
+    4: "Küme 5: Konteyner, DevOps & Altyapı",
     5: "Küme 6: İş Zekası (BI) & Veri Ambarı",
 }
-
-
-def fmt_int(val: float | int) -> str:
-    return f"{int(round(val)):,}".replace(",", ".")
 
 FORMAT_LABELS_TR = {
     "CSV": "CSV",
@@ -364,59 +312,36 @@ def render_why_banner(title: str, body: str) -> None:
     )
 
 
-def render_section_footer(sec_idx: int) -> None:
-    sec = SECTIONS[sec_idx]
-    st.markdown(
-        f'<div class="slide-footer">'
-        f'<span>👤 Sunumu Hazırlayan &amp; Anlatan: {html.escape(sec["student"])}</span>'
-        f'<span class="slide-footer-right">Proje 12 · Büyük Ölçekli İş İlanları ve Beceri Analizi · {html.escape(sec["short"])}</span>'
-        f'</div>',
-        unsafe_allow_html=True,
-    )
-
-
-def style_fig(fig: go.Figure, height: int = 560, show_legend: bool = True, bottom_margin: int | None = None) -> go.Figure:
-    has_x_title = bool(getattr(fig.layout.xaxis.title, "text", None))
-    raw_title = getattr(fig.layout.title, "text", None)
-    title_text = raw_title if (not raw_title or str(raw_title).startswith("<b>")) else f"<b>{raw_title}</b>"
-
-    legend_y = -0.23 if has_x_title else -0.16
-    b_margin = bottom_margin if bottom_margin is not None else (120 if (show_legend and has_x_title) else (105 if show_legend else 55))
-
+def style_fig(fig: go.Figure, height: int = 560, show_legend: bool = True) -> go.Figure:
     fig.update_layout(
         template="plotly_white",
         paper_bgcolor="#FFFFFF",
         plot_bgcolor="#F8FAFC",
         height=height,
         showlegend=show_legend,
-        title_text=title_text,
-        title_font=dict(size=21, color="#0F172A", family="Segoe UI, Inter, Arial, sans-serif"),
-        font=dict(size=16.5, color="#0F172A", family="Segoe UI, Inter, Arial, sans-serif"),
+        title_font=dict(size=23, color="#0F172A", family="Arial Black, sans-serif"),
+        font=dict(size=18, color="#0F172A"),
         xaxis=dict(
-            title_font=dict(size=17.5, color="#0F172A"),
-            title_standoff=10,
-            tickfont=dict(size=15, color="#0F172A"),
+            title_font=dict(size=19, color="#0F172A"),
+            tickfont=dict(size=16, color="#0F172A"),
             gridcolor="#CBD5E1",
             linecolor="#94A3B8",
-            automargin=True,
         ),
         yaxis=dict(
-            title_font=dict(size=17.5, color="#0F172A"),
-            title_standoff=10,
-            tickfont=dict(size=15.5, color="#0F172A"),
+            title_font=dict(size=19, color="#0F172A"),
+            tickfont=dict(size=17, color="#0F172A"),
             gridcolor="#CBD5E1",
             linecolor="#94A3B8",
-            automargin=True,
         ),
         legend=dict(
-            font=dict(size=15.5, color="#0F172A"),
+            font=dict(size=17, color="#0F172A"),
             orientation="h",
-            yanchor="top",
-            y=legend_y,
+            yanchor="bottom",
+            y=1.02,
             xanchor="left",
             x=0,
         ),
-        margin=dict(l=24, r=56, t=78, b=b_margin),
+        margin=dict(l=20, r=60, t=95, b=50),
     )
     return fig
 
@@ -508,20 +433,20 @@ def render_section_1(data: dict) -> None:
 
     d1, d2, d3 = st.columns(3)
     with d1:
-        st.markdown(stat_pill_html("LinkedIn (2023)", f"{fmt_int(l23.get('raw_rows', 0))} → {fmt_int(l23.get('tech_filtered_rows', 0))} Teknik İlan", "#1D4ED8"), unsafe_allow_html=True)
+        st.markdown(stat_pill_html("LinkedIn (2023)", f"{l23.get('raw_rows', 0):,} → {l23.get('tech_filtered_rows', 0):,} Teknik İlan", "#1D4ED8"), unsafe_allow_html=True)
     with d2:
-        st.markdown(stat_pill_html("LinkedIn (2024)", f"{fmt_int(l24.get('raw_rows', 0))} → {fmt_int(l24.get('tech_filtered_rows', 0))} Teknik İlan", "#059669"), unsafe_allow_html=True)
+        st.markdown(stat_pill_html("LinkedIn (2024)", f"{l24.get('raw_rows', 0):,} → {l24.get('tech_filtered_rows', 0):,} Teknik İlan", "#059669"), unsafe_allow_html=True)
     with d3:
-        st.markdown(stat_pill_html("NA Tech (2025–2026)", f"{fmt_int(na25.get('raw_rows', 0))} → {fmt_int(na25.get('tech_filtered_rows', 0))} Teknik İlan", "#EA580C"), unsafe_allow_html=True)
+        st.markdown(stat_pill_html("NA Tech (2025–2026)", f"{na25.get('raw_rows', 0):,} → {na25.get('tech_filtered_rows', 0):,} Teknik İlan", "#EA580C"), unsafe_allow_html=True)
 
     sc = s1.get("scale_counts", {})
     s_c1, s_c2, s_c3 = st.columns(3)
     with s_c1:
-        st.markdown(stat_pill_html("Deney Ölçeği 1 (CSV & Parquet)", f"{fmt_int(sc.get('100k', 100000))} Kayıt", "#0891B2"), unsafe_allow_html=True)
+        st.markdown(stat_pill_html("Deney Ölçeği 1 (CSV & Parquet)", f"{sc.get('100k', 100000):,} Kayıt", "#0891B2"), unsafe_allow_html=True)
     with s_c2:
-        st.markdown(stat_pill_html("Deney Ölçeği 2 (CSV & Parquet)", f"{fmt_int(sc.get('1m', 1000000))} Kayıt", "#7C3AED"), unsafe_allow_html=True)
+        st.markdown(stat_pill_html("Deney Ölçeği 2 (CSV & Parquet)", f"{sc.get('1m', 1000000):,} Kayıt", "#7C3AED"), unsafe_allow_html=True)
     with s_c3:
-        st.markdown(stat_pill_html("Deney Ölçeği 3 (+ Yıl Bölümlü)", f"{fmt_int(sc.get('5m', 5000000))} Kayıt", "#DC2626"), unsafe_allow_html=True)
+        st.markdown(stat_pill_html("Deney Ölçeği 3 (+ Yıl Bölümlü)", f"{sc.get('5m', 5000000):,} Kayıt", "#DC2626"), unsafe_allow_html=True)
 
     render_concepts([
         ("Taksonomi Sınıflandırması", "Ham ilanlar unvan ve içeriklerine göre 6 standart bilişim meslek grubuna ayrıldı.", "#1D4ED8"),
@@ -533,7 +458,7 @@ def render_section_1(data: dict) -> None:
     if not role_dist.empty:
         role_dist["Meslek Alanı"] = role_dist["role_category"].map(lambda x: ROLE_CATEGORIES_TR.get(x, x))
         role_dist["Etiket"] = role_dist.apply(
-            lambda r: f"{r['count']/1e6:.2f}M İlan  |  Ort. ${fmt_int(r['avg_salary_usd'])}",
+            lambda r: f"{r['count']/1e6:.2f}M İlan  |  Ort. ${r['avg_salary_usd']:,.0f}",
             axis=1,
         )
         fig_r = px.bar(
@@ -547,9 +472,9 @@ def render_section_1(data: dict) -> None:
             title="5 Milyon İlanda Meslek Alanı Dağılımı ve Ortalama Maaş ($)",
             labels={"count": "İlan Sayısı", "Meslek Alanı": ""},
         )
-        fig_r.update_traces(textposition="outside", textfont=dict(size=15.5, color="#0F172A"), cliponaxis=False)
+        fig_r.update_traces(textposition="outside", textfont=dict(size=16, color="#0F172A"), cliponaxis=False)
         style_fig(fig_r, height=540, show_legend=False)
-        fig_r.update_layout(yaxis={"categoryorder": "total ascending"}, xaxis_range=[0, role_dist["count"].max() * 1.62])
+        fig_r.update_layout(yaxis={"categoryorder": "total ascending"}, xaxis_range=[0, role_dist["count"].max() * 1.38])
         st.plotly_chart(fig_r, width="stretch")
 
     q_dist = pd.DataFrame(s1.get("quarter_distribution", []))
@@ -565,33 +490,9 @@ def render_section_1(data: dict) -> None:
             color_discrete_sequence=["#1D4ED8"],
         )
         fig_q.update_traces(textposition="outside", textfont=dict(size=15, color="#0F172A"), cliponaxis=False)
-        style_fig(fig_q, height=510, show_legend=False)
-        fig_q.update_xaxes(tickangle=-30)
-        fig_q.update_layout(yaxis_range=[0, q_dist["count"].max() * 1.20])
+        style_fig(fig_q, height=500, show_legend=False)
+        fig_q.update_layout(yaxis_range=[0, q_dist["count"].max() * 1.18])
         st.plotly_chart(fig_q, width="stretch")
-
-    sample_jobs = data.get("sample_jobs", pd.DataFrame())
-    if not sample_jobs.empty:
-        with st.expander("📋 Standartlaştırılmış 5M Veri Şeması ve Örnek İlan Kayıtları (İlk 10 Satır)"):
-            prev = sample_jobs.head(10).copy()
-            prev["role_category"] = prev["role_category"].map(lambda x: ROLE_CATEGORIES_TR.get(x, x))
-            prev["salary_usd"] = prev["salary_usd"].apply(lambda s: f"${fmt_int(s)}")
-            prev = prev[[
-                "job_id", "posted_date", "year_quarter", "title", "company_name",
-                "city", "work_type", "experience_level", "role_category", "salary_usd",
-            ]].rename(columns={
-                "job_id": "İlan No",
-                "posted_date": "Tarih",
-                "year_quarter": "Çeyrek",
-                "title": "İlan Başlığı",
-                "company_name": "Şirket",
-                "city": "Şehir",
-                "work_type": "Çalışma Modeli",
-                "experience_level": "Deneyim",
-                "role_category": "Meslek Alanı",
-                "salary_usd": "Maaş ($)",
-            })
-            st.dataframe(prev, width="stretch", hide_index=True)
 
 
 def render_section_2(data: dict) -> None:
@@ -618,7 +519,7 @@ def render_section_2(data: dict) -> None:
         sel_cat = st.selectbox("Kategori Filtresi:", cats, key="sec2_cat")
         filt_sk = top_sk if sel_cat == "Tümü" else top_sk[top_sk["skill_category"] == sel_cat]
         top15 = filt_sk.head(15).copy()
-        top15["Etiket"] = top15.apply(lambda r: f"%{r['penetration_pct']:.1f}  ({fmt_int(r['postings_count'])})", axis=1)
+        top15["Etiket"] = top15.apply(lambda r: f"%{r['penetration_pct']:.1f}  ({r['postings_count']:,.0f})", axis=1)
 
         fig_top = px.bar(
             top15,
@@ -631,29 +532,28 @@ def render_section_2(data: dict) -> None:
             title="En Çok Talep Edilen İlk 15 Teknik Beceri (5 Milyon İlan)",
             labels={"penetration_pct": "İlanlarda Geçme Oranı (%)", "display_name": "", "skill_category": "Kategori"},
         )
-        fig_top.update_traces(textposition="outside", textfont=dict(size=15.5, color="#0F172A"), cliponaxis=False)
-        style_fig(fig_top, height=660, show_legend=True)
-        fig_top.update_layout(yaxis={"categoryorder": "total ascending"}, xaxis_range=[0, top15["penetration_pct"].max() * 1.38])
+        fig_top.update_traces(textposition="outside", textfont=dict(size=16, color="#0F172A"), cliponaxis=False)
+        style_fig(fig_top, height=640, show_legend=True)
+        fig_top.update_layout(yaxis={"categoryorder": "total ascending"}, xaxis_range=[0, top15["penetration_pct"].max() * 1.32])
         st.plotly_chart(fig_top, width="stretch")
 
         fig_tree = px.treemap(
-            filt_sk,
+            top_sk,
             path=["skill_category", "display_name"],
             values="postings_count",
             color="skill_category",
             color_discrete_sequence=PALETTE,
-            title=f"Teknoloji Kategorileri ve Beceri Dağılımı ({sel_cat})",
+            title="Teknoloji Kategorileri ve Beceri Dağılımı (Alan Haritası)",
         )
-        fig_tree.update_traces(textfont=dict(size=17), textinfo="label+percent parent")
+        fig_tree.update_traces(textfont=dict(size=19), textinfo="label+percent parent")
         style_fig(fig_tree, height=580, show_legend=False)
-        fig_tree.update_layout(uniformtext=dict(minsize=13, mode="hide"), margin=dict(l=10, r=10, t=64, b=16))
         st.plotly_chart(fig_tree, width="stretch")
 
     coocc = data["cooccurrence"]
     if not coocc.empty:
         coocc_top = coocc.head(15).copy()
         coocc_top["pair_label"] = coocc_top["display_a"] + "  +  " + coocc_top["display_b"]
-        coocc_top["Etiket"] = coocc_top["pair_count"].apply(fmt_int)
+        coocc_top["Etiket"] = coocc_top["pair_count"].apply(lambda x: f"{x:,.0f}")
         fig_co = px.bar(
             coocc_top,
             x="pair_count",
@@ -664,39 +564,24 @@ def render_section_2(data: dict) -> None:
             title="Birlikte En Sık Aranan İlk 15 Teknoloji Çifti",
             labels={"pair_count": "Birlikte Geçme Sayısı", "pair_label": ""},
         )
-        fig_co.update_traces(textposition="outside", textfont=dict(size=15.5, color="#0F172A"), cliponaxis=False)
+        fig_co.update_traces(textposition="outside", textfont=dict(size=16, color="#0F172A"), cliponaxis=False)
         style_fig(fig_co, height=600, show_legend=False)
-        fig_co.update_layout(yaxis={"categoryorder": "total ascending"}, xaxis_range=[0, coocc_top["pair_count"].max() * 1.26])
+        fig_co.update_layout(yaxis={"categoryorder": "total ascending"}, xaxis_range=[0, coocc_top["pair_count"].max() * 1.22])
         st.plotly_chart(fig_co, width="stretch")
 
     examples = data["cleaning_examples"] or []
     if examples:
-        st.markdown("#### 🔍 Gerçek İlan Üzerinde Metin Temizleme ve Beceri Çıkarımı")
-        ex_labels = [
-            f"{i + 1}. {ex.get('focus_label', 'Örnek İlan')} — {ex['title']}"
-            for i, ex in enumerate(examples)
-        ]
-        sel_ex = st.selectbox("İncelemek İstediğiniz Örnek İlanı Seçin:", ex_labels, key="sec2_ex_select")
-        ex = examples[ex_labels.index(sel_ex)]
-        role_tr = ex.get("role_category_tr") or ROLE_CATEGORIES_TR.get(ex.get("role_category", ""), ex.get("role_category", ""))
-        st.markdown(f"**İlan Başlığı:** `{ex['title']}` &nbsp;|&nbsp; **Meslek Alanı:** `{role_tr}`")
-        if ex.get("highlight_note"):
-            st.info(f"🎯 **Örnek Odağı:** {ex['highlight_note']}")
-        raw_safe = html.escape(ex["raw_description"])
-        clean_safe = html.escape(ex.get("clean_text_preview", ""))
+        st.markdown("#### 🔍 Örnek İlan Üzerinde Beceri Çıkarımı")
+        idx_ex = st.slider("Örnek İlan:", 1, len(examples), 1, key="sec2_ex_slider") - 1
+        ex = examples[idx_ex]
+        st.markdown(f"**İlan Başlığı:** `{ex['title']}`")
         st.markdown(
-            f'<div style="background:#F8FAFC;border:2px solid #CBD5E1;border-radius:10px;padding:14px 18px;font-size:1.02rem;color:#0F172A;margin-bottom:10px;line-height:1.45;">'
-            f'<strong>1. Ham İlan Metni:</strong><br>{raw_safe}</div>',
+            f'<div style="background:#F8FAFC;border:2px solid #CBD5E1;border-radius:10px;padding:14px 18px;font-size:1.05rem;color:#0F172A;margin-bottom:10px;">'
+            f'<strong>Ham Metin Kesiti:</strong> {ex["raw_description"][:280]}...</div>',
             unsafe_allow_html=True,
         )
-        if clean_safe:
-            st.markdown(
-                f'<div style="background:#EFF6FF;border:2px solid #BFDBFE;border-radius:10px;padding:12px 18px;font-size:0.96rem;color:#1E3A8A;margin-bottom:12px;font-family:Consolas,monospace;line-height:1.45;">'
-                f'<strong>2. Spark JVM Temizlenmiş &amp; Normalize Metin (clean_text):</strong><br>{clean_safe}</div>',
-                unsafe_allow_html=True,
-            )
         badges = "".join(f'<span class="skill-badge">{s}</span>' for s in ex["extracted_skills"])
-        st.markdown(f"**3. Çıkarılan Beceriler ({ex['skill_count']} adet):**<br>{badges}", unsafe_allow_html=True)
+        st.markdown(f"**Çıkarılan Beceriler ({ex['skill_count']} adet):**<br>{badges}", unsafe_allow_html=True)
 
 
 def render_section_3(data: dict) -> None:
@@ -728,16 +613,15 @@ def render_section_3(data: dict) -> None:
                 title=f"2023-Q1 – 2026-Q2 Teknoloji Talep Trendi ({metric_mode})",
                 labels={"year_quarter": "Çeyrek", y_col: "Talep Payı (%)", "display_name": "Teknoloji"},
             )
-            fig_tr.update_traces(line=dict(width=4.0), marker=dict(size=10))
-            style_fig(fig_tr, height=580, show_legend=True)
-            fig_tr.update_xaxes(tickangle=-30)
+            fig_tr.update_traces(line=dict(width=4.5), marker=dict(size=11))
+            style_fig(fig_tr, height=560, show_legend=True)
             st.plotly_chart(fig_tr, width="stretch")
 
     if not growth.empty:
         top_rising = growth.head(12).copy()
         top_rising["skill_category"] = top_rising["skill_category"].map(lambda c: SKILL_CATEGORIES_TR.get(c, c))
         top_rising["Etiket"] = top_rising.apply(
-            lambda r: f"+{fmt_int(r['overall_growth_pct'])}%   (%{r['early_2023_share_pct']:.2f} → %{r['recent_share_pct']:.2f})",
+            lambda r: f"+{r['overall_growth_pct']:,.0f}%   (%{r['early_2023_share_pct']:.2f} → %{r['recent_share_pct']:.2f})",
             axis=1,
         )
         fig_gr = px.bar(
@@ -752,14 +636,14 @@ def render_section_3(data: dict) -> None:
             labels={"overall_growth_pct": "Oransal Talep Artışı (%)", "display_name": "", "skill_category": "Kategori"},
         )
         fig_gr.update_traces(textposition="outside", textfont=dict(size=15, color="#0F172A"), cliponaxis=False)
-        style_fig(fig_gr, height=620, show_legend=True)
-        fig_gr.update_layout(yaxis={"categoryorder": "total ascending"}, xaxis_range=[0, top_rising["overall_growth_pct"].max() * 1.48])
+        style_fig(fig_gr, height=580, show_legend=True)
+        fig_gr.update_layout(yaxis={"categoryorder": "total ascending"}, xaxis_range=[0, top_rising["overall_growth_pct"].max() * 1.42])
         st.plotly_chart(fig_gr, width="stretch")
 
     ranks = data["yearly_ranks"]
     if not ranks.empty:
-        top10_names = ranks[ranks["year"] == 2026].sort_values("yearly_rank").head(10)["display_name"].tolist()
-        sub_r = ranks[ranks["display_name"].isin(top10_names)].sort_values(["display_name", "year"])
+        top10_names = ranks[ranks["year"] == 2026].head(10)["display_name"].tolist()
+        sub_r = ranks[ranks["display_name"].isin(top10_names)]
         fig_rk = px.line(
             sub_r,
             x="year",
@@ -767,21 +651,12 @@ def render_section_3(data: dict) -> None:
             color="display_name",
             color_discrete_sequence=PALETTE,
             markers=True,
-            custom_data=["demand_share_pct"],
-            title="2026 İlk 10 Teknolojisinin Yıllık Sıralama Yükselişi (2023 – 2026)",
-            labels={"year": "Yıl", "yearly_rank": "Yıllık Sıra (1 = Zirve)", "display_name": "Teknoloji"},
+            title="Yıllık Popülerlik Sıralaması Değişimi (2023 – 2026)",
+            labels={"year": "Yıl", "yearly_rank": "Sıra (1 = Zirve)", "display_name": "Teknoloji"},
         )
-        fig_rk.update_traces(
-            line=dict(width=4.0),
-            marker=dict(size=11),
-            hovertemplate="<b>%{fullData.name}</b><br>Yıl: %{x}<br>Sıra: #%{y}<br>Talep Payı: %%{customdata[0]:.2f}<extra></extra>",
-        )
-        style_fig(fig_rk, height=620, show_legend=True, bottom_margin=135)
-        fig_rk.update_yaxes(
-            autorange="reversed",
-            tickmode="array",
-            tickvals=[1, 5, 10, 15, 20, 30, 40, 50, 60],
-        )
+        fig_rk.update_traces(line=dict(width=4.5), marker=dict(size=12))
+        style_fig(fig_rk, height=560, show_legend=True)
+        fig_rk.update_yaxes(autorange="reversed", dtick=1)
         fig_rk.update_xaxes(dtick=1)
         st.plotly_chart(fig_rk, width="stretch")
 
@@ -793,7 +668,6 @@ def render_section_3(data: dict) -> None:
         piv = sec_mat_tr[sec_mat_tr["display_name"].isin(top10_sk)].pivot_table(
             index="sector_tr", columns="display_name", values="sector_share_pct", fill_value=0.0
         )
-        piv = piv.rename(columns={"Microsoft Azure": "Azure", "Google Cloud (GCP)": "Google Cloud"})
         fig_hm = px.imshow(
             piv,
             text_auto=".1f",
@@ -802,10 +676,8 @@ def render_section_3(data: dict) -> None:
             title="Sektör × İlk 10 Teknoloji Talep Yoğunluğu (% Sektör İlan Payı)",
             labels={"x": "Teknoloji", "y": "Sektör", "color": "Pay (%)"},
         )
-        fig_hm.update_traces(textfont=dict(size=14), xgap=2, ygap=2)
-        style_fig(fig_hm, height=600, show_legend=False, bottom_margin=110)
-        fig_hm.update_xaxes(tickangle=-38, automargin=True)
-        fig_hm.update_yaxes(automargin=True)
+        fig_hm.update_traces(textfont=dict(size=17))
+        style_fig(fig_hm, height=560, show_legend=False)
         st.plotly_chart(fig_hm, width="stretch")
 
     cities = data["city_summary"]
@@ -814,7 +686,7 @@ def render_section_3(data: dict) -> None:
             ~cities["city"].isin(["United States", "Canada", "United Kingdom", "USA", "Anywhere", "Remote", "North America"])
         ].head(10).copy()
         cities_clean["Etiket"] = cities_clean.apply(
-            lambda r: f"{fmt_int(r['total_jobs'])} İlan  |  Ort. ${fmt_int(r['avg_salary_usd'])}",
+            lambda r: f"{r['total_jobs']:,.0f} İlan  |  Ort. ${r['avg_salary_usd']:,.0f}",
             axis=1,
         )
         fig_ct = px.bar(
@@ -825,79 +697,17 @@ def render_section_3(data: dict) -> None:
             color="avg_salary_usd",
             color_continuous_scale="Turbo",
             text="Etiket",
-            custom_data=["avg_salary_usd", "remote_pct", "top_3_skills"],
             title="En Çok İlan Yayınlanan İlk 10 Şehir ve Ortalama Maaş ($)",
             labels={"total_jobs": "İlan Sayısı", "city": "", "avg_salary_usd": "Ort. Maaş ($)"},
         )
-        fig_ct.update_traces(
-            textposition="outside",
-            textfont=dict(size=15.5, color="#0F172A"),
-            cliponaxis=False,
-            hovertemplate="<b>%{y}</b><br>İlan Sayısı: %{x:,}<br>Ort. Maaş: $%{customdata[0]:,.0f}<br>Uzaktan Oranı: %%{customdata[1]:.1f}<br>İlk 3 Beceri: %{customdata[2]}<extra></extra>",
-        )
-        style_fig(fig_ct, height=560, show_legend=False)
-        fig_ct.update_layout(
-            yaxis={"categoryorder": "total ascending"},
-            xaxis_range=[0, cities_clean["total_jobs"].max() * 1.72],
-            coloraxis_colorbar=dict(title="Maaş ($)", x=1.04, thickness=18),
-        )
+        fig_ct.update_traces(textposition="outside", textfont=dict(size=16, color="#0F172A"), cliponaxis=False)
+        style_fig(fig_ct, height=540, show_legend=False)
+        fig_ct.update_layout(yaxis={"categoryorder": "total ascending"}, xaxis_range=[0, cities_clean["total_jobs"].max() * 1.42])
         st.plotly_chart(fig_ct, width="stretch")
-
-    work_exp = data.get("work_exp", pd.DataFrame())
-    if not work_exp.empty:
-        we = work_exp.copy()
-        we["sal_sum"] = we["avg_salary_usd"] * we["job_count"]
-        we_agg = (
-            we.groupby(["experience_level", "work_type"], as_index=False)[["job_count", "sal_sum"]]
-            .sum()
-        )
-        we_agg["avg_salary_usd"] = (we_agg["sal_sum"] / we_agg["job_count"]).round(0)
-        exp_order = ["Entry", "Mid", "Senior", "Lead/Executive"]
-        exp_tr = {
-            "Entry": "Giriş (Entry)",
-            "Mid": "Orta (Mid)",
-            "Senior": "Kıdemli (Senior)",
-            "Lead/Executive": "Lider / Yönetici",
-        }
-        wt_tr = {"On-site": "Ofiste (On-site)", "Remote": "Uzaktan (Remote)", "Hybrid": "Hibrit (Hybrid)"}
-        we_agg["exp_tr"] = pd.Categorical(
-            we_agg["experience_level"].map(lambda e: exp_tr.get(e, e)),
-            categories=[exp_tr[k] for k in exp_order],
-            ordered=True,
-        )
-        we_agg["wt_tr"] = we_agg["work_type"].map(lambda w: wt_tr.get(w, w))
-        we_agg = we_agg.sort_values(["exp_tr", "wt_tr"])
-        we_agg["Etiket"] = we_agg["avg_salary_usd"].apply(lambda s: f"${s/1000:.0f}K")
-        fig_we = px.bar(
-            we_agg,
-            x="exp_tr",
-            y="avg_salary_usd",
-            color="wt_tr",
-            barmode="group",
-            color_discrete_sequence=["#1D4ED8", "#059669", "#EA580C"],
-            text="Etiket",
-            custom_data=["job_count", "avg_salary_usd"],
-            title="Deneyim Seviyesi ve Çalışma Modeline Göre Ortalama Maaş ($)",
-            labels={"exp_tr": "Deneyim Seviyesi", "avg_salary_usd": "Ortalama Maaş ($)", "wt_tr": "Çalışma Modeli"},
-        )
-        fig_we.update_traces(
-            textposition="outside",
-            textfont=dict(size=14.5, color="#0F172A"),
-            cliponaxis=False,
-            hovertemplate="<b>%{x} · %{fullData.name}</b><br>Ort. Maaş: $%{customdata[1]:,.0f}<br>İlan Sayısı: %{customdata[0]:,}<extra></extra>",
-        )
-        style_fig(fig_we, height=540, show_legend=True)
-        fig_we.update_layout(
-            bargap=0.24,
-            bargroupgap=0.08,
-            yaxis_range=[0, we_agg["avg_salary_usd"].max() * 1.24],
-        )
-        st.plotly_chart(fig_we, width="stretch")
 
 
 def render_section_4(data: dict) -> None:
     ml = data["ml_metrics"]
-    st.subheader("4️⃣ Spark MLlib Sınıflandırma, K-Means Kümeleme & Canlı Demo — Ele Hashash (223311127)")
     if not ml:
         st.warning("MLlib sonuçları henüz bulunamadı.")
         return
@@ -905,206 +715,161 @@ def render_section_4(data: dict) -> None:
     models = ml.get("models_comparison", [])
     lr = models[0] if len(models) > 0 else {}
     nb = models[1] if len(models) > 1 else {}
+    lr_macro_f1 = (
+        f'<div>Macro F1: {lr["macro_f1"]:.4f}</div>'
+        if lr.get("macro_f1") is not None
+        else ""
+    )
+    nb_macro_f1 = (
+        f'<div>Macro F1: {nb["macro_f1"]:.4f}</div>'
+        if nb.get("macro_f1") is not None
+        else ""
+    )
 
-    m1, m2, m3 = st.columns(3)
-    with m1:
-        st.markdown(stat_pill_html("🏆 Logistic Regression (200K Test)", f"%{lr.get('accuracy', 0)*100:.2f} Doğruluk  |  F1: {lr.get('f1', 0):.3f}", "#1D4ED8"), unsafe_allow_html=True)
-    with m2:
-        st.markdown(stat_pill_html("📊 Naive Bayes (200K Test)", f"%{nb.get('accuracy', 0)*100:.2f} Doğruluk  |  F1: {nb.get('f1', 0):.3f}", "#EA580C"), unsafe_allow_html=True)
-    with m3:
-        st.markdown(stat_pill_html("⚡ 5M Dağıtık Çıkarım", f"{fmt_int(ml.get('batch_inference_5m_throughput', 0))} ilan/sn ({ml.get('batch_inference_5m_sec')} sn)", "#059669"), unsafe_allow_html=True)
-
-    render_concepts([
-        ("TF-IDF + L2 Normalizasyonu", "Ayırt edici teknik kelimelere yüksek ağırlık verir ve uzun/kısa ilanları aynı ölçeğe getirir.", "#1D4ED8"),
-        ("Logistic Regression vs Naive Bayes", "LR kelimeler arası ortak ilişkileri öğrendiği için %92.0 doğrulukla Naive Bayes'i (%77.5) geçti.", "#EA580C"),
-        ("K-Means Kümeleme & PCA", "Etiketsiz beceri benzerliğinden 6 grup keşfedildi; PCA ile 2.000 boyut 2 eksene indirildi.", "#7C3AED"),
-    ])
+    overview_html = (
+        '<style>'
+        '.stage4-overview {margin: 0 0 18px 0;}'
+        '.stage4-overview-title {font-size: 1.08rem;font-weight: 800;color: #0F172A;'
+        'margin: 2px 0 16px 0;padding-bottom: 10px;border-bottom: 2px solid #E2E8F0;}'
+        '.stage4-overview-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));'
+        'gap:14px;margin:0 0 14px 0;}'
+        '.stage4-overview-card {background:#F8FAFC;border:2px solid #CBD5E1;border-radius:10px;'
+        'padding:14px 16px;min-height:108px;}'
+        '.stage4-overview-card.result {border-left:6px solid var(--stage4-color);}'
+        '.stage4-overview-card.concept {border-left:6px solid var(--stage4-color);}'
+        '.stage4-overview-card-title {font-size:0.98rem;font-weight:800;color:#475569;margin-bottom:5px;}'
+        '.stage4-overview-card-value {font-size:1.18rem;font-weight:800;color:#0F172A;line-height:1.35;}'
+        '.stage4-overview-card-term {font-size:1.08rem;font-weight:800;color:var(--stage4-color);margin-bottom:4px;}'
+        '.stage4-overview-card-desc {font-size:1.02rem;font-weight:600;color:#0F172A;line-height:1.4;}'
+        '@media (max-width: 900px) {.stage4-overview-grid{grid-template-columns:1fr;}}'
+        '</style>'
+        '<div class="stage4-overview">'
+        '<div class="stage4-overview-title">4️⃣ Spark MLlib Sınıflandırma, K-Means Kümeleme &amp; Canlı Demo — Ele Hashash (223311127)</div>'
+        '<div class="stage4-overview-grid">'
+        f'<div class="stage4-overview-card result" style="--stage4-color:#1D4ED8;"><div class="stage4-overview-card-title">🏆 Logistic Regression (200K Test)</div><div class="stage4-overview-card-value">Accuracy: {(Decimal(str(lr.get("accuracy", 0))) * 100).normalize()}%<div>Weighted F1: {lr.get("f1", 0)}</div>{lr_macro_f1}</div></div>'
+        f'<div class="stage4-overview-card result" style="--stage4-color:#EA580C;"><div class="stage4-overview-card-title">📊 Naive Bayes (200K Test)</div><div class="stage4-overview-card-value">Accuracy: {(Decimal(str(nb.get("accuracy", 0))) * 100).normalize()}%<div>Weighted F1: {nb.get("f1", 0)}</div>{nb_macro_f1}</div></div>'
+        f'<div class="stage4-overview-card result" style="--stage4-color:#059669;"><div class="stage4-overview-card-title">⚡ 5M Dağıtık Çıkarım</div><div class="stage4-overview-card-value">{ml.get("batch_inference_5m_throughput", 0):,.0f} ilan/sn<div>{ml.get("batch_inference_5m_sec")} sn</div></div></div>'
+        '</div>'
+        '<div class="stage4-overview-grid">'
+        '<div class="stage4-overview-card concept" style="--stage4-color:#1D4ED8;"><div class="stage4-overview-card-term">TF-IDF + L2 Normalizasyonu</div><div class="stage4-overview-card-desc">Ayırt edici teknik kelimelere yüksek ağırlık verir ve uzun/kısa ilanları aynı ölçeğe getirir.</div></div>'
+        '<div class="stage4-overview-card concept" style="--stage4-color:#EA580C;"><div class="stage4-overview-card-term">Logistic Regression vs Naive Bayes</div><div class="stage4-overview-card-desc">Test kümesinde Logistic Regression, Naive Bayes\'e göre daha yüksek sınıflandırma performansı gösterdi. Bu fark Accuracy ve Weighted F1 sonuçlarında açıkça görülmektedir.</div></div>'
+        '<div class="stage4-overview-card concept" style="--stage4-color:#7C3AED;"><div class="stage4-overview-card-term">K-Means Kümeleme &amp; PCA</div><div class="stage4-overview-card-desc">K-Means beceri vektörlerini etiketsiz kümeler; PCA izdüşümü keşif amaçlıdır, sınıflandırma başarısı değildir.</div></div>'
+        '</div></div>'
+    )
+    st.markdown(overview_html, unsafe_allow_html=True)
 
     cm = np.array(ml.get("confusion_matrix", []))
     lbls_tr = ml.get("labels_tr", [])
     if cm.size > 0:
-        cm_short_map = {
-            "Backend & Yazılım Mühendisliği": "Backend &<br>Yazılım",
-            "Veri Bilimi, Yapay Zeka & Analitik": "Veri Bilimi &<br>Yapay Zeka",
-            "Bulut, DevOps & Platform Mühendisliği": "Bulut &<br>DevOps",
-            "Siber Güvenlik, Ağ & Sistem": "Siber Güvenlik &<br>Ağ/Sistem",
-            "BT Yönetimi, QA & Kurumsal Sistemler": "BT Yönetimi &<br>QA / Kurumsal",
-            "Frontend, Mobil & Full-Stack": "Frontend, Mobil &<br>Full-Stack",
-        }
-        short_lbls = [cm_short_map.get(l, l) for l in lbls_tr]
-        row_pct = (cm / np.maximum(cm.sum(axis=1, keepdims=True), 1)) * 100.0
-        fig_cm = go.Figure(
-            data=go.Heatmap(
-                z=row_pct,
-                x=short_lbls,
-                y=short_lbls,
-                colorscale="Blues",
-                zmin=0,
-                zmax=100,
-                xgap=2,
-                ygap=2,
-                colorbar=dict(title="Doğruluk (%)"),
-                customdata=cm,
-                hovertemplate="Gerçek: %{y}<br>Tahmin: %{x}<br>Sınıf Oranı: %%{z:.1f}<br>İlan Sayısı: %{customdata:,}<extra></extra>",
-            )
+        fig_cm = px.imshow(
+            cm,
+            x=lbls_tr,
+            y=lbls_tr,
+            text_auto=",.0f",
+            color_continuous_scale="Blues",
+            zmin=int(cm.min()),
+            zmax=int(cm.max()),
+            title="Logistic Regression Hata Matrisi (200.000 Test İlanı)",
+            labels={"x": "Tahmin Edilen Meslek", "y": "Gerçek Meslek", "color": "Adet"},
         )
-        cm_annotations = []
-        for i in range(cm.shape[0]):
-            for j in range(cm.shape[1]):
-                pct_val = float(row_pct[i, j])
-                cnt_val = int(cm[i, j])
-                cm_annotations.append(
-                    dict(
-                        x=short_lbls[j],
-                        y=short_lbls[i],
-                        text=f"<b>%{pct_val:.1f}</b><br>({fmt_int(cnt_val)})",
-                        showarrow=False,
-                        font=dict(
-                            size=13,
-                            color="#FFFFFF" if pct_val >= 48.0 else "#0F172A",
-                            family="Segoe UI, Inter, Arial, sans-serif",
-                        ),
-                    )
-                )
-        style_fig(fig_cm, height=620, show_legend=False, bottom_margin=115)
+        fig_cm.update_traces(textfont=dict(size=15), xgap=2, ygap=2)
+        style_fig(fig_cm, height=760, show_legend=False)
         fig_cm.update_layout(
-            title_text="<b>Logistic Regression Hata Matrisi (200.000 Test İlanı)</b>",
-            xaxis_title="Tahmin Edilen Meslek",
-            yaxis_title="Gerçek Meslek",
-            annotations=cm_annotations,
+            width=1500,
+            title=dict(x=0.5, xanchor="center"),
+            margin=dict(l=270, r=90, t=115, b=205),
+            coloraxis_colorbar=dict(title="Adet", tickformat=",d", len=0.85),
         )
-        fig_cm.update_xaxes(tickangle=-30, automargin=True)
-        fig_cm.update_yaxes(autorange="reversed", tickangle=0, automargin=True)
+        fig_cm.update_xaxes(tickangle=-35, automargin=True, tickfont=dict(size=14), title_standoff=20)
+        fig_cm.update_yaxes(automargin=True, tickfont=dict(size=14), title_standoff=20)
         st.plotly_chart(fig_cm, width="stretch")
-
-    per_cls = pd.DataFrame(ml.get("per_class_metrics", []))
-    k_cmp = pd.DataFrame(ml.get("clustering_k_comparison", []))
-    if not per_cls.empty or not k_cmp.empty:
-        with st.expander("📐 Sınıf Bazlı F1 Metrikleri ve Küme Sayısı (k = 5, 6, 8 & Bisecting K-Means) Karşılaştırması"):
-            if not per_cls.empty:
-                st.markdown("**Sınıf Bazlı Sınıflandırma Performansı (Logistic Regression)**")
-                pc_view = per_cls[["role_category_tr", "support", "precision", "recall", "f1"]].copy()
-                pc_view["support"] = pc_view["support"].apply(fmt_int)
-                pc_view.columns = ["Meslek Alanı", "Test Adedi", "Precision", "Recall", "F1 Skoru"]
-                st.dataframe(pc_view, width="stretch", hide_index=True)
-            if not k_cmp.empty:
-                st.markdown("**Kümeleme Algoritması & k Seçimi (Cosine Silhouette)**")
-                kc_view = k_cmp.copy()
-                kc_view.columns = ["Algoritma", "Küme Sayısı (k)", "Silhouette Skoru"]
-                st.dataframe(kc_view, width="stretch", hide_index=True)
 
     cp_df = pd.DataFrame(ml.get("cluster_profiles", []))
     if not cp_df.empty:
-        skill_short_map = {"Microsoft Azure": "Azure", "Google Cloud (GCP)": "GCP"}
         cp_df["cluster_label"] = cp_df["cluster_id"].map(lambda i: CLUSTER_SHORT_TR.get(int(i), f"Küme {int(i)+1}"))
-        cp_df["InsideSkills"] = cp_df["top_skills"].apply(
-            lambda sks: " · ".join(skill_short_map.get(s, s) for s in sks[:3])
-        )
-        cp_df["OutsideLabel"] = cp_df.apply(
-            lambda r: f"  ${fmt_int(r['avg_salary_usd'])}  (%{r['share_pct']:.1f} pay)",
+        cp_df["Etiket"] = cp_df.apply(
+            lambda r: f"${r['avg_salary_usd']:,.0f}  |  {', '.join(r['top_skills'][:4])}",
             axis=1,
         )
-        cp_df = cp_df.sort_values("avg_salary_usd", ascending=True)
-        fig_cl = go.Figure()
-        fig_cl.add_trace(
-            go.Bar(
-                x=cp_df["avg_salary_usd"],
-                y=cp_df["cluster_label"],
-                orientation="h",
-                marker_color=[PALETTE[int(i) % len(PALETTE)] for i in cp_df["cluster_id"]],
-                text=cp_df["InsideSkills"],
-                textposition="inside",
-                insidetextanchor="middle",
-                textfont=dict(size=14.5, color="#FFFFFF"),
-                customdata=cp_df[["share_pct", "sample_count", "InsideSkills"]],
-                hovertemplate="<b>%{y}</b><br>Ort. Maaş: $%{x:,.0f}<br>Pay: %%{customdata[0]:.1f} (%{customdata[1]:,} ilan)<br>Öne Çıkan Beceriler: %{customdata[2]}<extra></extra>",
-                showlegend=False,
-            )
+        fig_cl = px.bar(
+            cp_df,
+            x="avg_salary_usd",
+            y="cluster_label",
+            orientation="h",
+            color="cluster_label",
+            color_discrete_sequence=PALETTE,
+            text="Etiket",
+            title="K-Means (k=6) Beceri Kümeleri ve Ortalama Maaş ($)",
+            labels={"avg_salary_usd": "Ortalama Maaş ($)", "cluster_label": ""},
         )
-        fig_cl.add_trace(
-            go.Scatter(
-                x=cp_df["avg_salary_usd"],
-                y=cp_df["cluster_label"],
-                mode="text",
-                text=cp_df["OutsideLabel"],
-                textposition="middle right",
-                textfont=dict(size=15, color="#0F172A"),
-                hoverinfo="skip",
-                cliponaxis=False,
-                showlegend=False,
-            )
-        )
+        fig_cl.update_traces(textposition="outside", textfont=dict(size=15, color="#0F172A"), cliponaxis=False)
         style_fig(fig_cl, height=520, show_legend=False)
-        fig_cl.update_layout(
-            title_text="<b>K-Means (k=6) Beceri Kümeleri ve Ortalama Maaş ($)</b>",
-            xaxis_title="Ortalama Maaş ($)",
-            xaxis_range=[0, cp_df["avg_salary_usd"].max() * 1.48],
-        )
+        fig_cl.update_layout(yaxis={"categoryorder": "total ascending"}, xaxis_range=[0, cp_df["avg_salary_usd"].max() * 2.5])
         st.plotly_chart(fig_cl, width="stretch")
+        st.markdown('<div style="height: 24px;"></div>', unsafe_allow_html=True)
 
     pca_df = data["pca_sample"]
     if not pca_df.empty:
         pca_tr = pca_df.copy()
-        rng = np.random.default_rng(42)
-        pca_tr["pca_x_disp"] = pca_tr["pca_x"] + rng.normal(0.0, 0.016, size=len(pca_tr))
-        pca_tr["pca_y_disp"] = pca_tr["pca_y"] + rng.normal(0.0, 0.016, size=len(pca_tr))
         pca_tr["cluster_label"] = pca_tr["cluster"].map(lambda c: CLUSTER_FULL_TR.get(int(c), f"Küme {int(c)+1}"))
+        pca_y_min = float(pca_tr["pca_y"].min())
+        pca_y_max = float(pca_tr["pca_y"].max())
+        pca_y_span = pca_y_max - pca_y_min
+        pca_y_padding = pca_y_span * 0.06 if pca_y_span > 0 else 0.1
+        pca_cluster_order = [CLUSTER_FULL_TR[cid] for cid in range(6)]
         fig_pca = px.scatter(
             pca_tr,
-            x="pca_x_disp",
-            y="pca_y_disp",
+            x="pca_x",
+            y="pca_y",
             color="cluster_label",
-            color_discrete_sequence=PALETTE,
-            custom_data=["title", "cluster_label", "skills_preview", "salary_usd"],
-            title="Beceri Vektörlerinin PCA 2B Küme Projeksiyonu (K-Means k=6)",
-            labels={"cluster_label": "Beceri Kümesi", "pca_x_disp": "1. Temel Bileşen (PCA-1)", "pca_y_disp": "2. Temel Bileşen (PCA-2)"},
-            opacity=0.80,
+            color_discrete_map={CLUSTER_FULL_TR[cid]: PALETTE[cid] for cid in range(6)},
+            category_orders={"cluster_label": pca_cluster_order},
+            hover_data=["title", "skills_preview", "salary_usd"],
+            title="Beceri Vektörlerinin PCA 2B Küme Projeksiyonu<br>(K-Means k=6)",
+            labels={"cluster_label": "Beceri Kümesi", "pca_x": "1. Temel Bileşen (PCA-1)", "pca_y": "2. Temel Bileşen (PCA-2)"},
+            opacity=0.75,
         )
-        fig_pca.update_traces(
-            marker=dict(size=8.5),
-            hovertemplate="<b>%{customdata[0]}</b><br>Küme: %{customdata[1]}<br>Beceriler: %{customdata[2]}<br>Maaş: $%{customdata[3]:,.0f}<extra></extra>",
+        fig_pca.update_traces(marker=dict(size=7, line=dict(color="#FFFFFF", width=0.6)))
+        style_fig(fig_pca, height=800, show_legend=True)
+        fig_pca.update_layout(
+            width=1500,
+            height=720,
+            title=dict(x=0.5, xanchor="center", y=0.97, yanchor="top"),
+            legend=dict(
+                orientation="v",
+                x=1.02,
+                y=0.98,
+                xanchor="left",
+                yanchor="top",
+                traceorder="normal",
+                font=dict(size=14, color="#0F172A"),
+            ),
+            margin=dict(l=80, r=330, t=115, b=145),
         )
-        style_fig(fig_pca, height=620, show_legend=True)
+        fig_pca.update_xaxes(showticklabels=True, ticks="outside", automargin=True, title_standoff=26)
+        fig_pca.update_yaxes(
+            range=[pca_y_min - pca_y_padding, pca_y_max + pca_y_padding],
+            automargin=True,
+            title_standoff=20,
+        )
         st.plotly_chart(fig_pca, width="stretch")
 
     st.divider()
     st.markdown("### 🎯 Canlı İş İlanı Sınıflandırıcı & Beceri Çıkarıcı Demo")
     presets = {
-        "🤖 Yapay Zeka / LLM": (
-            "Senior Generative AI & Machine Learning Engineer",
-            "Design and fine-tune Large Language Models (LLM), RAG pipelines, Computer Vision and Deep Learning models using Python, PyTorch, TensorFlow, LangChain, Hugging Face, NLP and SQL.",
-        ),
-        "🧱 Büyük Veri / Spark": (
-            "Lead Big Data Engineer (Spark / Databricks)",
-            "Architect distributed ETL pipelines and lakehouse tables using Apache Spark, PySpark, Databricks, Scala, Apache Kafka, Apache Airflow, Snowflake, dbt, Apache Parquet and SQL on Azure.",
-        ),
-        "☁️ Bulut / DevOps": (
-            "Staff Cloud Platform & DevOps Engineer",
-            "Automate production cloud infrastructure with Kubernetes, Terraform, Docker, Linux, AWS, CI/CD, GitHub Actions, Ansible, Prometheus and Grafana.",
-        ),
-        "🌐 Web & Full-Stack": (
-            "Senior Full-Stack Software Engineer",
-            "Build modern web applications and microservices using TypeScript, JavaScript, React, Next.js, C#, .NET, Node.js, PostgreSQL, Redis and GraphQL.",
-        ),
-        "🛡️ Siber Güvenlik": (
-            "Principal Cybersecurity & SOC Engineer",
-            "Lead enterprise cybersecurity threat detection, SIEM / SOC monitoring, IAM / Zero Trust architecture, cloud security on AWS and Microsoft Azure, Linux hardening and Python automation.",
-        ),
-        "📊 İş Zekası / Analitik": (
-            "Senior BI & Enterprise Data Analyst",
-            "Deliver executive dashboards, KPI reporting and enterprise analytics using Power BI, Tableau, SQL, Excel, Data Warehouse, ETL / ELT and Agile / Scrum.",
-        ),
+        "🤖 AI / ML Engineer": ("AI Engineer", "We need an AI Engineer to build machine learning models. Python, PyTorch, TensorFlow, Deep Learning, and NLP are required."),
+        "☁️ Cloud / DevOps Engineer": ("Cloud DevOps Engineer", "We need a Cloud Engineer to manage cloud systems. Linux, Docker, Kubernetes, AWS, Terraform, and CI/CD are required."),
+        "🧩 Backend + Cloud": ("Backend Software Engineer", "We are looking for a Backend Software Engineer to build REST APIs and microservices. Experience with Java, Spring Boot, Python, SQL, Docker, Kubernetes, AWS, and CI/CD is required."),
+        "Backend Title / Cloud Duties": ("Backend Software Engineer", "We need a Backend Software Engineer to manage cloud infrastructure and deployments. Experience with AWS, Linux, Docker, Kubernetes, Terraform, Jenkins, and CI/CD is required."),
     }
+    btn_cols = st.columns(4)
     if "demo_title" not in st.session_state:
-        st.session_state["demo_title"] = presets["🤖 Yapay Zeka / LLM"][0]
-        st.session_state["demo_desc"] = presets["🤖 Yapay Zeka / LLM"][1]
-    preset_items = list(presets.items())
-    for row_start in (0, 3):
-        btn_cols = st.columns(3)
-        for col_idx, (b_label, (b_t, b_d)) in enumerate(preset_items[row_start:row_start + 3]):
-            if btn_cols[col_idx].button(b_label, width="stretch", key=f"sec4_preset_{row_start + col_idx}"):
-                st.session_state["demo_title"] = b_t
-                st.session_state["demo_desc"] = b_d
+        st.session_state["demo_title"] = presets["🤖 AI / ML Engineer"][0]
+        st.session_state["demo_desc"] = presets["🤖 AI / ML Engineer"][1]
+    for idx_b, (b_label, (b_t, b_d)) in enumerate(presets.items()):
+        if btn_cols[idx_b].button(b_label, width="stretch", key=f"sec4_preset_{idx_b}"):
+            st.session_state["demo_title"] = b_t
+            st.session_state["demo_desc"] = b_d
 
     in_title = st.text_input("İlan Başlığı:", key="demo_title")
     in_desc = st.text_area("İlan Açıklaması:", height=100, key="demo_desc")
@@ -1118,9 +883,10 @@ def render_section_4(data: dict) -> None:
                 break
         r_a, r_b = st.columns(2)
         with r_a:
-            st.markdown(stat_pill_html("Tahmin Edilen Meslek Alanı", f"{res['predicted_role_tr']} (%{res['confidence_pct']})", "#059669"), unsafe_allow_html=True)
+            st.markdown(stat_pill_html("Tahmin Edilen Meslek Alanı", f"{res['predicted_role_tr']} (Model olasılığı: %{res['probability_pct']})", "#059669"), unsafe_allow_html=True)
         with r_b:
             st.markdown(stat_pill_html("Atanan K-Means Beceri Kümesi", cluster_disp, "#7C3AED"), unsafe_allow_html=True)
+        st.caption("Model olasılığı, Logistic Regression Softmax çıktısıdır; kalibre edilmemiştir ve model doğruluğunu göstermez.")
 
         badges = "".join(f'<span class="skill-badge">{s}</span>' for s in res["extracted_skills"])
         st.markdown(f"**Çıkarılan Beceriler:**<br>{badges if badges else 'Bulunamadı'}", unsafe_allow_html=True)
@@ -1133,8 +899,8 @@ def render_section_4(data: dict) -> None:
             y="role_category_tr",
             orientation="h",
             text="Etiket",
-            title="Canlı Sınıf Olasılık Dağılımı (%)",
-            labels={"probability": "Olasılık (%)", "role_category_tr": ""},
+            title="Canlı Model Olasılıkları (kalibre edilmemiş, %)",
+            labels={"probability": "Model olasılığı (%)", "role_category_tr": ""},
             color_discrete_sequence=["#1D4ED8"],
         )
         fig_pr.update_traces(textposition="outside", textfont=dict(size=16, color="#0F172A"), cliponaxis=False)
@@ -1165,7 +931,7 @@ def render_section_5(data: dict) -> None:
             sc_cols[i].markdown(
                 stat_pill_html(
                     f"{row['scale_label']} Kayıt (PySpark)",
-                    f"{row['total_sec']:.1f} sn  |  {fmt_int(row['throughput_rows_per_sec'])} satır/sn",
+                    f"{row['total_sec']:.1f} sn  |  {row['throughput_rows_per_sec']:,.0f} satır/sn",
                     colors_sc[i % 3],
                 ),
                 unsafe_allow_html=True,
@@ -1182,37 +948,21 @@ def render_section_5(data: dict) -> None:
             "nlp_sec": "2. NLP Beceri Çıkarımı",
             "join_agg_window_sec": "3. Join + Agg + Window",
         })
-        melted_s["SegLabel"] = melted_s["Süre (sn)"].apply(lambda v: f"{v:.1f}s" if v >= 35.0 else "")
         fig_sc = px.bar(
             melted_s,
             x="scale_label",
             y="Süre (sn)",
             color="Aşama",
             color_discrete_sequence=["#0891B2", "#1D4ED8", "#EA580C"],
-            text="SegLabel",
+            text="Süre (sn)",
             title="Ölçek Büyüdükçe Adım Bazlı İşlem Süresi (sn)",
             labels={"scale_label": "Veri Ölçeği"},
         )
-        fig_sc.update_traces(textposition="inside", insidetextanchor="middle", textfont=dict(size=15.5, color="#FFFFFF"))
-        style_fig(fig_sc, height=520, show_legend=True)
-        total_annotations = [
-            dict(
-                x=r["scale_label"],
-                y=float(r["total_sec"]),
-                text=f"<b>Toplam: {r['total_sec']:.1f} sn</b>",
-                showarrow=False,
-                yshift=16,
-                font=dict(size=15.5, color="#0F172A"),
-            )
-            for _, r in scale_df.iterrows()
-        ]
-        fig_sc.update_layout(
-            yaxis_range=[0, float(scale_df["total_sec"].max()) * 1.18],
-            annotations=total_annotations,
-        )
+        fig_sc.update_traces(texttemplate="%{text:.1f}s", textfont=dict(size=16))
+        style_fig(fig_sc, height=500, show_legend=True)
         st.plotly_chart(fig_sc, width="stretch")
 
-        scale_df["TpLabel"] = scale_df["throughput_rows_per_sec"].apply(lambda x: f"{fmt_int(x)} satır/sn")
+        scale_df["TpLabel"] = scale_df["throughput_rows_per_sec"].apply(lambda x: f"{x:,.0f} satır/sn")
         fig_tp = px.bar(
             scale_df,
             x="scale_label",
@@ -1223,8 +973,8 @@ def render_section_5(data: dict) -> None:
             title="Sabit JVM Maliyetinin Amortize Edilmesi: Verimlilik (Satır/sn)",
             labels={"scale_label": "Veri Ölçeği", "throughput_rows_per_sec": "Satır / Saniye"},
         )
-        fig_tp.update_traces(textposition="outside", textfont=dict(size=16, color="#0F172A"), cliponaxis=False)
-        style_fig(fig_tp, height=480, show_legend=False)
+        fig_tp.update_traces(textposition="outside", textfont=dict(size=17, color="#0F172A"), cliponaxis=False)
+        style_fig(fig_tp, height=460, show_legend=False)
         fig_tp.update_layout(yaxis_range=[0, scale_df["throughput_rows_per_sec"].max() * 1.25])
         st.plotly_chart(fig_tp, width="stretch")
         render_why_banner(
@@ -1241,7 +991,7 @@ def render_section_5(data: dict) -> None:
 
     if not fmt_df.empty:
         fmt_df["format_tr"] = fmt_df["format"].map(lambda f: FORMAT_LABELS_TR.get(f, f))
-        fmt_df["DiskLabel"] = fmt_df["disk_mb"].apply(lambda x: f"{fmt_int(x)} MB")
+        fmt_df["DiskLabel"] = fmt_df["disk_mb"].apply(lambda x: f"{x:,.0f} MB")
         fig_disk = px.bar(
             fmt_df,
             x="scale_label",
@@ -1254,8 +1004,8 @@ def render_section_5(data: dict) -> None:
             labels={"scale_label": "Veri Ölçeği", "disk_mb": "Disk Alanı (MB)", "format_tr": "Format"},
         )
         fig_disk.update_traces(textposition="outside", textfont=dict(size=15, color="#0F172A"), cliponaxis=False)
-        style_fig(fig_disk, height=540, show_legend=True)
-        fig_disk.update_layout(bargap=0.26, bargroupgap=0.10, yaxis_range=[0, fmt_df["disk_mb"].max() * 1.24])
+        style_fig(fig_disk, height=520, show_legend=True)
+        fig_disk.update_layout(yaxis_range=[0, fmt_df["disk_mb"].max() * 1.22])
         st.plotly_chart(fig_disk, width="stretch")
 
         fmt_df["QueryLabel"] = fmt_df["selective_query_sec"].apply(lambda x: f"{x:.2f}s")
@@ -1267,12 +1017,12 @@ def render_section_5(data: dict) -> None:
             barmode="group",
             color_discrete_sequence=["#DC2626", "#1D4ED8", "#059669"],
             text="QueryLabel",
-            title="Seçici Sütun + Filtreli Sorgu Süresi (sn — Düşük Daha İyi)",
+            title="Seçici Sütun + Filtreli Sorgu Süresi (sn — Küçük Olan Daha İyi)",
             labels={"scale_label": "Veri Ölçeği", "selective_query_sec": "Sorgu Süresi (sn)", "format_tr": "Format"},
         )
         fig_qsel.update_traces(textposition="outside", textfont=dict(size=15, color="#0F172A"), cliponaxis=False)
-        style_fig(fig_qsel, height=540, show_legend=True)
-        fig_qsel.update_layout(bargap=0.26, bargroupgap=0.10, yaxis_range=[0, fmt_df["selective_query_sec"].max() * 1.24])
+        style_fig(fig_qsel, height=520, show_legend=True)
+        fig_qsel.update_layout(yaxis_range=[0, fmt_df["selective_query_sec"].max() * 1.22])
         st.plotly_chart(fig_qsel, width="stretch")
         render_why_banner(
             "Sütun Budama (Column Pruning) & Blok Atlama",
@@ -1299,9 +1049,9 @@ def render_section_5(data: dict) -> None:
             title="Pandas (Tek İşlem) vs PySpark (local[*]) İşlem Süresi (sn)",
             labels={"scale_label": "Veri Ölçeği", "elapsed_sec": "Süre (sn)", "engine": "Motor"},
         )
-        fig_en.update_traces(textposition="outside", textfont=dict(size=16, color="#0F172A"), cliponaxis=False)
-        style_fig(fig_en, height=520, show_legend=True)
-        fig_en.update_layout(bargap=0.28, bargroupgap=0.10, yaxis_range=[0, eng_df["elapsed_sec"].max() * 1.24])
+        fig_en.update_traces(textposition="outside", textfont=dict(size=17, color="#0F172A"), cliponaxis=False)
+        style_fig(fig_en, height=500, show_legend=True)
+        fig_en.update_layout(yaxis_range=[0, eng_df["elapsed_sec"].max() * 1.22])
         st.plotly_chart(fig_en, width="stretch")
         render_why_banner(
             "Tek Çekirdek vs Dağıtık Paralellik",
@@ -1311,56 +1061,27 @@ def render_section_5(data: dict) -> None:
     # --- DENEY 4: PARALELLİK & JOIN ---
     st.markdown("#### Deney 4: Paralellik (Amdahl Yasası) ve 5M Birleştirme (Join) Stratejisi")
     if not thr_df.empty:
-        thr_labels = [f"{r['speedup']:.2f}x ({r['elapsed_sec']:.2f}s)" for _, r in thr_df.iterrows()]
-        thr_pos = ["bottom right" if int(r["threads"]) == 1 else "top center" for _, r in thr_df.iterrows()]
         fig_th = go.Figure()
         fig_th.add_trace(go.Scatter(
             x=thr_df["threads"],
             y=thr_df["speedup"],
             mode="lines+markers+text",
-            name="Gerçek Ölçülen Hızlanma",
+            name="Gerçek Hızlanma",
             line=dict(width=4.5, color="#1D4ED8"),
             marker=dict(size=13, color="#1D4ED8"),
-            text=thr_labels,
-            textposition=thr_pos,
-            textfont=dict(size=15.5, color="#0F172A"),
-            customdata=thr_df["elapsed_sec"],
-            hovertemplate="<b>local[%{x}]</b><br>Hızlanma: %{y:.2f}x<br>Süre: %{customdata:.2f} sn<extra></extra>",
+            text=thr_df["speedup"].apply(lambda x: f"{x:.2f}x"),
+            textposition="top center",
+            textfont=dict(size=17, color="#0F172A"),
         ))
         fig_th.add_trace(go.Scatter(
             x=thr_df["threads"],
             y=thr_df["ideal_linear_speedup"],
             mode="lines",
-            name="Teorik Doğrusal İdeal (1x → 16x)",
+            name="Teorik Doğrusal (İdeal)",
             line=dict(dash="dash", width=3, color="#64748B"),
-            hovertemplate="<b>İdeal Doğrusal</b><br>%{x} İzlek → %{y}x<extra></extra>",
         ))
-        style_fig(fig_th, height=520, show_legend=True, bottom_margin=135)
-        fig_th.update_layout(
-            title_text="<b>5M Veride İş Parçacığı Ölçeklenebilirliği (Disk G/Ç Doygunluğu)</b>",
-            xaxis_title="İş Parçacığı Sayısı",
-            yaxis_title="Hızlanma (x)",
-            xaxis_range=[0.2, 17.8],
-            yaxis_range=[0, 4.6],
-            legend=dict(y=-0.26),
-            annotations=[
-                dict(
-                    x=3.8,
-                    y=3.8,
-                    text="Teorik Doğrusal İdeal (4 İzlekte 4x → 16 İzlekte 16x)",
-                    showarrow=True,
-                    arrowhead=2,
-                    ax=165,
-                    ay=12,
-                    font=dict(size=14, color="#475569"),
-                )
-            ],
-        )
-        fig_th.update_xaxes(
-            tickmode="array",
-            tickvals=[1, 4, 8, 16],
-            ticktext=["1 İzlek (local[1])", "4 İzlek (local[4])", "8 İzlek (local[8])", "16 İzlek (local[16])"],
-        )
+        style_fig(fig_th, height=480, show_legend=True)
+        fig_th.update_layout(title="5M Veride İş Parçacığı Ölçeklenebilirliği (Disk G/Ç Doygunluğu)", xaxis_title="İş Parçacığı Sayısı", yaxis_title="Hızlanma (x)")
         st.plotly_chart(fig_th, width="stretch")
 
     if not join_df.empty:
@@ -1377,33 +1098,13 @@ def render_section_5(data: dict) -> None:
             title="5 Milyon Satır × Şirket Tablosu Birleştirme (Join) Stratejisi",
             labels={"strategy_tr": "", "elapsed_sec": "Süre (sn)"},
         )
-        fig_jn.update_traces(textposition="outside", textfont=dict(size=16, color="#0F172A"), cliponaxis=False)
+        fig_jn.update_traces(textposition="outside", textfont=dict(size=17, color="#0F172A"), cliponaxis=False)
         style_fig(fig_jn, height=420, show_legend=False)
-        fig_jn.update_layout(xaxis_range=[0, join_df["elapsed_sec"].max() * 1.46])
+        fig_jn.update_layout(xaxis_range=[0, join_df["elapsed_sec"].max() * 1.42])
         st.plotly_chart(fig_jn, width="stretch")
         render_why_banner(
             "Amdahl Yasası & Veri Karıştırma (Shuffle) Maliyeti",
             "4 izlekten sonra disk G/Ç paylaşımı hızlanmayı ~2.18x'te doyurur; BroadcastHashJoin ise 5M satırın Shuffle edilmesini önleyerek SortMergeJoin'den 2.76x hızlı çalışır."
-        )
-
-    st.markdown("#### ⚖️ Avantajlar, Dezavantajlar ve Sistem Kısıtları (Tartışma)")
-    render_concepts([
-        ("Parquet & Broadcast Join Kısıtı", "Yüksek hız sağlar; ancak aşırı küçük dosya/partisyon metadata yükü oluşturur, Broadcast tablosu büyürse OOM riski doğar (SortMergeJoin gerekir).", "#1D4ED8"),
-        ("850 Karakter & Sentetik Ölçekleme", "Tek-satır CSV paralelliği için 850 karakter sınırı %47.69 kapsama üretir; sentetik ölçekleme dağılımı korur ama yeni benzersiz metin çeşitliliği eklemez.", "#EA580C"),
-        ("Model & Donanım Denge Noktası", "Logistic Regression %92.0 doğruluğa karşılık Naive Bayes'ten ~7x uzun eğitilir; tek makinede 4 izlek sonrası disk G/Ç darboğazı Amdahl doygunluğu yaratır.", "#7C3AED"),
-    ])
-
-    with st.expander("📚 Akademik Kaynakça (APA 7) ve Teknik Dokümantasyonlar"):
-        st.markdown(
-            """
-- Amdahl, G. M. (1967). Validity of the single processor approach to achieving large scale computing capabilities. *Proceedings of the April 18–20, 1967, Spring Joint Computer Conference (AFIPS '67)*, 483–485. https://doi.org/10.1145/1465482.1465560
-- Armbrust, M., Xin, R. S., Lian, C., Huai, Y., Liu, D., Bradley, J. K., Meng, X., Kaftan, T., Franklin, M. J., Ghodsi, A., & Zaharia, M. (2015). Spark SQL: Relational data processing in Spark. *Proceedings of the 2015 ACM SIGMOD International Conference on Management of Data*, 1383–1394. https://doi.org/10.1145/2723372.2742797
-- Meng, X., Bradley, J., Yavuz, B., Sparks, E., Venkataraman, S., Liu, D., Freeman, J., Tsai, D. B., Amde, M., Owen, S., Xin, D., Xin, R., Franklin, M. J., Zadeh, R., Zaharia, M., & Talwalkar, A. (2016). MLlib: Machine learning in Apache Spark. *Journal of Machine Learning Research*, 17(34), 1–7. https://jmlr.org/papers/v17/15-237.html
-- Zaharia, M., Xin, R. S., Wendell, P., Das, T., Armbrust, M., Dave, A., Meng, X., Rosen, J., Venkataraman, S., Franklin, M. J., Ghodsi, A., Gonzalez, J., Shenker, S., & Stoica, I. (2016). Apache Spark: A unified engine for big data processing. *Communications of the ACM*, 59(11), 56–65. https://doi.org/10.1145/2934664
-- Apache Software Foundation. (2025). *Apache Spark SQL, DataFrames and Datasets Guide & MLlib Documentation*. https://spark.apache.org/docs/latest/
-- Apache Software Foundation. (2025). *Apache Parquet Documentation: Columnar Storage Format*. https://parquet.apache.org/docs/
-- **Açık Veri Setleri (HuggingFace):** `xanderios/linkedin-job-postings` (2023), `datastax/linkedin_job_listings` (2024), `arjun10g/na-tech-jobs` (2025–2026).
-            """
         )
 
 
@@ -1486,7 +1187,6 @@ def main() -> None:
     if active == "all":
         for idx, renderer in enumerate(SECTION_RENDERERS):
             renderer(data)
-            render_section_footer(idx)
             if idx < len(SECTION_RENDERERS) - 1:
                 st.divider()
     else:
@@ -1511,7 +1211,6 @@ def main() -> None:
                 on_click=set_section,
                 args=(idx + 1,),
             )
-        render_section_footer(idx)
 
 
 if __name__ == "__main__":

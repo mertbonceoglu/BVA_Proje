@@ -158,6 +158,7 @@ def run_stage3() -> dict:
             .join(F.broadcast(yearly_totals), on="year", how="inner")
             .withColumn("demand_share_pct", F.round((F.col("postings_count") / F.col("year_total_jobs")) * 100.0, 2))
             .withColumn("yearly_rank", F.dense_rank().over(w_year_rank))
+            .filter(F.col("yearly_rank") <= 20)
             .orderBy("year", "yearly_rank")
             .toPandas()
         )
@@ -180,19 +181,7 @@ def run_stage3() -> dict:
 
         # 6) Şehir Bazında İş İlanı, Maaş, Uzaktan Oran ve En Popüler Beceri
         top_cities_df = (
-            jobs_with_sector.filter(
-                ~F.col("city").isin(
-                    "United States (Remote)",
-                    "United States",
-                    "Remote",
-                    "USA",
-                    "Canada",
-                    "United Kingdom",
-                    "Anywhere",
-                    "North America",
-                    "",
-                )
-            )
+            jobs_with_sector.filter(~F.col("city").isin("United States (Remote)", "Remote", ""))
             .groupBy("city", "country")
             .agg(
                 F.count("*").alias("total_jobs"),
