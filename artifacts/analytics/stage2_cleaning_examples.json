@@ -1,0 +1,127 @@
+[
+  {
+    "job_id": "JOB-4647300",
+    "title": "Software Engineer (Backend), Enterprise",
+    "role_category": "Data Science, AI & Analytics",
+    "raw_description": "At Scale AI, we’re not just building AI tools—we’re pioneering the next era of enterprise AI. As businesses race to harness the power of Generative AI, Scale is at the forefront, delivering cutting-edge solutions that transform workflows, automate complex processes, and drive unparalleled efficiency for the largest enterprises. Our Scale Generative AI Platform (SGP) provides foundational services and APIs, enabling b",
+    "clean_text_preview": "software engineer backend enterprise at scale a we re not just building a tools we re pioneering the next era of enterprise a as businesses race to harness the power of generative a scale is at the forefront delivering cutting edge solutions that transform workflows automate complex processes and drive unparalleled efficiency for the largest enterprises our ",
+    "extracted_skills": [
+      "Python",
+      "TypeScript",
+      "AWS",
+      "Microsoft Azure",
+      "Google Cloud (GCP)",
+      "PostgreSQL",
+      "DynamoDB",
+      "Docker",
+      "Kubernetes",
+      "Terraform"
+    ],
+    "skill_count": 10
+  },
+  {
+    "job_id": "JOB-3619739",
+    "title": "Engineering Manager - Notebook Dataplane",
+    "role_category": "Data Science, AI & Analytics",
+    "raw_description": "RDQ426R230 At Databricks, we are passionate about enabling data teams to solve the world's toughest problems — from making the next mode of transportation a reality to accelerating the development of medical breakthroughs. We do this by building and running the world's best data and AI infrastructure platform so our customers can use deep data insights to improve their business. Founded by engineers — and customer-ob",
+    "clean_text_preview": "engineering manager notebook dataplane rdq426r230 at databricks we are passionate about enabling data teams to solve the world s toughest problems from making the next mode of transportation a reality to accelerating the development of medical breakthroughs we do this by building and running the world s best data and a infrastructure platform so our customer",
+    "extracted_skills": [
+      "Databricks",
+      "AWS",
+      "Microsoft Azure",
+      "Google Cloud (GCP)",
+      "Apache Spark",
+      "Kubernetes"
+    ],
+    "skill_count": 6
+  },
+  {
+    "job_id": "JOB-2522750",
+    "title": "DevOps Architect",
+    "role_category": "Cloud, DevOps & Platform Engineering",
+    "raw_description": "+1 571-556-1002 | naresh@sapphiresoftwaresolutions.comHiring SR. DEVOPS ENGINEER /Architect- CHICAGO, IL OR HOUSTON, TX-Hybrid 3 days officeOnly W2 SR. DEVOPS ENGINEERREQUIREMENTS:15+ years of experience neededStrong understanding of AWS - Cloud formation scripts, github-actions, building CI/CD pipelinesRecent experience migrating large scale platformsShould have experience in managing and monitoring large setup with",
+    "clean_text_preview": "devops architect 1 571 556 1002 naresh sapphiresoftwaresolutions comhiring sr devops engineer architect chicago il or houston tx hybrid 3 days officeonly w2 sr devops engineerrequirements 15 years of experience neededstrong understanding of aws cloud formation scripts github actions building cicd pipelinesrecent experience migrating large scale platformsshou",
+    "extracted_skills": [
+      "AWS",
+      "CI/CD",
+      "Python",
+      "GitHub Actions"
+    ],
+    "skill_count": 4
+  },
+  {
+    "job_id": "JOB-1701620",
+    "title": "AWS DATA ARCHITECT / Engineer",
+    "role_category": "Data Science, AI & Analytics",
+    "raw_description": "Role: AWS DATA ARCHITECT / Engineer Location: Minneapolis, MNClient: TCS Job description Designing and developing data pipelines and data storage using cloud technologies in gov cloud using approved AWS technologies and servicesData management for data aws govcloudData migration for large such as migrating from oracle db2Data mapping, etl/elt frameworks, using streaming data processing Developing data pipelines using",
+    "clean_text_preview": "aws data architect engineer role aws data architect engineer location minneapolis mnclient tcs job description designing and developing data pipelines and data storage using cloud technologies in gov cloud using approved aws technologies and servicesdata management for data aws govclouddata migration for large such as migrating from oracle db2data mapping et",
+    "extracted_skills": [
+      "AWS",
+      "Oracle DB",
+      "ETL / ELT",
+      "Amazon Redshift",
+      "Agile / Scrum",
+      "DynamoDB"
+    ],
+    "skill_count": 6
+  },
+  {
+    "job_id": "JOB-2225174",
+    "title": "Enterprise Account Executive",
+    "role_category": "IT Management, QA & Enterprise Systems",
+    "raw_description": "### Get to Know the Sales Team Our sales team’s success is MongoDB’s success. We help customers solve challenges and build their next big thing. And our mission is to bring our developer data platform to new markets and new businesses around the globe. Our sales leadership is committed to building the best salesforce in technology. This means, inspiring and enabling success for everyone on the team. We not only equip",
+    "clean_text_preview": "enterprise account executive get to know the sales team our sales team s success is mongodb s success we help customers solve challenges and build their next big thing and our mission is to bring our developer data platform to new markets and new businesses around the globe our sales leadership is committed to building the best salesforce in technology this ",
+    "extracted_skills": [
+      "MongoDB",
+      "AWS",
+      "Microsoft Azure",
+      "Google Cloud (GCP)",
+      "Go (Golang)"
+    ],
+    "skill_count": 5
+  },
+  {
+    "job_id": "JOB-3792897",
+    "title": "Senior Java Software Engineer",
+    "role_category": "Cybersecurity, Network & Systems",
+    "raw_description": "Expertise on Java, J2EE, Restful and SOAP WebservicesHands on experience on developing enterprise grade application using Spring framework modules like Spring Boot, Spring Web Services, Spring Security and Spring BatchDeveloping a business-critical enterprise application using microservice architecture and design patterns like 12-factor methodology, API Gateway, Service Registry and Circuit Breaker.Expertise in Kafka",
+    "clean_text_preview": "senior java software engineer expertise on java j2ee restful and soap webserviceshands on experience on developing enterprise grade application using spring framework modules like spring boot spring web services spring security and spring batchdeveloping a business critical enterprise application using microservice architecture and design patterns like 12 fa",
+    "extracted_skills": [
+      "Java",
+      "Microservices",
+      "Apache Kafka",
+      "Spring Boot"
+    ],
+    "skill_count": 4
+  },
+  {
+    "job_id": "JOB-3664511",
+    "title": "Azure Data engineer",
+    "role_category": "Data Science, AI & Analytics",
+    "raw_description": "Title: Azure Data Engineer Location – Seattle, WA - In-Office Days: Monday, Tuesday, and ThursdayDuration – 12 months Job Description:Independently design and develop programs and tools to support data pipelines including ingestion, curation, and provisioning of data for analytics, reporting and data science. Deliver key, complex business capabilities and platform features. Deliver high quality software using Agile/S",
+    "clean_text_preview": "azure data engineer title azure data engineer location seattle wa n office days monday tuesday and thursdayduration 12 months job description ndependently design and develop programs and tools to support data pipelines including ingestion curation and provisioning of data for analytics reporting and data science deliver key complex business capabilities and ",
+    "extracted_skills": [
+      "Microsoft Azure",
+      "Agile / Scrum",
+      "Databricks",
+      "Apache Spark",
+      "Python"
+    ],
+    "skill_count": 5
+  },
+  {
+    "job_id": "JOB-3711807",
+    "title": "Node.JS Backend Developer",
+    "role_category": "Backend & Software Engineering",
+    "raw_description": "Hello,Hope you are doing well. Title - Node.JS Backend DeveloperLocation - 100% remoteContract on W2 only. Responsibilities Developing and delivering quality backend services and solutions using Node.JS, HTTP, REST, No SQL and other web technologies.Candidate must be able to work with a minimum technical supervision and supplemental engineering support.Designing and developing enhancements on new and existing applica",
+    "clean_text_preview": "node js backend developer hello hope you are doing well title node js backend developerlocation 100 remotecontract on w2 only responsibilities developing and delivering quality backend services and solutions using node js http rest no sql and other web technologies candidate must be able to work with a minimum technical supervision and supplemental engineeri",
+    "extracted_skills": [
+      "SQL",
+      "Git",
+      "DynamoDB",
+      "AWS",
+      "Node.js"
+    ],
+    "skill_count": 5
+  }
+]

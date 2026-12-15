@@ -1,0 +1,8 @@
+scale_tag,scale_label,format,disk_mb,full_scan_sec,selective_query_sec
+100k,100 Bin,CSV,91.98,1.105,0.707
+100k,100 Bin,Parquet (Snappy),45.83,0.259,0.398
+1m,1 Milyon,CSV,919.86,1.11,0.979
+1m,1 Milyon,Parquet (Snappy),450.0,0.284,0.273
+5m,5 Milyon,CSV,4599.3,4.445,4.194
+5m,5 Milyon,Parquet (Snappy),2245.67,0.259,0.278
+5m,5 Milyon,Parquet (Year-Partitioned),2162.73,0.487,0.392
