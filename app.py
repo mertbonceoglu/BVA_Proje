@@ -259,6 +259,71 @@ st.markdown(
         margin: 0 !important;
         padding: 0 !important;
     }
+    .section-intro {
+        background: #F1F5F9;
+        border: 1.5px solid #CBD5E1;
+        border-left: 6px solid #1D4ED8;
+        border-radius: 10px;
+        padding: 14px 20px;
+        margin: 8px 0 24px 0;
+        font-size: 1.05rem;
+        font-weight: 600;
+        color: #1E293B;
+        line-height: 1.5;
+    }
+    .block-header {
+        margin: 34px 0 14px 0;
+        padding-top: 20px;
+        border-top: 2px solid #E2E8F0;
+    }
+    .block-header.first-block {
+        margin: 12px 0 14px 0;
+        padding-top: 0;
+        border-top: none;
+    }
+    .block-badge {
+        display: inline-block;
+        background: #1D4ED8;
+        color: #FFFFFF;
+        font-size: 0.88rem;
+        font-weight: 800;
+        padding: 3px 12px;
+        border-radius: 999px;
+        margin-right: 10px;
+        vertical-align: middle;
+    }
+    .block-title {
+        font-size: 1.30rem;
+        font-weight: 800;
+        color: #0F172A;
+        vertical-align: middle;
+    }
+    .block-desc {
+        font-size: 1.00rem;
+        font-weight: 500;
+        color: #475569;
+        margin-top: 6px;
+        line-height: 1.48;
+    }
+    .row-caption {
+        font-size: 0.92rem;
+        font-weight: 800;
+        color: #475569;
+        letter-spacing: 0.3px;
+        margin: 16px 0 8px 0;
+    }
+    .insight-box {
+        background: #FFFBEB;
+        border: 2px solid #FCD34D;
+        border-left: 7px solid #D97706;
+        border-radius: 10px;
+        padding: 13px 18px;
+        margin: 8px 0 20px 0;
+        font-size: 1.03rem;
+        font-weight: 600;
+        color: #0F172A;
+        line-height: 1.5;
+    }
     </style>
     """,
     unsafe_allow_html=True,
@@ -360,6 +425,43 @@ def render_concepts(items: list[tuple[str, str, str]]) -> None:
 def render_why_banner(title: str, body: str) -> None:
     st.markdown(
         f'<div class="why-banner"><strong>💡 {title}:</strong> {body}</div>',
+        unsafe_allow_html=True,
+    )
+
+
+def render_section_intro(text: str, accent: str = "#1D4ED8") -> None:
+    st.markdown(
+        f'<div class="section-intro" style="border-left-color:{accent};">{text}</div>',
+        unsafe_allow_html=True,
+    )
+
+
+def render_block_header(
+    badge: str,
+    title: str,
+    desc: str = "",
+    accent: str = "#1D4ED8",
+    first: bool = False,
+) -> None:
+    cls = "block-header first-block" if first else "block-header"
+    desc_html = f'<div class="block-desc">{desc}</div>' if desc else ""
+    st.markdown(
+        f'<div class="{cls}">'
+        f'<span class="block-badge" style="background:{accent};">{html.escape(badge)}</span>'
+        f'<span class="block-title">{html.escape(title)}</span>'
+        f'{desc_html}'
+        f'</div>',
+        unsafe_allow_html=True,
+    )
+
+
+def render_row_caption(text: str) -> None:
+    st.markdown(f'<div class="row-caption">{html.escape(text)}</div>', unsafe_allow_html=True)
+
+
+def render_insight_box(title: str, body: str) -> None:
+    st.markdown(
+        f'<div class="insight-box"><strong>💡 {html.escape(title)}:</strong> {body}</div>',
         unsafe_allow_html=True,
     )
 
@@ -467,7 +569,19 @@ def scroll_page_to_top(seq: int) -> None:
 def render_section_1(data: dict) -> None:
     s1 = data["stage1"]
     st.subheader("1️⃣ Veri Mühendisliği, Taksonomi ve Ölçekleme — Mert Bönceoğlu (233311006)")
+    render_section_intro(
+        "Bu bölümde 2023–2026 dönemine ait 3 açık kaynak iş ilanı veri setinin nasıl temizlendiği, "
+        "6 standart meslek alanına ayrıldığı ve PySpark ile 100K, 1M ve 5M ölçeklerine genişletildiği gösterilmektedir.",
+        accent="#1D4ED8",
+    )
 
+    render_block_header(
+        "1.1",
+        "Sistem Mimarisi: 5 Aşamalı PySpark Boru Hattı",
+        "Ekibimizin 5 modülü tek bir bütünleşik veri hattı üzerinde birbirini besler; Aşama 1 tüm sonraki analizlerin ham maddesini üretir.",
+        accent="#1D4ED8",
+        first=True,
+    )
     st.markdown(
         """
         <div class="flow-wrap">
@@ -501,11 +615,19 @@ def render_section_1(data: dict) -> None:
         unsafe_allow_html=True,
     )
 
+    render_block_header(
+        "1.2",
+        "Açık Kaynak Veri Havuzu, Ölçekleme ve Temel Kavramlar",
+        "Toplam 169.429 ham ilan teknik olmayan kayıtlar elenerek 34.588 çekirdek teknik ilana indirildi ve 3 farklı büyük veri ölçeğinde CSV + Parquet olarak kaydedildi.",
+        accent="#1D4ED8",
+    )
+
     src_stats = s1.get("source_stats", {})
     l23 = src_stats.get("linkedin_2023", {})
     l24 = src_stats.get("linkedin_2024", {})
     na25 = src_stats.get("na_tech_2025_2026", {})
 
+    render_row_caption("📂 Kaynak Veri Setleri (Ham İlan → Teknik Filtre Sonrası)")
     d1, d2, d3 = st.columns(3)
     with d1:
         st.markdown(stat_pill_html("LinkedIn (2023)", f"{fmt_int(l23.get('raw_rows', 0))} → {fmt_int(l23.get('tech_filtered_rows', 0))} Teknik İlan", "#1D4ED8"), unsafe_allow_html=True)
@@ -515,6 +637,7 @@ def render_section_1(data: dict) -> None:
         st.markdown(stat_pill_html("NA Tech (2025–2026)", f"{fmt_int(na25.get('raw_rows', 0))} → {fmt_int(na25.get('tech_filtered_rows', 0))} Teknik İlan", "#EA580C"), unsafe_allow_html=True)
 
     sc = s1.get("scale_counts", {})
+    render_row_caption("📏 PySpark ile Üretilen 3 Büyük Veri Deney Ölçeği")
     s_c1, s_c2, s_c3 = st.columns(3)
     with s_c1:
         st.markdown(stat_pill_html("Deney Ölçeği 1 (CSV & Parquet)", f"{fmt_int(sc.get('100k', 100000))} Kayıt", "#0891B2"), unsafe_allow_html=True)
@@ -523,6 +646,7 @@ def render_section_1(data: dict) -> None:
     with s_c3:
         st.markdown(stat_pill_html("Deney Ölçeği 3 (+ Yıl Bölümlü)", f"{fmt_int(sc.get('5m', 5000000))} Kayıt", "#DC2626"), unsafe_allow_html=True)
 
+    render_row_caption("🔑 Aşama 1 Temel Kavramları")
     render_concepts([
         ("Taksonomi Sınıflandırması", "Ham ilanlar unvan ve içeriklerine göre 6 standart bilişim meslek grubuna ayrıldı.", "#1D4ED8"),
         ("Sentetik Ölçekleme (34.6K → 5M)", "Gerçek ilanların zaman ve beceri dengesi korunarak 100K, 1M ve 5M ölçekleri üretildi.", "#059669"),
@@ -531,9 +655,16 @@ def render_section_1(data: dict) -> None:
 
     role_dist = pd.DataFrame(s1.get("role_distribution", []))
     if not role_dist.empty:
+        render_block_header(
+            "1.3",
+            "5 Milyon İlanda Meslek Alanı Dağılımı ve Ortalama Maaş",
+            "Her çubuk ilgili meslek alanındaki toplam ilan sayısını ve payını, sağındaki tutar ise ortalama yıllık maaşı (USD) gösterir.",
+            accent="#1D4ED8",
+        )
+        total_r = max(float(role_dist["count"].sum()), 1.0)
         role_dist["Meslek Alanı"] = role_dist["role_category"].map(lambda x: ROLE_CATEGORIES_TR.get(x, x))
         role_dist["Etiket"] = role_dist.apply(
-            lambda r: f"{r['count']/1e6:.2f}M İlan  |  Ort. ${fmt_int(r['avg_salary_usd'])}",
+            lambda r: f"{r['count']/1e6:.2f}M İlan (%{r['count']/total_r*100:.1f})  |  Ort. ${fmt_int(r['avg_salary_usd'])}",
             axis=1,
         )
         fig_r = px.bar(
@@ -549,11 +680,21 @@ def render_section_1(data: dict) -> None:
         )
         fig_r.update_traces(textposition="outside", textfont=dict(size=15.5, color="#0F172A"), cliponaxis=False)
         style_fig(fig_r, height=540, show_legend=False)
-        fig_r.update_layout(yaxis={"categoryorder": "total ascending"}, xaxis_range=[0, role_dist["count"].max() * 1.62])
+        fig_r.update_layout(yaxis={"categoryorder": "total ascending"}, xaxis_range=[0, role_dist["count"].max() * 2.32], margin=dict(r=64))
         st.plotly_chart(fig_r, width="stretch")
+        render_insight_box(
+            "Grafik Ne Anlatıyor?",
+            "Backend &amp; Yazılım Mühendisliği %59.2 (2.96M) ile en yüksek ilan hacmine sahipken, en yüksek ortalama maaş <strong>Veri Bilimi, Yapay Zeka &amp; Analitik ($177.662)</strong> ve <strong>Bulut/DevOps ($161.482)</strong> alanlarında görülüyor.",
+        )
 
     q_dist = pd.DataFrame(s1.get("quarter_distribution", []))
     if not q_dist.empty:
+        render_block_header(
+            "1.4",
+            "14 Çeyrek (2023-Q1 – 2026-Q2) Zaman Sürekliliği Dağılımı",
+            "Zaman içindeki beceri trendlerini kesintisiz ölçebilmek için 5 milyon ilan 2023-Q1'den 2026-Q2'ye kadar 14 çeyreğe dağıtıldı.",
+            accent="#1D4ED8",
+        )
         q_dist["Etiket"] = q_dist["count"].apply(lambda c: f"{c/1e3:.0f}K")
         fig_q = px.bar(
             q_dist,
@@ -569,9 +710,19 @@ def render_section_1(data: dict) -> None:
         fig_q.update_xaxes(tickangle=-30)
         fig_q.update_layout(yaxis_range=[0, q_dist["count"].max() * 1.20])
         st.plotly_chart(fig_q, width="stretch")
+        render_insight_box(
+            "Grafik Ne Anlatıyor?",
+            "2024 LinkedIn havuzu çekirdeğin en büyük parçasını oluşturduğu için 2024-Q3 (586K) zirve yapıyor; 2026-Q2 (513K) artışı ise güncel AI/Bulut ilanlarının son çeyrekte toplanmasından kaynaklanıyor. Bölüm 3'te bu hacim farkını dengelemek için ham adet yerine <strong>çeyrek içi yüzde pay (%)</strong> kullanıyoruz.",
+        )
 
     sample_jobs = data.get("sample_jobs", pd.DataFrame())
     if not sample_jobs.empty:
+        render_block_header(
+            "1.5",
+            "Standartlaştırılmış Veri Şeması ve Örnek Kayıtlar",
+            "HTML ve yeni satır karakterlerinden arındırılmış, 14 standart sütunlu tek-satır 5M veri setinden ilk 10 örnek ilanı aşağıdan inceleyebilirsiniz.",
+            accent="#1D4ED8",
+        )
         with st.expander("📋 Standartlaştırılmış 5M Veri Şeması ve Örnek İlan Kayıtları (İlk 10 Satır)"):
             prev = sample_jobs.head(10).copy()
             prev["role_category"] = prev["role_category"].map(lambda x: ROLE_CATEGORIES_TR.get(x, x))
@@ -596,6 +747,19 @@ def render_section_1(data: dict) -> None:
 
 def render_section_2(data: dict) -> None:
     st.subheader("2️⃣ Dağıtık NLP Metin Temizleme ve Beceri Çıkarımı — Serdar Özen (233311026)")
+    render_section_intro(
+        "Bu bölümde Bölüm 1'de hazırlanan 5 milyon iş ilanının başlık ve açıklamaları Python UDF kullanılmadan "
+        "doğrudan Spark JVM içinde temizlendi ve 83 teknik beceri çıkarıldı.",
+        accent="#059669",
+    )
+
+    render_block_header(
+        "2.1",
+        "Dağıtık NLP Motoru ve Temel İlkeler",
+        "5 milyon ilanda metin temizleme, sembol koruması (C++, C#, .NET) ve bağlam kontrollü beceri eşleştirme (Go, R) adımlarının özeti.",
+        accent="#059669",
+        first=True,
+    )
 
     h1, h2, h3 = st.columns(3)
     with h1:
@@ -605,6 +769,7 @@ def render_section_2(data: dict) -> None:
     with h3:
         st.markdown(stat_pill_html("Özel Kurallar", "C++ · C# · .NET · Go/R", "#EA580C"), unsafe_allow_html=True)
 
+    render_row_caption("🔑 NLP Mühendisliği Yaklaşımı")
     render_concepts([
         ("Doğrudan Spark JVM (Python UDF Yok)", "Metinler JVM'den Python'a taşınmadan doğrudan Spark içinde işlenerek darboğaz önlendi.", "#1D4ED8"),
         ("Bağlam & Sembol Koruması", "C++/C#/.NET noktalama öncesi korundu; Go ve R yalnızca teknik bağlamda sayıldı.", "#059669"),
@@ -615,6 +780,13 @@ def render_section_2(data: dict) -> None:
     if not top_sk.empty:
         top_sk["skill_category"] = top_sk["skill_category"].map(lambda c: SKILL_CATEGORIES_TR.get(c, c))
         cats = ["Tümü"] + sorted(top_sk["skill_category"].unique().tolist())
+
+        render_block_header(
+            "2.2",
+            "En Çok Talep Edilen İlk 15 Teknik Beceri",
+            "5 milyon iş ilanının yüzde kaçında ilgili teknik becerinin geçtiğini gösterir. Aşağıdaki menüden belirli bir teknoloji kategorisine odaklanabilirsiniz.",
+            accent="#059669",
+        )
         sel_cat = st.selectbox("Kategori Filtresi:", cats, key="sec2_cat")
         filt_sk = top_sk if sel_cat == "Tümü" else top_sk[top_sk["skill_category"] == sel_cat]
         top15 = filt_sk.head(15).copy()
@@ -635,22 +807,61 @@ def render_section_2(data: dict) -> None:
         style_fig(fig_top, height=660, show_legend=True)
         fig_top.update_layout(yaxis={"categoryorder": "total ascending"}, xaxis_range=[0, top15["penetration_pct"].max() * 1.38])
         st.plotly_chart(fig_top, width="stretch")
+        render_insight_box(
+            "Grafik Ne Anlatıyor?",
+            "5 milyon ilanın genelinde en çok aranan yetkinlikler <strong>Python (%13.2)</strong> ve <strong>SQL (%10.1)</strong>; onları üç büyük bulut platformu <strong>AWS (%8.5)</strong>, <strong>Microsoft Azure (%6.6)</strong> ve <strong>Google Cloud (%4.4)</strong> izliyor.",
+        )
+
+        render_block_header(
+            "2.3",
+            "Teknoloji Kategorileri ve Kategori İçi Beceri Payları",
+            "Her büyük renkli blok bir teknoloji kategorisini, içindeki kutular ise o becerinin kendi kategorisi içindeki payını (%) gösterir. 'Tümü' görünümünde okunabilirlik için her kategorinin önde gelen 4 becerisi gösterilir; bir kutuya tıklayıp yakınlaştırabilirsiniz.",
+            accent="#059669",
+        )
+        treemap_cat_short = {
+            "İş Zekası (BI) & Veri Görselleştirme": "İş Zekası (BI)",
+            "Siber Güvenlik & Pratikler": "Siber Güvenlik",
+            "Web & Backend Çatıları": "Web & Backend",
+            "Büyük Veri & Veri Mühendisliği": "Büyük Veri",
+            "Veritabanları & Depolama": "Veritabanları",
+            "Yapay Zeka, ML & LLM": "Yapay Zeka & LLM",
+            "Programlama Dilleri": "Programlama",
+        }
+        tree_df = filt_sk.sort_values("postings_count", ascending=False).copy()
+        if sel_cat == "Tümü":
+            tree_df = tree_df.groupby("skill_category", as_index=False).head(4)
+        tree_df["treemap_cat"] = tree_df["skill_category"].map(lambda c: treemap_cat_short.get(c, c))
 
         fig_tree = px.treemap(
-            filt_sk,
-            path=["skill_category", "display_name"],
+            tree_df,
+            path=["treemap_cat", "display_name"],
             values="postings_count",
-            color="skill_category",
+            color="treemap_cat",
             color_discrete_sequence=PALETTE,
             title=f"Teknoloji Kategorileri ve Beceri Dağılımı ({sel_cat})",
         )
-        fig_tree.update_traces(textfont=dict(size=17), textinfo="label+percent parent")
-        style_fig(fig_tree, height=580, show_legend=False)
-        fig_tree.update_layout(uniformtext=dict(minsize=13, mode="hide"), margin=dict(l=10, r=10, t=64, b=16))
+        fig_tree.update_traces(
+            textfont=dict(size=14),
+            textinfo="label+percent parent",
+            tiling=dict(pad=5),
+            hovertemplate="<b>%{label}</b><br>Kategori: %{parent}<br>İlan Sayısı: %{value:,}<br>Kategori İçi Pay: %{percentParent:.1%}<extra></extra>",
+        )
+        style_fig(fig_tree, height=660, show_legend=False)
+        fig_tree.update_layout(margin=dict(l=10, r=10, t=64, b=16))
         st.plotly_chart(fig_tree, width="stretch")
+        render_insight_box(
+            "Grafik Ne Anlatıyor?",
+            "Toplam beceri talebinin en büyük dilimini <strong>Programlama Dilleri (Python, SQL)</strong> ve <strong>Bulut &amp; DevOps (AWS, Azure, GCP)</strong> oluştururken, onları <strong>Yapay Zeka/LLM</strong> ve <strong>Büyük Veri (Apache Spark, Databricks)</strong> izliyor.",
+        )
 
     coocc = data["cooccurrence"]
     if not coocc.empty:
+        render_block_header(
+            "2.4",
+            "Birlikte En Sık Aranan İlk 15 Teknoloji Çifti",
+            "Aynı iş ilanında yan yana en sık talep edilen teknoloji ikilileri, ağır self-join yerine Spark <code>LATERAL VIEW posexplode</code> ile hesaplandı.",
+            accent="#059669",
+        )
         coocc_top = coocc.head(15).copy()
         coocc_top["pair_label"] = coocc_top["display_a"] + "  +  " + coocc_top["display_b"]
         coocc_top["Etiket"] = coocc_top["pair_count"].apply(fmt_int)
@@ -668,10 +879,19 @@ def render_section_2(data: dict) -> None:
         style_fig(fig_co, height=600, show_legend=False)
         fig_co.update_layout(yaxis={"categoryorder": "total ascending"}, xaxis_range=[0, coocc_top["pair_count"].max() * 1.26])
         st.plotly_chart(fig_co, width="stretch")
+        render_insight_box(
+            "Grafik Ne Anlatıyor?",
+            "İşverenler tek bir araç yerine birlikte çalışan ekosistemler arıyor: en güçlü ikili <strong>Python + SQL (215.946 ilan)</strong>, ardından çoklu-bulut (multi-cloud) talebini gösteren <strong>AWS + Azure (197.468)</strong>, <strong>AWS + GCP (180.126)</strong> ve <strong>AWS + Python (161.770)</strong> geliyor.",
+        )
 
     examples = data["cleaning_examples"] or []
     if examples:
-        st.markdown("#### 🔍 Gerçek İlan Üzerinde Metin Temizleme ve Beceri Çıkarımı")
+        render_block_header(
+            "2.5",
+            "🔍 Gerçek İlan Üzerinde Metin Temizleme ve Beceri Çıkarımı",
+            "Bir ham iş ilanının Spark JVM temizliğinden geçerek nasıl normalize metne ve mavi beceri rozetlerine dönüştüğünü canlı inceleyin.",
+            accent="#059669",
+        )
         ex_labels = [
             f"{i + 1}. {ex.get('focus_label', 'Örnek İlan')} — {ex['title']}"
             for i, ex in enumerate(examples)
@@ -701,6 +921,19 @@ def render_section_2(data: dict) -> None:
 
 def render_section_3(data: dict) -> None:
     st.subheader("3️⃣ Spark SQL, Broadcast Join & Window Trend Analitiği — Taha Kazım Gölbaşı (233311032)")
+    render_section_intro(
+        "Bu bölümde çıkarılan beceriler şirket-sektör tablosuyla (Broadcast Join) birleştirilip Spark Window fonksiyonlarıyla "
+        "2023–2026 zaman trendleri, sektör yoğunluğu, şehir ve maaş kırılımları hesaplandı — araştırma sorumuzun yanıtı buradadır.",
+        accent="#EA580C",
+    )
+
+    render_block_header(
+        "3.1",
+        "Kullanılan Spark SQL & Window Yöntemleri",
+        "Çeyrek hacim farklarını dengelemek için dönem içi oran (%), zaman kıyasları için Window fonksiyonları ve sektör birleştirmesi için Broadcast Join kullanıldı.",
+        accent="#EA580C",
+        first=True,
+    )
     render_concepts([
         ("Talep Payı Normalizasyonu", "Çeyrekler arası ilan hacmi değiştiği için mutlak sayı yerine dönem içi oran (%) kullanıldı.", "#1D4ED8"),
         ("Spark Window (LAG & DENSE_RANK)", "Satırları ezmeden önceki çeyrekle büyüme oranı ve yıllık sıralama değişimi hesaplandı.", "#059669"),
@@ -710,6 +943,12 @@ def render_section_3(data: dict) -> None:
     growth = data["growth_ranking"]
 
     if not trends.empty:
+        render_block_header(
+            "3.2",
+            "Çeyreklik Teknoloji Talep Trendi (2023-Q1 – 2026-Q2)",
+            "Seçilen teknolojilerin her çeyrekteki ilan payının (%) zaman içindeki seyrini gösterir. Ani dalgalanmaları yumuşatmak için '3-Çeyrek Hareketli Ortalama' seçeneğini kullanabilirsiniz.",
+            accent="#EA580C",
+        )
         default_skills = [s for s in ["LLM", "Generative AI", "PyTorch", "Kubernetes", "Databricks", "Snowflake"] if s in trends["display_name"].unique()]
         all_disp = sorted(trends["display_name"].unique().tolist())
         selected_skills = st.multiselect("Trendini Göster:", all_disp, default=default_skills[:5], key="sec3_skills")
@@ -732,8 +971,18 @@ def render_section_3(data: dict) -> None:
             style_fig(fig_tr, height=580, show_legend=True)
             fig_tr.update_xaxes(tickangle=-30)
             st.plotly_chart(fig_tr, width="stretch")
+            render_insight_box(
+                "Grafik Ne Anlatıyor?",
+                "2024 sonundan 2026'ya doğru özellikle <strong>LLM, Databricks, Kubernetes ve PyTorch</strong> teknolojilerinin çeyreklik talep paylarında belirgin bir ivmelenme görülüyor.",
+            )
 
     if not growth.empty:
+        render_block_header(
+            "3.3",
+            "Araştırma Sorusu Yanıtı: Talebi En Hızlı Artan İlk 12 Teknoloji",
+            "2023 yılı ortalaması ile 2025-Q3 – 2026-Q2 dönemi kıyaslandığında çeyreklik talep payını oransal olarak en fazla artıran 12 beceri (sağda eski pay → yeni pay gösterilir).",
+            accent="#EA580C",
+        )
         top_rising = growth.head(12).copy()
         top_rising["skill_category"] = top_rising["skill_category"].map(lambda c: SKILL_CATEGORIES_TR.get(c, c))
         top_rising["Etiket"] = top_rising.apply(
@@ -755,9 +1004,19 @@ def render_section_3(data: dict) -> None:
         style_fig(fig_gr, height=620, show_legend=True)
         fig_gr.update_layout(yaxis={"categoryorder": "total ascending"}, xaxis_range=[0, top_rising["overall_growth_pct"].max() * 1.48])
         st.plotly_chart(fig_gr, width="stretch")
+        render_insight_box(
+            "Araştırma Sorumuzun Net Cevabı",
+            "2023'ten 2025–2026'ya talep payını oransal olarak en hızlı artıran teknolojiler <strong>LLM (+%11.347)</strong>, <strong>Computer Vision (+%4.973)</strong>, <strong>Databricks (+%3.952)</strong>, <strong>Terraform (+%2.912)</strong> ve <strong>Kubernetes (+%2.772)</strong> oldu. Buna karşılık <strong>Oracle DB (-%91.2)</strong>, <strong>Excel (-%94.4)</strong> ve <strong>Angular (-%97.9)</strong> pay kaybetti.",
+        )
 
     ranks = data["yearly_ranks"]
     if not ranks.empty:
+        render_block_header(
+            "3.4",
+            "Yıllık Popülerlik Sıralaması Yükselişi (DENSE_RANK)",
+            "Y ekseninde yukarı çıkıldıkça sıralama iyileşir (#1 = en çok aranan beceri). 2026'nın ilk 10 teknolojisinin 2023'ten bu yana kaç sıra tırmandığını gösterir.",
+            accent="#EA580C",
+        )
         top10_names = ranks[ranks["year"] == 2026].sort_values("yearly_rank").head(10)["display_name"].tolist()
         sub_r = ranks[ranks["display_name"].isin(top10_names)].sort_values(["display_name", "year"])
         fig_rk = px.line(
@@ -784,9 +1043,19 @@ def render_section_3(data: dict) -> None:
         )
         fig_rk.update_xaxes(dtick=1)
         st.plotly_chart(fig_rk, width="stretch")
+        render_insight_box(
+            "Grafik Ne Anlatıyor?",
+            "Spark Window <code>DENSE_RANK</code> analizi yapısal kaymayı netleştiriyor: 2023 → 2026 arasında <strong>LLM 59. sıradan 9.'luğa</strong>, <strong>Databricks 50'den 5.'liğe</strong>, <strong>Kubernetes 42'den 7.'liğe</strong> ve <strong>Apache Spark 25'ten 3.'lüğe</strong> yükseldi.",
+        )
 
     sec_mat = data["sector_matrix"]
     if not sec_mat.empty:
+        render_block_header(
+            "3.5",
+            "Sektör × İlk 10 Teknoloji Talep Yoğunluğu Isı Haritası",
+            "Broadcast Join ile 8 sektöre ayrılan 5M ilanda her teknolojinin o sektör içindeki geçme yüzdesini (%) gösterir; koyu kırmızı hücreler daha yoğun talebi ifade eder.",
+            accent="#EA580C",
+        )
         sec_mat_tr = sec_mat.copy()
         sec_mat_tr["sector_tr"] = sec_mat_tr["sector"].map(lambda s: SECTORS_TR.get(s, s))
         top10_sk = sec_mat_tr.groupby("display_name")["postings_count"].sum().nlargest(10).index.tolist()
@@ -807,9 +1076,19 @@ def render_section_3(data: dict) -> None:
         fig_hm.update_xaxes(tickangle=-38, automargin=True)
         fig_hm.update_yaxes(automargin=True)
         st.plotly_chart(fig_hm, width="stretch")
+        render_insight_box(
+            "Grafik Ne Anlatıyor?",
+            "Python ve SQL tüm sektörlerde ortak temel oluştururken, <strong>Yapay Zeka &amp; Veri Platformları</strong>'nda LLM/Spark/Computer Vision, <strong>Bulut &amp; SaaS</strong> ve <strong>Siber Güvenlik</strong>'te AWS, Azure ve Kubernetes yoğunlaşıyor.",
+        )
 
     cities = data["city_summary"]
     if not cities.empty:
+        render_block_header(
+            "3.6",
+            "En Çok İlan Yayınlanan İlk 10 Şehir ve Ortalama Maaş",
+            "Çubuk uzunluğu şehirdeki toplam ilan sayısını, çubuk rengi ve sağdaki tutar ise ortalama yıllık USD maaşı gösterir.",
+            accent="#EA580C",
+        )
         cities_clean = cities[
             ~cities["city"].isin(["United States", "Canada", "United Kingdom", "USA", "Anywhere", "Remote", "North America"])
         ].head(10).copy()
@@ -842,9 +1121,19 @@ def render_section_3(data: dict) -> None:
             coloraxis_colorbar=dict(title="Maaş ($)", x=1.04, thickness=18),
         )
         st.plotly_chart(fig_ct, width="stretch")
+        render_insight_box(
+            "Grafik Ne Anlatıyor?",
+            "İlan hacminde <strong>New York (178.354 ilan)</strong> ve <strong>San Francisco (175.935 ilan)</strong> başı çekerken, ortalama maaşta <strong>San Francisco ($199.696)</strong> açık ara lider; onu <strong>Costa Mesa ($181.964)</strong> ve <strong>New York ($160.944)</strong> izliyor.",
+        )
 
     work_exp = data.get("work_exp", pd.DataFrame())
     if not work_exp.empty:
+        render_block_header(
+            "3.7",
+            "Deneyim Seviyesi ve Çalışma Modeline Göre Ortalama Maaş",
+            "Giriş (Entry) kademesinden Lider/Yönetici kademesine çıktıkça Ofiste, Uzaktan ve Hibrit çalışma modellerindeki maaş dağılımını karşılaştırır.",
+            accent="#EA580C",
+        )
         we = work_exp.copy()
         we["sal_sum"] = we["avg_salary_usd"] * we["job_count"]
         we_agg = (
@@ -893,6 +1182,10 @@ def render_section_3(data: dict) -> None:
             yaxis_range=[0, we_agg["avg_salary_usd"].max() * 1.24],
         )
         st.plotly_chart(fig_we, width="stretch")
+        render_insight_box(
+            "Grafik Ne Anlatıyor?",
+            "Kıdem arttıkça ortalama maaşlar tüm çalışma modellerinde düzenli yükseliyor (Giriş'ten Lider/Yönetici kademesine ~%80+ artış); Uzaktan ve Hibrit teknoloji pozisyonları her seviyede rekabetçi maaş bandını koruyor.",
+        )
 
 
 def render_section_4(data: dict) -> None:
