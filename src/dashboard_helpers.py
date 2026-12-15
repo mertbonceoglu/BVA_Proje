@@ -136,6 +136,7 @@ def predict_live_job(title: str, description: str, predictor: dict) -> dict:
         "predicted_role": pred_role,
         "predicted_role_tr": predictor["labels_tr"][best_idx],
         "confidence_pct": round(float(probs[best_idx]) * 100.0, 2),
+        "probability_pct": round(float(probs[best_idx]) * 100.0, 2),
         "probabilities": prob_list,
         "cluster_name": predictor["cluster_names"][best_cluster],
         "clean_text_preview": norm_clean[:300],

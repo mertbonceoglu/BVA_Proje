@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import html
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -1190,7 +1191,6 @@ def render_section_3(data: dict) -> None:
 
 def render_section_4(data: dict) -> None:
     ml = data["ml_metrics"]
-    st.subheader("4️⃣ Spark MLlib Sınıflandırma, K-Means Kümeleme & Canlı Demo — Ele Hashash (223311127)")
     if not ml:
         st.warning("MLlib sonuçları henüz bulunamadı.")
         return
@@ -1198,76 +1198,73 @@ def render_section_4(data: dict) -> None:
     models = ml.get("models_comparison", [])
     lr = models[0] if len(models) > 0 else {}
     nb = models[1] if len(models) > 1 else {}
+    lr_macro_f1 = (
+        f'<div>Macro F1: {lr["macro_f1"]:.4f}</div>'
+        if lr.get("macro_f1") is not None
+        else ""
+    )
+    nb_macro_f1 = (
+        f'<div>Macro F1: {nb["macro_f1"]:.4f}</div>'
+        if nb.get("macro_f1") is not None
+        else ""
+    )
 
-    m1, m2, m3 = st.columns(3)
-    with m1:
-        st.markdown(stat_pill_html("🏆 Logistic Regression (200K Test)", f"%{lr.get('accuracy', 0)*100:.2f} Doğruluk  |  F1: {lr.get('f1', 0):.3f}", "#1D4ED8"), unsafe_allow_html=True)
-    with m2:
-        st.markdown(stat_pill_html("📊 Naive Bayes (200K Test)", f"%{nb.get('accuracy', 0)*100:.2f} Doğruluk  |  F1: {nb.get('f1', 0):.3f}", "#EA580C"), unsafe_allow_html=True)
-    with m3:
-        st.markdown(stat_pill_html("⚡ 5M Dağıtık Çıkarım", f"{fmt_int(ml.get('batch_inference_5m_throughput', 0))} ilan/sn ({ml.get('batch_inference_5m_sec')} sn)", "#059669"), unsafe_allow_html=True)
-
-    render_concepts([
-        ("TF-IDF + L2 Normalizasyonu", "Ayırt edici teknik kelimelere yüksek ağırlık verir ve uzun/kısa ilanları aynı ölçeğe getirir.", "#1D4ED8"),
-        ("Logistic Regression vs Naive Bayes", "LR kelimeler arası ortak ilişkileri öğrendiği için %92.0 doğrulukla Naive Bayes'i (%77.5) geçti.", "#EA580C"),
-        ("K-Means Kümeleme & PCA", "Etiketsiz beceri benzerliğinden 6 grup keşfedildi; PCA ile 2.000 boyut 2 eksene indirildi.", "#7C3AED"),
-    ])
+    overview_html = (
+        '<style>'
+        '.stage4-overview {margin: 0 0 18px 0;}'
+        '.stage4-overview-title {font-size: 1.08rem;font-weight: 800;color: #0F172A;'
+        'margin: 2px 0 16px 0;padding-bottom: 10px;border-bottom: 2px solid #E2E8F0;}'
+        '.stage4-overview-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));'
+        'gap:14px;margin:0 0 14px 0;}'
+        '.stage4-overview-card {background:#F8FAFC;border:2px solid #CBD5E1;border-radius:10px;'
+        'padding:14px 16px;min-height:108px;}'
+        '.stage4-overview-card.result {border-left:6px solid var(--stage4-color);}'
+        '.stage4-overview-card.concept {border-left:6px solid var(--stage4-color);}'
+        '.stage4-overview-card-title {font-size:0.98rem;font-weight:800;color:#475569;margin-bottom:5px;}'
+        '.stage4-overview-card-value {font-size:1.18rem;font-weight:800;color:#0F172A;line-height:1.35;}'
+        '.stage4-overview-card-term {font-size:1.08rem;font-weight:800;color:var(--stage4-color);margin-bottom:4px;}'
+        '.stage4-overview-card-desc {font-size:1.02rem;font-weight:600;color:#0F172A;line-height:1.4;}'
+        '@media (max-width: 900px) {.stage4-overview-grid{grid-template-columns:1fr;}}'
+        '</style>'
+        '<div class="stage4-overview">'
+        '<div class="stage4-overview-title">4️⃣ Spark MLlib Sınıflandırma, K-Means Kümeleme &amp; Canlı Demo — Ele Hashash (223311127)</div>'
+        '<div class="stage4-overview-grid">'
+        f'<div class="stage4-overview-card result" style="--stage4-color:#1D4ED8;"><div class="stage4-overview-card-title">🏆 Logistic Regression (200K Test)</div><div class="stage4-overview-card-value">Accuracy: {(Decimal(str(lr.get("accuracy", 0))) * 100).normalize()}%<div>Weighted F1: {lr.get("f1", 0)}</div>{lr_macro_f1}</div></div>'
+        f'<div class="stage4-overview-card result" style="--stage4-color:#EA580C;"><div class="stage4-overview-card-title">📊 Naive Bayes (200K Test)</div><div class="stage4-overview-card-value">Accuracy: {(Decimal(str(nb.get("accuracy", 0))) * 100).normalize()}%<div>Weighted F1: {nb.get("f1", 0)}</div>{nb_macro_f1}</div></div>'
+        f'<div class="stage4-overview-card result" style="--stage4-color:#059669;"><div class="stage4-overview-card-title">⚡ 5M Dağıtık Çıkarım</div><div class="stage4-overview-card-value">{ml.get("batch_inference_5m_throughput", 0):,.0f} ilan/sn<div>{ml.get("batch_inference_5m_sec")} sn</div></div></div>'
+        '</div>'
+        '<div class="stage4-overview-grid">'
+        '<div class="stage4-overview-card concept" style="--stage4-color:#1D4ED8;"><div class="stage4-overview-card-term">TF-IDF + L2 Normalizasyonu</div><div class="stage4-overview-card-desc">Ayırt edici teknik kelimelere yüksek ağırlık verir ve uzun/kısa ilanları aynı ölçeğe getirir.</div></div>'
+        '<div class="stage4-overview-card concept" style="--stage4-color:#EA580C;"><div class="stage4-overview-card-term">Logistic Regression vs Naive Bayes</div><div class="stage4-overview-card-desc">Test kümesinde Logistic Regression, Naive Bayes\'e göre daha yüksek sınıflandırma performansı gösterdi. Bu fark Accuracy ve Weighted F1 sonuçlarında açıkça görülmektedir.</div></div>'
+        '<div class="stage4-overview-card concept" style="--stage4-color:#7C3AED;"><div class="stage4-overview-card-term">K-Means Kümeleme &amp; PCA</div><div class="stage4-overview-card-desc">K-Means beceri vektörlerini etiketsiz kümeler; PCA izdüşümü keşif amaçlıdır, sınıflandırma başarısı değildir.</div></div>'
+        '</div></div>'
+    )
+    st.markdown(overview_html, unsafe_allow_html=True)
 
     cm = np.array(ml.get("confusion_matrix", []))
     lbls_tr = ml.get("labels_tr", [])
     if cm.size > 0:
-        cm_short_map = {
-            "Backend & Yazılım Mühendisliği": "Backend &<br>Yazılım",
-            "Veri Bilimi, Yapay Zeka & Analitik": "Veri Bilimi &<br>Yapay Zeka",
-            "Bulut, DevOps & Platform Mühendisliği": "Bulut &<br>DevOps",
-            "Siber Güvenlik, Ağ & Sistem": "Siber Güvenlik &<br>Ağ/Sistem",
-            "BT Yönetimi, QA & Kurumsal Sistemler": "BT Yönetimi &<br>QA / Kurumsal",
-            "Frontend, Mobil & Full-Stack": "Frontend, Mobil &<br>Full-Stack",
-        }
-        short_lbls = [cm_short_map.get(l, l) for l in lbls_tr]
-        row_pct = (cm / np.maximum(cm.sum(axis=1, keepdims=True), 1)) * 100.0
-        fig_cm = go.Figure(
-            data=go.Heatmap(
-                z=row_pct,
-                x=short_lbls,
-                y=short_lbls,
-                colorscale="Blues",
-                zmin=0,
-                zmax=100,
-                xgap=2,
-                ygap=2,
-                colorbar=dict(title="Doğruluk (%)"),
-                customdata=cm,
-                hovertemplate="Gerçek: %{y}<br>Tahmin: %{x}<br>Sınıf Oranı: %%{z:.1f}<br>İlan Sayısı: %{customdata:,}<extra></extra>",
-            )
+        fig_cm = px.imshow(
+            cm,
+            x=lbls_tr,
+            y=lbls_tr,
+            text_auto=",.0f",
+            color_continuous_scale="Blues",
+            zmin=int(cm.min()),
+            zmax=int(cm.max()),
+            title="Logistic Regression Hata Matrisi (200.000 Test İlanı)",
+            labels={"x": "Tahmin Edilen Meslek", "y": "Gerçek Meslek", "color": "Adet"},
         )
-        cm_annotations = []
-        for i in range(cm.shape[0]):
-            for j in range(cm.shape[1]):
-                pct_val = float(row_pct[i, j])
-                cnt_val = int(cm[i, j])
-                cm_annotations.append(
-                    dict(
-                        x=short_lbls[j],
-                        y=short_lbls[i],
-                        text=f"<b>%{pct_val:.1f}</b><br>({fmt_int(cnt_val)})",
-                        showarrow=False,
-                        font=dict(
-                            size=13,
-                            color="#FFFFFF" if pct_val >= 48.0 else "#0F172A",
-                            family="Segoe UI, Inter, Arial, sans-serif",
-                        ),
-                    )
-                )
-        style_fig(fig_cm, height=620, show_legend=False, bottom_margin=115)
+        fig_cm.update_traces(textfont=dict(size=15), xgap=2, ygap=2)
+        style_fig(fig_cm, height=760, show_legend=False)
         fig_cm.update_layout(
-            title_text="<b>Logistic Regression Hata Matrisi (200.000 Test İlanı)</b>",
-            xaxis_title="Tahmin Edilen Meslek",
-            yaxis_title="Gerçek Meslek",
-            annotations=cm_annotations,
+            width=1500,
+            title=dict(x=0.5, xanchor="center"),
+            margin=dict(l=270, r=90, t=115, b=205),
+            coloraxis_colorbar=dict(title="Adet", tickformat=",d", len=0.85),
         )
-        fig_cm.update_xaxes(tickangle=-30, automargin=True)
-        fig_cm.update_yaxes(autorange="reversed", tickangle=0, automargin=True)
+        fig_cm.update_xaxes(tickangle=-35, automargin=True, tickfont=dict(size=14), title_standoff=20)
+        fig_cm.update_yaxes(automargin=True, tickfont=dict(size=14), title_standoff=20)
         st.plotly_chart(fig_cm, width="stretch")
 
     per_cls = pd.DataFrame(ml.get("per_class_metrics", []))
@@ -1288,116 +1285,90 @@ def render_section_4(data: dict) -> None:
 
     cp_df = pd.DataFrame(ml.get("cluster_profiles", []))
     if not cp_df.empty:
-        skill_short_map = {"Microsoft Azure": "Azure", "Google Cloud (GCP)": "GCP"}
         cp_df["cluster_label"] = cp_df["cluster_id"].map(lambda i: CLUSTER_SHORT_TR.get(int(i), f"Küme {int(i)+1}"))
-        cp_df["InsideSkills"] = cp_df["top_skills"].apply(
-            lambda sks: " · ".join(skill_short_map.get(s, s) for s in sks[:3])
-        )
-        cp_df["OutsideLabel"] = cp_df.apply(
-            lambda r: f"  ${fmt_int(r['avg_salary_usd'])}  (%{r['share_pct']:.1f} pay)",
+        cp_df["Etiket"] = cp_df.apply(
+            lambda r: f"${r['avg_salary_usd']:,.0f}  |  {', '.join(r['top_skills'][:4])}",
             axis=1,
         )
-        cp_df = cp_df.sort_values("avg_salary_usd", ascending=True)
-        fig_cl = go.Figure()
-        fig_cl.add_trace(
-            go.Bar(
-                x=cp_df["avg_salary_usd"],
-                y=cp_df["cluster_label"],
-                orientation="h",
-                marker_color=[PALETTE[int(i) % len(PALETTE)] for i in cp_df["cluster_id"]],
-                text=cp_df["InsideSkills"],
-                textposition="inside",
-                insidetextanchor="middle",
-                textfont=dict(size=14.5, color="#FFFFFF"),
-                customdata=cp_df[["share_pct", "sample_count", "InsideSkills"]],
-                hovertemplate="<b>%{y}</b><br>Ort. Maaş: $%{x:,.0f}<br>Pay: %%{customdata[0]:.1f} (%{customdata[1]:,} ilan)<br>Öne Çıkan Beceriler: %{customdata[2]}<extra></extra>",
-                showlegend=False,
-            )
+        fig_cl = px.bar(
+            cp_df,
+            x="avg_salary_usd",
+            y="cluster_label",
+            orientation="h",
+            color="cluster_label",
+            color_discrete_sequence=PALETTE,
+            text="Etiket",
+            title="K-Means (k=6) Beceri Kümeleri ve Ortalama Maaş ($)",
+            labels={"avg_salary_usd": "Ortalama Maaş ($)", "cluster_label": ""},
         )
-        fig_cl.add_trace(
-            go.Scatter(
-                x=cp_df["avg_salary_usd"],
-                y=cp_df["cluster_label"],
-                mode="text",
-                text=cp_df["OutsideLabel"],
-                textposition="middle right",
-                textfont=dict(size=15, color="#0F172A"),
-                hoverinfo="skip",
-                cliponaxis=False,
-                showlegend=False,
-            )
-        )
+        fig_cl.update_traces(textposition="outside", textfont=dict(size=15, color="#0F172A"), cliponaxis=False)
         style_fig(fig_cl, height=520, show_legend=False)
-        fig_cl.update_layout(
-            title_text="<b>K-Means (k=6) Beceri Kümeleri ve Ortalama Maaş ($)</b>",
-            xaxis_title="Ortalama Maaş ($)",
-            xaxis_range=[0, cp_df["avg_salary_usd"].max() * 1.48],
-        )
+        fig_cl.update_layout(yaxis={"categoryorder": "total ascending"}, xaxis_range=[0, cp_df["avg_salary_usd"].max() * 2.5])
         st.plotly_chart(fig_cl, width="stretch")
+        st.markdown('<div style="height: 24px;"></div>', unsafe_allow_html=True)
 
     pca_df = data["pca_sample"]
     if not pca_df.empty:
         pca_tr = pca_df.copy()
-        rng = np.random.default_rng(42)
-        pca_tr["pca_x_disp"] = pca_tr["pca_x"] + rng.normal(0.0, 0.016, size=len(pca_tr))
-        pca_tr["pca_y_disp"] = pca_tr["pca_y"] + rng.normal(0.0, 0.016, size=len(pca_tr))
         pca_tr["cluster_label"] = pca_tr["cluster"].map(lambda c: CLUSTER_FULL_TR.get(int(c), f"Küme {int(c)+1}"))
+        pca_y_min = float(pca_tr["pca_y"].min())
+        pca_y_max = float(pca_tr["pca_y"].max())
+        pca_y_span = pca_y_max - pca_y_min
+        pca_y_padding = pca_y_span * 0.06 if pca_y_span > 0 else 0.1
+        pca_cluster_order = [CLUSTER_FULL_TR[cid] for cid in range(6)]
         fig_pca = px.scatter(
             pca_tr,
-            x="pca_x_disp",
-            y="pca_y_disp",
+            x="pca_x",
+            y="pca_y",
             color="cluster_label",
-            color_discrete_sequence=PALETTE,
-            custom_data=["title", "cluster_label", "skills_preview", "salary_usd"],
-            title="Beceri Vektörlerinin PCA 2B Küme Projeksiyonu (K-Means k=6)",
-            labels={"cluster_label": "Beceri Kümesi", "pca_x_disp": "1. Temel Bileşen (PCA-1)", "pca_y_disp": "2. Temel Bileşen (PCA-2)"},
-            opacity=0.80,
+            color_discrete_map={CLUSTER_FULL_TR[cid]: PALETTE[cid] for cid in range(6)},
+            category_orders={"cluster_label": pca_cluster_order},
+            hover_data=["title", "skills_preview", "salary_usd"],
+            title="Beceri Vektörlerinin PCA 2B Küme Projeksiyonu<br>(K-Means k=6)",
+            labels={"cluster_label": "Beceri Kümesi", "pca_x": "1. Temel Bileşen (PCA-1)", "pca_y": "2. Temel Bileşen (PCA-2)"},
+            opacity=0.75,
         )
-        fig_pca.update_traces(
-            marker=dict(size=8.5),
-            hovertemplate="<b>%{customdata[0]}</b><br>Küme: %{customdata[1]}<br>Beceriler: %{customdata[2]}<br>Maaş: $%{customdata[3]:,.0f}<extra></extra>",
+        fig_pca.update_traces(marker=dict(size=7, line=dict(color="#FFFFFF", width=0.6)))
+        style_fig(fig_pca, height=800, show_legend=True)
+        fig_pca.update_layout(
+            width=1500,
+            height=720,
+            title=dict(x=0.5, xanchor="center", y=0.97, yanchor="top"),
+            legend=dict(
+                orientation="v",
+                x=1.02,
+                y=0.98,
+                xanchor="left",
+                yanchor="top",
+                traceorder="normal",
+                font=dict(size=14, color="#0F172A"),
+            ),
+            margin=dict(l=80, r=330, t=115, b=145),
         )
-        style_fig(fig_pca, height=620, show_legend=True)
+        fig_pca.update_xaxes(showticklabels=True, ticks="outside", automargin=True, title_standoff=26)
+        fig_pca.update_yaxes(
+            range=[pca_y_min - pca_y_padding, pca_y_max + pca_y_padding],
+            automargin=True,
+            title_standoff=20,
+        )
         st.plotly_chart(fig_pca, width="stretch")
 
     st.divider()
     st.markdown("### 🎯 Canlı İş İlanı Sınıflandırıcı & Beceri Çıkarıcı Demo")
     presets = {
-        "🤖 Yapay Zeka / LLM": (
-            "Senior Generative AI & Machine Learning Engineer",
-            "Design and fine-tune Large Language Models (LLM), RAG pipelines, Computer Vision and Deep Learning models using Python, PyTorch, TensorFlow, LangChain, Hugging Face, NLP and SQL.",
-        ),
-        "🧱 Büyük Veri / Spark": (
-            "Lead Big Data Engineer (Spark / Databricks)",
-            "Architect distributed ETL pipelines and lakehouse tables using Apache Spark, PySpark, Databricks, Scala, Apache Kafka, Apache Airflow, Snowflake, dbt, Apache Parquet and SQL on Azure.",
-        ),
-        "☁️ Bulut / DevOps": (
-            "Staff Cloud Platform & DevOps Engineer",
-            "Automate production cloud infrastructure with Kubernetes, Terraform, Docker, Linux, AWS, CI/CD, GitHub Actions, Ansible, Prometheus and Grafana.",
-        ),
-        "🌐 Web & Full-Stack": (
-            "Senior Full-Stack Software Engineer",
-            "Build modern web applications and microservices using TypeScript, JavaScript, React, Next.js, C#, .NET, Node.js, PostgreSQL, Redis and GraphQL.",
-        ),
-        "🛡️ Siber Güvenlik": (
-            "Principal Cybersecurity & SOC Engineer",
-            "Lead enterprise cybersecurity threat detection, SIEM / SOC monitoring, IAM / Zero Trust architecture, cloud security on AWS and Microsoft Azure, Linux hardening and Python automation.",
-        ),
-        "📊 İş Zekası / Analitik": (
-            "Senior BI & Enterprise Data Analyst",
-            "Deliver executive dashboards, KPI reporting and enterprise analytics using Power BI, Tableau, SQL, Excel, Data Warehouse, ETL / ELT and Agile / Scrum.",
-        ),
+        "🤖 AI / ML Engineer": ("AI Engineer", "We need an AI Engineer to build machine learning models. Python, PyTorch, TensorFlow, Deep Learning, and NLP are required."),
+        "☁️ Cloud / DevOps Engineer": ("Cloud DevOps Engineer", "We need a Cloud Engineer to manage cloud systems. Linux, Docker, Kubernetes, AWS, Terraform, and CI/CD are required."),
+        "🧩 Backend + Cloud": ("Backend Software Engineer", "We are looking for a Backend Software Engineer to build REST APIs and microservices. Experience with Java, Spring Boot, Python, SQL, Docker, Kubernetes, AWS, and CI/CD is required."),
+        "Backend Title / Cloud Duties": ("Backend Software Engineer", "We need a Backend Software Engineer to manage cloud infrastructure and deployments. Experience with AWS, Linux, Docker, Kubernetes, Terraform, Jenkins, and CI/CD is required."),
     }
+    btn_cols = st.columns(4)
     if "demo_title" not in st.session_state:
-        st.session_state["demo_title"] = presets["🤖 Yapay Zeka / LLM"][0]
-        st.session_state["demo_desc"] = presets["🤖 Yapay Zeka / LLM"][1]
-    preset_items = list(presets.items())
-    for row_start in (0, 3):
-        btn_cols = st.columns(3)
-        for col_idx, (b_label, (b_t, b_d)) in enumerate(preset_items[row_start:row_start + 3]):
-            if btn_cols[col_idx].button(b_label, width="stretch", key=f"sec4_preset_{row_start + col_idx}"):
-                st.session_state["demo_title"] = b_t
-                st.session_state["demo_desc"] = b_d
+        st.session_state["demo_title"] = presets["🤖 AI / ML Engineer"][0]
+        st.session_state["demo_desc"] = presets["🤖 AI / ML Engineer"][1]
+    for idx_b, (b_label, (b_t, b_d)) in enumerate(presets.items()):
+        if btn_cols[idx_b].button(b_label, width="stretch", key=f"sec4_preset_{idx_b}"):
+            st.session_state["demo_title"] = b_t
+            st.session_state["demo_desc"] = b_d
 
     in_title = st.text_input("İlan Başlığı:", key="demo_title")
     in_desc = st.text_area("İlan Açıklaması:", height=100, key="demo_desc")
@@ -1411,9 +1382,10 @@ def render_section_4(data: dict) -> None:
                 break
         r_a, r_b = st.columns(2)
         with r_a:
-            st.markdown(stat_pill_html("Tahmin Edilen Meslek Alanı", f"{res['predicted_role_tr']} (%{res['confidence_pct']})", "#059669"), unsafe_allow_html=True)
+            st.markdown(stat_pill_html("Tahmin Edilen Meslek Alanı", f"{res['predicted_role_tr']} (Model olasılığı: %{res['probability_pct']})", "#059669"), unsafe_allow_html=True)
         with r_b:
             st.markdown(stat_pill_html("Atanan K-Means Beceri Kümesi", cluster_disp, "#7C3AED"), unsafe_allow_html=True)
+        st.caption("Model olasılığı, Logistic Regression Softmax çıktısıdır; kalibre edilmemiştir ve model doğruluğunu göstermez.")
 
         badges = "".join(f'<span class="skill-badge">{s}</span>' for s in res["extracted_skills"])
         st.markdown(f"**Çıkarılan Beceriler:**<br>{badges if badges else 'Bulunamadı'}", unsafe_allow_html=True)
@@ -1426,8 +1398,8 @@ def render_section_4(data: dict) -> None:
             y="role_category_tr",
             orientation="h",
             text="Etiket",
-            title="Canlı Sınıf Olasılık Dağılımı (%)",
-            labels={"probability": "Olasılık (%)", "role_category_tr": ""},
+            title="Canlı Model Olasılıkları (kalibre edilmemiş, %)",
+            labels={"probability": "Model olasılığı (%)", "role_category_tr": ""},
             color_discrete_sequence=["#1D4ED8"],
         )
         fig_pr.update_traces(textposition="outside", textfont=dict(size=16, color="#0F172A"), cliponaxis=False)
