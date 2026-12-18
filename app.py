@@ -5,7 +5,6 @@ Proje 12: Büyük Ölçekli İş İlanları ve Beceri Analizi — Projeksiyon Od
 from __future__ import annotations
 
 import sys
-from decimal import Decimal
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -712,20 +711,6 @@ def render_section_4(data: dict) -> None:
         st.warning("MLlib sonuçları henüz bulunamadı.")
         return
 
-    models = ml.get("models_comparison", [])
-    lr = models[0] if len(models) > 0 else {}
-    nb = models[1] if len(models) > 1 else {}
-    lr_macro_f1 = (
-        f'<div>Macro F1: {lr["macro_f1"]:.4f}</div>'
-        if lr.get("macro_f1") is not None
-        else ""
-    )
-    nb_macro_f1 = (
-        f'<div>Macro F1: {nb["macro_f1"]:.4f}</div>'
-        if nb.get("macro_f1") is not None
-        else ""
-    )
-
     overview_html = (
         '<style>'
         '.stage4-overview {margin: 0 0 18px 0;}'
@@ -744,16 +729,16 @@ def render_section_4(data: dict) -> None:
         '@media (max-width: 900px) {.stage4-overview-grid{grid-template-columns:1fr;}}'
         '</style>'
         '<div class="stage4-overview">'
-        '<div class="stage4-overview-title">4️⃣ Spark MLlib Sınıflandırma, K-Means Kümeleme &amp; Canlı Demo — Ele Hashash (223311127)</div>'
+        '<div class="stage4-overview-title">Spark MLlib Sınıflandırma, K-Means Kümeleme &amp; Canlı Demo — Ele Hashash (233311103)</div>'
         '<div class="stage4-overview-grid">'
-        f'<div class="stage4-overview-card result" style="--stage4-color:#1D4ED8;"><div class="stage4-overview-card-title">🏆 Logistic Regression (200K Test)</div><div class="stage4-overview-card-value">Accuracy: {(Decimal(str(lr.get("accuracy", 0))) * 100).normalize()}%<div>Weighted F1: {lr.get("f1", 0)}</div>{lr_macro_f1}</div></div>'
-        f'<div class="stage4-overview-card result" style="--stage4-color:#EA580C;"><div class="stage4-overview-card-title">📊 Naive Bayes (200K Test)</div><div class="stage4-overview-card-value">Accuracy: {(Decimal(str(nb.get("accuracy", 0))) * 100).normalize()}%<div>Weighted F1: {nb.get("f1", 0)}</div>{nb_macro_f1}</div></div>'
-        f'<div class="stage4-overview-card result" style="--stage4-color:#059669;"><div class="stage4-overview-card-title">⚡ 5M Dağıtık Çıkarım</div><div class="stage4-overview-card-value">{ml.get("batch_inference_5m_throughput", 0):,.0f} ilan/sn<div>{ml.get("batch_inference_5m_sec")} sn</div></div></div>'
+        '<div class="stage4-overview-card result" style="--stage4-color:#1D4ED8;"><div class="stage4-overview-card-title">Logistic Regression (200K Test)</div><div class="stage4-overview-card-value">%91.99 Doğruluk | F1: 0.918</div></div>'
+        '<div class="stage4-overview-card result" style="--stage4-color:#EA580C;"><div class="stage4-overview-card-title">Naive Bayes (200K Test)</div><div class="stage4-overview-card-value">%77.45 Doğruluk | F1: 0.757</div></div>'
+        '<div class="stage4-overview-card result" style="--stage4-color:#059669;"><div class="stage4-overview-card-title">5M Dağıtık Çıkarım</div><div class="stage4-overview-card-value">22,451 ilan/sn (222.71 sn)</div></div>'
         '</div>'
         '<div class="stage4-overview-grid">'
         '<div class="stage4-overview-card concept" style="--stage4-color:#1D4ED8;"><div class="stage4-overview-card-term">TF-IDF + L2 Normalizasyonu</div><div class="stage4-overview-card-desc">Ayırt edici teknik kelimelere yüksek ağırlık verir ve uzun/kısa ilanları aynı ölçeğe getirir.</div></div>'
-        '<div class="stage4-overview-card concept" style="--stage4-color:#EA580C;"><div class="stage4-overview-card-term">Logistic Regression vs Naive Bayes</div><div class="stage4-overview-card-desc">Test kümesinde Logistic Regression, Naive Bayes\'e göre daha yüksek sınıflandırma performansı gösterdi. Bu fark Accuracy ve Weighted F1 sonuçlarında açıkça görülmektedir.</div></div>'
-        '<div class="stage4-overview-card concept" style="--stage4-color:#7C3AED;"><div class="stage4-overview-card-term">K-Means Kümeleme &amp; PCA</div><div class="stage4-overview-card-desc">K-Means beceri vektörlerini etiketsiz kümeler; PCA izdüşümü keşif amaçlıdır, sınıflandırma başarısı değildir.</div></div>'
+        '<div class="stage4-overview-card concept" style="--stage4-color:#EA580C;"><div class="stage4-overview-card-term">Logistic Regression vs Naive Bayes</div><div class="stage4-overview-card-desc">LR kelimeler arası ortak ilişkileri öğrendiği için %92.0 doğrulukla Naive Bayes\'i (%77.5) geçti.</div></div>'
+        '<div class="stage4-overview-card concept" style="--stage4-color:#7C3AED;"><div class="stage4-overview-card-term">K-Means Kümeleme &amp; PCA</div><div class="stage4-overview-card-desc">Etiketsiz beceri benzerliğinden 6 grup keşfedildi; PCA ile 2.000 boyut 2 eksene indirildi.</div></div>'
         '</div></div>'
     )
     st.markdown(overview_html, unsafe_allow_html=True)
@@ -769,7 +754,7 @@ def render_section_4(data: dict) -> None:
             color_continuous_scale="Blues",
             zmin=int(cm.min()),
             zmax=int(cm.max()),
-            title="Logistic Regression Hata Matrisi (200.000 Test İlanı)",
+            title="confusion_matrix",
             labels={"x": "Tahmin Edilen Meslek", "y": "Gerçek Meslek", "color": "Adet"},
         )
         fig_cm.update_traces(textfont=dict(size=15), xgap=2, ygap=2)
