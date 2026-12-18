@@ -1212,7 +1212,7 @@ def render_section_4(data: dict) -> None:
         '@media (max-width: 900px) {.stage4-overview-grid{grid-template-columns:1fr;}}'
         '</style>'
         '<div class="stage4-overview">'
-        '<div class="stage4-overview-title">Spark MLlib Sınıflandırma, K-Means Kümeleme &amp; Canlı Demo — Ele Hashash (233311103)</div>'
+        '<div class="stage4-overview-title">Spark MLlib Sınıflandırma, K-Means Kümeleme &amp; Canlı Demo — Ele Hashash (223311127)</div>'
         '<div class="stage4-overview-grid">'
         '<div class="stage4-overview-card result" style="--stage4-color:#1D4ED8;"><div class="stage4-overview-card-title">Logistic Regression (200K Test)</div><div class="stage4-overview-card-value">%91.99 Doğruluk | F1: 0.918</div></div>'
         '<div class="stage4-overview-card result" style="--stage4-color:#EA580C;"><div class="stage4-overview-card-title">Naive Bayes (200K Test)</div><div class="stage4-overview-card-value">%77.45 Doğruluk | F1: 0.757</div></div>'
