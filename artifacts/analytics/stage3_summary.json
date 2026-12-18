@@ -53,11 +53,11 @@
     }
   ],
   "top_city": {
-    "city": "United States",
+    "city": "New York",
     "country": "US",
-    "total_jobs": 493182,
-    "avg_salary_usd": 151041.0,
-    "remote_pct": 95.7,
-    "top_3_skills": "SQL, Microsoft Azure, AWS"
+    "total_jobs": 178354,
+    "avg_salary_usd": 160944.0,
+    "remote_pct": 12.5,
+    "top_3_skills": "Python, SQL, AWS"
   }
 }

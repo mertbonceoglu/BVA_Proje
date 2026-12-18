@@ -32,19 +32,22 @@ from src.spark_session import get_spark_session
 
 def infer_cluster_name(top_terms: list[str], idx: int) -> tuple[str, str]:
     joined = " ".join(top_terms).lower()
-    if any(k in joined for k in ("pytorch", "tensorflow", "llm", "generative_ai", "machine_learning", "nlp")):
-        return "Yapay Zeka, LLM & Makine Öğrenmesi", "AI, LLM & ML"
-    if any(k in joined for k in ("apache_spark", "snowflake", "databricks", "etl", "airflow", "kafka", "bigquery")):
-        return "Veri Mühendisliği & Büyük Veri Platformları", "Data & Big Data Eng"
-    if any(k in joined for k in ("kubernetes", "terraform", "docker", "aws", "azure", "cicd", "linux")):
-        return "Bulut Altyapı, DevOps & SRE", "Cloud & DevOps"
-    if any(k in joined for k in ("react", "typescript", "javascript", "nodejs", "nextjs", "angular", "frontend")):
-        return "Frontend, Mobil & Full-Stack Web", "Frontend & Full-Stack"
-    if any(k in joined for k in ("cybersecurity", "siem", "iam", "network", "firewall", "security")):
-        return "Siber Güvenlik & Ağ Operasyonları", "Cybersecurity & NetOps"
-    if any(k in joined for k in ("tableau", "power_bi", "excel", "agile", "qa", "sap", "sql")):
-        return "İş Zekası, Analitik & Kurumsal Sistemler", "BI, QA & Enterprise"
-    return f"Yazılım Mühendisliği Küme {idx + 1}", f"Software Cluster {idx + 1}"
+    top4 = set(top_terms[:4])
+    if (top_terms and top_terms[0] in ("power_bi", "tableau", "excel", "looker")) or (
+        {"power_bi", "tableau"} <= top4
+    ):
+        return "İş Zekası (BI) & Veri Ambarı", "İş Zekası (BI) & Veri Ambarı"
+    if any(k in joined for k in ("databricks", "apache_spark", "scala", "snowflake", "airflow", "kafka")):
+        return "Büyük Veri & Spark Platformları", "Büyük Veri & Spark Platformları"
+    if top4 & {"kubernetes", "terraform", "docker", "linux", "cicd"}:
+        return "Konteyner, DevOps & Bulut Altyapısı", "Konteyner, DevOps & Altyapı"
+    if any(k in joined for k in ("pytorch", "tensorflow", "llm", "generative_ai", "machine_learning", "computer_vision")):
+        return "Yapay Zeka, LLM & Makine Öğrenmesi", "Yapay Zeka, LLM & ML"
+    if any(k in joined for k in ("javascript", "react", "typescript", "nodejs", "nextjs", "csharp_lang")):
+        return "Web, Mobil & Full-Stack", "Web, Mobil & Full-Stack"
+    if any(k in joined for k in ("azure", "aws", "gcp", "java", "oracle_db", "mongodb", "agile")):
+        return "Kurumsal Bulut & Backend Sistemleri", "Kurumsal Bulut & Backend"
+    return f"Yazılım Mühendisliği Küme {idx + 1}", f"Yazılım Küme {idx + 1}"
 
 
 def _confusion_matrix_from_predictions(predictions: DataFrame, n_classes: int) -> np.ndarray:

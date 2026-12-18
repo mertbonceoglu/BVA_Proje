@@ -2,7 +2,7 @@
 Aşama 2 (Öğrenci 2 - 233311026 Serdar Özen):
 %100 Native PySpark JVM tokenize + array_intersect (O(N) sözlük kesişimi) ve
 çok-kelimeli terim çıkarımı ile Python UDF ve regex backtracking darboğazı olmadan
-dağıtık NLP metin temizleme ve 80 teknik beceri çıkarımı.
+dağıtık NLP metin temizleme ve 83 teknik beceri çıkarımı.
 """
 from __future__ import annotations
 
@@ -189,7 +189,8 @@ def add_cleaned_text_and_skills(df: DataFrame) -> DataFrame:
         F.coalesce(F.col("description"), F.lit("")),
     )
 
-    s = F.lower(raw_combined)
+    s = F.lower(F.translate(raw_combined, "Iİı", "iii"))
+    s = F.regexp_replace(s, r"\bno\s+sql\b", " nosql ")
     s = F.regexp_replace(s, r"c\+\+", " cpp_lang ")
     s = F.regexp_replace(s, r"c#", " csharp_lang ")
     s = F.regexp_replace(s, r"(?<![a-z0-9])\.net(?:\s+core)?\b", " dotnet_fw ")
@@ -251,7 +252,7 @@ def run_stage2() -> dict:
     ANALYTICS_DIR.mkdir(parents=True, exist_ok=True)
     DATA_SCALED_DIR.mkdir(parents=True, exist_ok=True)
 
-    print("=== Aşama 2: Dağıtık NLP Metin Temizleme ve 80 Beceri Çıkarımı (5M Kayıt) ===")
+    print("=== Aşama 2: Dağıtık NLP Metin Temizleme ve 83 Beceri Çıkarımı (5M Kayıt) ===")
     tax_df = build_skills_taxonomy_table()
     tax_path = DATA_SCALED_DIR / "skills_taxonomy.parquet"
     tax_df.to_parquet(tax_path, index=False)
@@ -299,8 +300,8 @@ def run_stage2() -> dict:
                 "job_id": row.job_id,
                 "title": row.title,
                 "role_category": row.role_category,
-                "raw_description": row.description[:420],
-                "clean_text_preview": row.clean_text[:360],
+                "raw_description": row.description,
+                "clean_text_preview": row.clean_text,
                 "extracted_skills": [SKILL_DISPLAY_MAP.get(s, s) for s in skills_list],
                 "skill_count": int(row.skill_count),
             })
